@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, MessageCircle, RotateCcw, Send, X } from "lucide-react";
+import { useAuth } from "../auth/AuthContext";
 import MiniMarkdown from "./MiniMarkdown";
 import { NoBackend, chatAvailable, sendChat } from "../worksheets/api";
 
@@ -39,6 +40,8 @@ function save(messages) {
 }
 
 export default function CareerChat() {
+  const { user } = useAuth();
+  const firstName = (user?.name || user?.email?.split("@")[0] || "").split(" ")[0];
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState(load);
@@ -139,19 +142,19 @@ export default function CareerChat() {
           role="dialog"
           aria-label="Career helper"
           onKeyDown={(e) => e.key === "Escape" && close()}
-          className="fixed right-4 bottom-4 z-50 flex h-[min(580px,calc(100dvh-2rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-paper shadow-2xl ring-1 ring-black/10 print:hidden"
+          className="fixed right-4 bottom-4 z-50 flex h-[min(600px,calc(100dvh-2rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-2xl print:hidden"
         >
-          <div className="flex items-start justify-between gap-3 bg-navy px-4 py-3 text-white">
+          <div className="flex items-start justify-between gap-3 bg-navy px-5 py-4 text-white">
             <div>
-              <p className="font-display text-base font-semibold">Career helper</p>
-              <p className="text-xs text-white/70">Ask about jobs, internships, CVs or interviews.</p>
+              <p className="font-display text-base font-bold">Career helper</p>
+              <p className="text-xs text-white/70">Answers in any language</p>
             </div>
             <div className="flex items-center gap-1">
               {messages.length > 0 && (
                 <button
                   type="button"
                   onClick={clear}
-                  className="rounded-md p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+                  className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
                   aria-label="Start a new conversation"
                   title="New conversation"
                 >
@@ -161,7 +164,7 @@ export default function CareerChat() {
               <button
                 type="button"
                 onClick={close}
-                className="rounded-md p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+                className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
                 aria-label="Close the career helper"
               >
                 <X size={18} />
@@ -169,20 +172,22 @@ export default function CareerChat() {
             </div>
           </div>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">
             {messages.length === 0 && (
               <div>
-                <p className="text-sm leading-relaxed text-slate">
-                  Hi! I can help you think about careers, internships, applications and interviews. Write in any language —
-                  I'll answer in the same one.
+                <p className="font-display text-xl font-bold text-ink">
+                  Hi{firstName ? ` ${firstName}` : ""}.
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <p className="mt-1 text-sm leading-relaxed text-slate">
+                  Ask about jobs, studies or any worksheet. I never see your name or email.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => submit(s)}
-                      className="rounded-full border border-black/10 bg-card px-3 py-1.5 text-left text-xs font-medium text-ink hover:bg-card-icon"
+                      className="rounded-full border border-line bg-page-bg px-3.5 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-card"
                     >
                       {s}
                     </button>
@@ -194,7 +199,7 @@ export default function CareerChat() {
             {messages.map((m, i) =>
               m.role === "user" ? (
                 <div key={i} className="flex justify-end">
-                  <p className="max-w-[85%] rounded-2xl rounded-br-md bg-stage-2 px-3.5 py-2 text-sm whitespace-pre-wrap text-white">
+                  <p className="max-w-[85%] rounded-2xl rounded-br-sm bg-stage-2 px-4 py-2.5 text-sm whitespace-pre-wrap text-white shadow-xs">
                     {m.content}
                   </p>
                 </div>
@@ -202,7 +207,7 @@ export default function CareerChat() {
                 <div key={i} className="flex justify-start">
                   <MiniMarkdown
                     text={m.content}
-                    className="max-w-[90%] rounded-2xl rounded-bl-md bg-card px-3.5 py-2.5 text-sm leading-relaxed text-ink"
+                    className="max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-page-bg px-4 py-3 text-sm leading-relaxed text-ink"
                   />
                 </div>
               ),
@@ -214,7 +219,7 @@ export default function CareerChat() {
               </p>
             )}
             {error && (
-              <div role="alert" className="rounded-md bg-[#fdecec] px-3 py-2 text-xs text-[#9b1c1d]">
+              <div role="alert" className="rounded-2xl bg-[#fdecec] px-3.5 py-2.5 text-xs text-[#9b1c1d]">
                 {error}{" "}
                 {messages.at(-1)?.role === "user" && (
                   <button type="button" onClick={retry} className="font-semibold underline">
@@ -226,43 +231,37 @@ export default function CareerChat() {
           </div>
 
           <form
-            className="border-t border-black/5 px-3 pt-3 pb-2"
+            className="border-t border-line bg-paper px-4 pt-3 pb-3"
             onSubmit={(e) => {
               e.preventDefault();
               submit(draft);
             }}
           >
-            <div className="flex items-end gap-2">
+            <div className="flex items-center gap-2 rounded-full border border-line bg-page-bg p-1.5 pl-4 focus-within:border-stage-2 focus-within:ring-2 focus-within:ring-stage-2/20">
               <label htmlFor="career-chat-input" className="sr-only">
                 Your question
               </label>
-              <textarea
+              <input
                 id="career-chat-input"
                 ref={inputRef}
-                rows={1}
+                type="text"
                 value={draft}
                 maxLength={MAX_LENGTH}
                 onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    submit(draft);
-                  }
-                }}
-                placeholder="Ask a question…"
-                className="max-h-28 min-h-[42px] flex-1 resize-none rounded-xl border border-black/15 bg-paper px-3 py-2.5 text-sm text-ink focus:border-stage-2 focus:ring-2 focus:ring-stage-2/20 focus:outline-none"
+                placeholder="Ask anything…"
+                className="flex-1 bg-transparent text-sm text-ink placeholder:text-slate focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={sending || !draft.trim()}
-                className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-stage-2 text-white disabled:opacity-50"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stage-1 text-white transition-transform hover:scale-105 disabled:opacity-40"
                 aria-label="Send"
               >
-                <Send size={17} />
+                <Send size={15} />
               </button>
             </div>
-            <p className="mt-2 text-[11px] leading-snug text-slate">
-              AI can make mistakes. Your messages are sent to Groq to write the answers and aren't saved on this site.
+            <p className="mt-2 text-center text-[11px] leading-snug text-slate">
+              AI can make mistakes. Messages aren't saved on the server.
             </p>
           </form>
         </div>

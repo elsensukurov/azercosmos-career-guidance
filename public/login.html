@@ -36,6 +36,7 @@
         --primary: #2a5aa8;
         --gold: #f8b500;
         --card-shadow: 0 40px 80px -40px rgba(2, 45, 81, 0.35);
+        --constellation: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 20 L55 38 L92 14 M55 38 L78 88 L22 96' stroke='%239fb6cc' stroke-opacity='0.22' stroke-width='1' fill='none'/%3E%3Ccircle cx='15' cy='20' r='1.5' fill='%239fb6cc' fill-opacity='0.35'/%3E%3Ccircle cx='55' cy='38' r='1.5' fill='%239fb6cc' fill-opacity='0.35'/%3E%3Ccircle cx='92' cy='14' r='1.5' fill='%239fb6cc' fill-opacity='0.35'/%3E%3Ccircle cx='78' cy='88' r='1.5' fill='%239fb6cc' fill-opacity='0.35'/%3E%3Ccircle cx='22' cy='96' r='1.5' fill='%239fb6cc' fill-opacity='0.35'/%3E%3C/svg%3E");
       }
       [data-theme="dark"] {
         --bg: #011729;
@@ -45,38 +46,63 @@
         --ink-3: #6f87a0;
         --line: rgba(255, 255, 255, 0.14);
         --card-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
+        --constellation: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 20 L55 38 L92 14 M55 38 L78 88 L22 96' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1' fill='none'/%3E%3Ccircle cx='15' cy='20' r='1.5' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ccircle cx='55' cy='38' r='1.5' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ccircle cx='92' cy='14' r='1.5' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ccircle cx='78' cy='88' r='1.5' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ccircle cx='22' cy='96' r='1.5' fill='%23ffffff' fill-opacity='0.18'/%3E%3C/svg%3E");
       }
       * { box-sizing: border-box; }
       html, body { min-height: 100%; margin: 0; }
       body {
         font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
         color: var(--ink);
-        background: var(--bg);
-        background-image: radial-gradient(var(--line) 1px, transparent 1px);
-        background-size: 40px 40px;
+        background-color: var(--bg);
+        background-image: var(--constellation);
+        background-size: 180px 180px;
       }
       .shell {
         min-height: 100vh;
-        display: grid;
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
       }
       @media (min-width: 1024px) {
-        .shell { grid-template-columns: 1.08fr 1fr; }
+        .shell {
+          display: grid;
+          grid-template-columns: 1.06fr 1fr;
+        }
       }
 
-      /* Left Space Showcase */
+      /* Space Showcase (compact banner on mobile/tablet, full left panel on desktop) */
       .showcase {
-        display: none;
         position: relative;
         overflow: hidden;
-        border-radius: 0 40px 40px 0;
-        padding: 48px 52px;
+        border-radius: 0 0 32px 32px;
+        padding: 28px 24px 30px;
         color: #ffffff;
         background: radial-gradient(circle at 72% 38%, #0080c2 0%, #035c97 22%, #034574 37%, #022d51 55%, #011b33 100%);
+        display: flex;
         flex-direction: column;
         justify-content: space-between;
+        gap: 18px;
       }
-      @media (min-width: 1024px) { .showcase { display: flex; } }
+      @media (min-width: 1024px) {
+        .showcase {
+          border-radius: 0 40px 40px 0;
+          padding: 48px 44px;
+          gap: 0;
+        }
+      }
+      .showcase-stars {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(2px 2px at 14% 22%, rgba(255, 255, 255, 0.75), transparent),
+          radial-gradient(1.5px 1.5px at 36% 14%, rgba(255, 255, 255, 0.55), transparent),
+          radial-gradient(2px 2px at 68% 18%, rgba(255, 255, 255, 0.8), transparent),
+          radial-gradient(1.5px 1.5px at 84% 34%, rgba(255, 255, 255, 0.6), transparent),
+          radial-gradient(2px 2px at 22% 68%, rgba(255, 255, 255, 0.65), transparent),
+          radial-gradient(1.5px 1.5px at 56% 78%, rgba(255, 255, 255, 0.5), transparent),
+          radial-gradient(2px 2px at 88% 82%, rgba(255, 255, 255, 0.7), transparent),
+          radial-gradient(1.5px 1.5px at 42% 52%, rgba(255, 255, 255, 0.45), transparent);
+        pointer-events: none;
+      }
       .showcase-glow {
         position: absolute;
         width: 520px;
@@ -84,13 +110,14 @@
         left: 24%;
         top: 22%;
         border-radius: 999px;
-        background: radial-gradient(circle, rgba(248, 181, 0, 0.24) 0%, rgba(248, 181, 0, 0) 65%);
+        background: radial-gradient(circle, rgba(248, 181, 0, 0.28) 0%, rgba(248, 181, 0, 0) 65%);
         pointer-events: none;
       }
       .showcase-watermark {
+        display: none;
         position: absolute;
         left: 50%;
-        top: 38%;
+        top: 40%;
         transform: translate(-50%, -50%);
         font-family: "Poppins", sans-serif;
         font-weight: 700;
@@ -101,6 +128,8 @@
         user-select: none;
         white-space: nowrap;
       }
+      @media (min-width: 1024px) { .showcase-watermark { display: block; } }
+
       .brand-top {
         position: relative;
         z-index: 2;
@@ -108,21 +137,27 @@
         align-items: center;
         gap: 14px;
       }
-      .brand-top img { height: 34px; width: auto; }
+      .brand-top img { height: 32px; width: auto; }
       .brand-divider { width: 1px; height: 28px; background: rgba(255, 255, 255, 0.25); }
-      .brand-top b { display: block; font-family: "Poppins", sans-serif; font-size: 17px; letter-spacing: 0.02em; }
+      .brand-top b { display: block; font-family: "Poppins", sans-serif; font-size: 16px; letter-spacing: 0.02em; }
       .brand-top small { display: block; font-family: "Poppins", sans-serif; font-size: 12px; font-weight: 500; }
 
       .orbit-stage {
+        display: none;
         position: relative;
         z-index: 2;
-        height: 440px;
-        max-width: 620px;
+        height: 430px;
+        max-width: 600px;
         width: 100%;
         margin: 0 auto;
-        display: flex;
         align-items: center;
         justify-content: center;
+      }
+      @media (min-width: 1024px) {
+        .orbit-stage { display: flex; transform: scale(0.82); transform-origin: center; }
+      }
+      @media (min-width: 1280px) {
+        .orbit-stage { transform: scale(1); }
       }
       .orbit-ring {
         position: absolute;
@@ -170,21 +205,44 @@
         position: relative;
         z-index: 2;
         font-family: "Poppins", sans-serif;
-        font-size: 52px;
-        line-height: 1.06;
-        letter-spacing: -0.04em;
+        font-size: 28px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
         margin: 0;
       }
-      .showcase-headline .light { font-weight: 300; color: var(--gold); display: block; }
+      @media (min-width: 1024px) {
+        .showcase-headline { font-size: 50px; line-height: 1.06; letter-spacing: -0.04em; }
+      }
+      .showcase-headline .light { font-weight: 300; color: var(--gold); display: inline; margin-left: 6px; }
+      @media (min-width: 1024px) {
+        .showcase-headline .light { display: block; margin-left: 0; }
+      }
 
       /* Right Form Panel */
       .form-panel {
+        position: relative;
+        flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 28px 18px;
+        padding: 28px 18px 36px;
       }
+      .theme-btn {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-2);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .theme-btn:hover { color: var(--ink); }
       .card {
         position: relative;
         width: 100%;
@@ -193,8 +251,12 @@
         border: 1px solid var(--line);
         border-radius: 32px;
         box-shadow: var(--card-shadow);
-        padding: 46px 36px 36px;
+        padding: 44px 32px 34px;
         overflow: hidden;
+        margin-top: 24px;
+      }
+      @media (min-width: 1024px) {
+        .card { margin-top: 0; padding: 46px 36px 36px; }
       }
       .stripe {
         position: absolute;
@@ -328,6 +390,7 @@
   <body>
     <div class="shell">
       <aside class="showcase" aria-hidden="true">
+        <div class="showcase-stars"></div>
         <div class="showcase-glow"></div>
         <div class="showcase-watermark">GOALS</div>
 
@@ -358,12 +421,13 @@
         </div>
 
         <h2 class="showcase-headline">
-          <strong>my strengths,<br />my path,</strong>
+          <strong>my strengths, my path,</strong>
           <span class="light">my goals.</span>
         </h2>
       </aside>
 
       <main class="form-panel">
+        <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
         <div class="card">
           <div class="stripe" aria-hidden="true">
             <span style="background:#2a5aa8"></span>
@@ -432,9 +496,21 @@
 
     <script>
       (function () {
-        if (document.documentElement.dataset.theme === "dark") {
-          var cardLogo = document.getElementById("card-logo");
-          if (cardLogo) cardLogo.src = "/logo/space-academy-logo-white.png";
+        var themeBtn = document.getElementById("theme-toggle");
+        var cardLogo = document.getElementById("card-logo");
+        function syncThemeUI() {
+          var isDark = document.documentElement.dataset.theme === "dark";
+          if (cardLogo) cardLogo.src = isDark ? "/logo/space-academy-logo-white.png" : "/logo/space-academy-logo.png";
+          if (themeBtn) themeBtn.textContent = isDark ? "Light" : "Dark";
+        }
+        syncThemeUI();
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            var nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            try { localStorage.setItem("azc-theme", nextTheme); } catch (e) {}
+            syncThemeUI();
+          });
         }
 
         var params = new URLSearchParams(location.search);

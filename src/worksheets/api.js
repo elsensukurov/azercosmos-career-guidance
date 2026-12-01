@@ -47,6 +47,17 @@ export const saveAnswers = (docId, answers, { keepalive = false } = {}) =>
     keepalive,
   });
 
+export const fetchPlan = (userId) =>
+  request(userId ? `/api/plan?user=${encodeURIComponent(userId)}` : "/api/plan");
+
+export const savePlan = (plan, { keepalive = false } = {}) =>
+  request("/api/plan", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ plan }),
+    keepalive,
+  });
+
 export const fetchAllProgress = () => request("/api/admin/progress");
 
 // AI summary of the answers: one worksheet (docId) or all of them (no docId).

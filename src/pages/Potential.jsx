@@ -12,7 +12,16 @@ import { documentsByPage } from "../data/documents";
 export default function Potential() {
   return (
     <>
-      <PageHero lines={["DISCOVER", "YOUR", "STRENGTHS!"]} accentIndex={2} color="stage-2" image={site.heroImages.potential} />
+      <PageHero lines={["Discover your", "strengths."]} accentIndex={1} color="stage-2" image={site.heroImages.potential} />
+
+      <section className="bg-page-bg bg-space-grid">
+        <div className="mx-auto max-w-4xl px-5 pt-12 pb-4 md:px-8 md:pt-16">
+          <Reveal as="p" className="font-display text-2xl font-bold leading-snug tracking-tight text-ink md:text-4xl">
+            Strengths are often <span className="text-stage-2">invisible to the person who has them</span> — ask
+            someone who knows you well.
+          </Reveal>
+        </div>
+      </section>
 
       <section className="bg-paper pt-14 md:pt-16">
         <div className="mx-auto max-w-5xl space-y-5 px-5 md:px-8">

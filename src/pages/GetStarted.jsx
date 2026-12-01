@@ -13,15 +13,13 @@ import { documentsByPage } from "../data/documents";
 export default function GetStarted() {
   return (
     <>
-      <PageHero lines={["LET'S", "GET", "STARTED!"]} accentIndex={2} color="stage-1" image={site.heroImages.getStarted} />
+      <PageHero lines={["Let's get", "started."]} accentIndex={1} color="stage-1" image={site.heroImages.getStarted} />
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-3xl px-5 py-14 md:px-8 md:py-16">
-          <Reveal as="p" className="text-lg leading-relaxed text-slate">
-            This site walks alongside the paper or digital tracker you
-            already have. Use it to understand how each stage works, see
-            examples, and fill in the worksheets right here along the way —
-            your answers are saved to your account.
+      <section className="bg-page-bg bg-space-grid">
+        <div className="mx-auto max-w-4xl px-5 py-12 md:px-8 md:py-16">
+          <Reveal as="p" className="font-display text-2xl font-bold leading-snug tracking-tight text-ink md:text-4xl">
+            This guide is built around <span className="text-stage-1">six stages</span>. You don't need to finish them
+            in one sitting, and it's fine to come back as your thinking changes.
           </Reveal>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { stageClasses } from "../config/colors";
 
 export default function TopicCard({ icon: Icon, title, href, color = "stage-2" }) {
@@ -6,17 +6,17 @@ export default function TopicCard({ icon: Icon, title, href, color = "stage-2" }
   return (
     <a
       href={href}
-      className="btn-pop flex items-center justify-between gap-4 rounded-xl bg-card p-6 transition-colors hover:bg-card-icon"
+      className="group flex items-center justify-between gap-4 rounded-3xl border border-line bg-paper p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
     >
-      <div>
-        <h3 className="font-display text-lg font-semibold leading-snug text-ink">{title}</h3>
-        <span className={`mt-2 inline-flex items-center gap-1.5 font-display text-sm font-medium ${c.text}`}>
+      <div className="min-w-0">
+        <h3 className="font-display text-lg font-bold leading-snug text-ink">{title}</h3>
+        <span className={`mt-2.5 inline-flex items-center gap-1.5 font-display text-xs font-semibold ${c.text}`}>
           View now
-          <ArrowRight size={14} />
+          <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
-      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-card-icon">
-        <Icon size={26} strokeWidth={1.5} className="text-ink" />
+      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${c.iconBg} ${c.text} transition-transform group-hover:scale-105`}>
+        <Icon size={24} strokeWidth={1.75} />
       </span>
     </a>
   );

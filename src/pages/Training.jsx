@@ -30,7 +30,7 @@ const routes = [
 export default function Training() {
   return (
     <>
-      <PageHero lines={["FIND", "YOUR", "ROUTE IN!"]} accentIndex={2} color="stage-4" image={site.heroImages.training} />
+      <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={site.heroImages.training} />
 
       <section className="bg-paper pt-14 md:pt-16">
         <div className="mx-auto max-w-5xl px-5 md:px-8">
