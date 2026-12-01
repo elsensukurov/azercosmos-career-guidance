@@ -66,6 +66,12 @@ export default function CareerChat() {
   }, [open]);
 
   useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("open-career-chat", onOpen);
+    return () => window.removeEventListener("open-career-chat", onOpen);
+  }, []);
+
+  useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, sending, open]);
