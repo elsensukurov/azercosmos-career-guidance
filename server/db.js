@@ -74,6 +74,11 @@ const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS app_ai_chat_usage_requester_at ON app_ai_chat_usage (requester_id, at);
   CREATE INDEX IF NOT EXISTS app_ai_chat_usage_at ON app_ai_chat_usage (at);
+  CREATE TABLE IF NOT EXISTS app_career_plans (
+    user_id    BIGINT PRIMARY KEY REFERENCES app_users (id) ON DELETE CASCADE,
+    plan       JSONB NOT NULL DEFAULT '{}'::jsonb,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
 `;
 
 // Creates the tables (once per server instance) and, if there is no admin

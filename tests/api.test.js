@@ -31,7 +31,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     const raw = new pg.Client({ connectionString: DB_URL });
     await raw.connect();
     await raw.query(
-      "DROP TABLE IF EXISTS app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
+      "DROP TABLE IF EXISTS app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
     );
     await raw.end();
 
@@ -46,6 +46,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
       worksheets: await import("../api/worksheets.js"),
       summary: await import("../api/summary.js"),
       chat: await import("../api/chat.js"),
+      plan: await import("../api/plan.js"),
     };
 
     groq._setTransport({
@@ -407,5 +408,50 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
   test("session token signed with another key is rejected", async () => {
     const forged = `${session.COOKIE_NAME}=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6ImFkbWluIn0.bad`;
     assert.equal((await call(api.users.GET, "GET", "/api/admin/users", forged)).status, 401);
+  });
+
+  test("plan: unauthenticated requests get 401; student saves, updates idempotently, and stays isolated", async () => {
+    assert.equal((await call(api.plan.GET, "GET", "/api/plan")).status, 401);
+    assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", "", { plan: { direction: "Space" } })).status, 401);
+
+    const empty = await call(api.plan.GET, "GET", "/api/plan", bob);
+    assert.equal(empty.status, 200);
+    assert.equal(empty.body.updatedAt, null);
+    assert.deepEqual(empty.body.plan, { direction: "", practical: "", route: "", action: "" });
+
+    const saved = await call(api.plan.PUT, "PUT", "/api/plan", bob, {
+      plan: { direction: "Aerospace", practical: "Lab visit", route: "University", action: "Apply in May", ignored: "x" },
+    });
+    assert.equal(saved.status, 200);
+    assert.ok(saved.body.updatedAt);
+    assert.deepEqual(saved.body.plan, { direction: "Aerospace", practical: "Lab visit", route: "University", action: "Apply in May" });
+
+    // Idempotent second update leaves exactly 1 row for bob
+    const updated = await call(api.plan.PUT, "PUT", "/api/plan", bob, {
+      plan: { direction: "Satellite systems", practical: "Lab visit", route: "University", action: "Apply in June" },
+    });
+    assert.equal(updated.status, 200);
+    assert.equal(updated.body.plan.direction, "Satellite systems");
+
+    // Cross-user isolation: create a second student carol; carol has empty plan and cannot read bob's plan
+    await call(api.users.POST, "POST", "/api/admin/users", admin, {
+      users: [{ email: "carol@example.com", name: "Carol", password: "carol-pass-123", role: "student" }],
+    });
+    const carol = await cookieFor("carol@example.com", "carol-pass-123");
+    const bobId = (await call(api.me.GET, "GET", "/api/auth/me", bob)).body.user.id;
+    const carolOwn = await call(api.plan.GET, "GET", "/api/plan", carol);
+    assert.equal(carolOwn.status, 200);
+    assert.equal(carolOwn.body.plan.direction, "");
+    assert.equal((await call(api.plan.GET, "GET", `/api/plan?user=${bobId}`, carol)).status, 403);
+
+    // Admin can read bob's plan read-only
+    const adminRead = await call(api.plan.GET, "GET", `/api/plan?user=${bobId}`, admin);
+    assert.equal(adminRead.status, 200);
+    assert.equal(adminRead.body.readOnly, true);
+    assert.equal(adminRead.body.plan.direction, "Satellite systems");
+
+    // Invalid plan payload rejected with 400
+    assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", bob, { plan: "bad" })).status, 400);
+    assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", bob, { plan: { direction: 123 } })).status, 400);
   });
 });

@@ -65,12 +65,12 @@ function downloadCsv(rows, filename) {
 }
 
 const inputCls =
-  "w-full rounded-md border border-black/15 bg-paper px-3 py-2 text-sm text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none focus:ring-2 focus:ring-stage-2/20";
+  "w-full rounded-2xl border border-line bg-page-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none focus:ring-2 focus:ring-stage-2/20";
 const primaryBtn =
-  "inline-flex items-center justify-center gap-1.5 rounded-md bg-stage-2 px-4 py-2 font-display text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60";
+  "inline-flex items-center justify-center gap-1.5 rounded-full bg-stage-1 px-5 py-2.5 font-display text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60";
 const smallBtn =
-  "inline-flex items-center gap-1.5 rounded-md border border-black/10 bg-paper px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-card disabled:opacity-60";
-const cardCls = "rounded-xl border border-black/5 bg-card p-5 md:p-6";
+  "inline-flex items-center gap-1.5 rounded-full border border-line bg-page-bg px-3 py-1.5 text-xs font-medium text-ink hover:bg-card disabled:opacity-60";
+const cardCls = "rounded-3xl border border-line bg-paper p-6 shadow-sm";
 
 function CopyButton({ text, label = "Copy" }) {
   const [copied, setCopied] = useState(false);
@@ -527,30 +527,35 @@ function AdminPanel({ me }) {
   }, [users]);
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
-      <AdminTabs />
-      <h1 className="font-display text-3xl font-bold text-ink md:text-4xl">Accounts</h1>
-      <p className="mt-2 max-w-2xl text-slate">
-        Everyone needs an account to open this site. Passwords are stored encrypted, so you only see them when you create or
-        reset them — pass them on to the person straight away.
-      </p>
-      {users && (
-        <p className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-card px-3 py-1 text-ink">
-            {counts.students} student{counts.students === 1 ? "" : "s"}
-          </span>
-          <span className="rounded-full bg-card px-3 py-1 text-ink">
-            {counts.admins} admin{counts.admins === 1 ? "" : "s"}
-          </span>
-          {counts.disabled > 0 && <span className="rounded-full bg-[#fdecec] px-3 py-1 text-[#9b1c1d]">{counts.disabled} disabled</span>}
+    <div className="bg-page-bg bg-space-grid">
+      <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-12">
+        <AdminTabs title="Manage" accent="accounts." />
+        <p className="max-w-2xl text-sm text-slate md:text-base">
+          Everyone needs an account to open this site. Passwords are stored encrypted, so you only see them when you create or
+          reset them — pass them on to the person straight away.
         </p>
-      )}
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <AddOne onDone={refresh} />
-        <AddMany onDone={refresh} />
-      </div>
-      <AccountList users={users} me={me} onChange={refresh} error={error} />
-    </section>
+        {users && (
+          <p className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="rounded-full border border-line bg-paper px-3.5 py-1 text-ink">
+              {counts.students} student{counts.students === 1 ? "" : "s"}
+            </span>
+            <span className="rounded-full border border-line bg-paper px-3.5 py-1 text-ink">
+              {counts.admins} admin{counts.admins === 1 ? "" : "s"}
+            </span>
+            {counts.disabled > 0 && <span className="rounded-full bg-[#fdecec] px-3.5 py-1 text-[#9b1c1d]">{counts.disabled} disabled</span>}
+          </p>
+        )}
+        <div className="mt-7 grid gap-6 lg:grid-cols-12">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
+            <AddOne onDone={refresh} />
+            <AddMany onDone={refresh} />
+          </div>
+          <div className="min-w-0 lg:col-span-7">
+            <AccountList users={users} me={me} onChange={refresh} error={error} />
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 

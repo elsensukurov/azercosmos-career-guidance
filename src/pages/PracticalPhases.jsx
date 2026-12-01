@@ -34,7 +34,7 @@ const phases = [
 export default function PracticalPhases() {
   return (
     <>
-      <PageHero lines={["TIME", "TO GET", "PRACTICAL!"]} accentIndex={2} color="stage-3" image={site.heroImages.practicalPhases} />
+      <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={site.heroImages.practicalPhases} />
 
       <section className="bg-paper pt-14 md:pt-16">
         <div className="mx-auto max-w-5xl px-5 md:px-8">

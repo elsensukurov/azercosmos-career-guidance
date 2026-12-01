@@ -111,43 +111,55 @@ export default function AdminProgress() {
   const avg = all.length ? Math.round(all.reduce((n, x) => n + x.pct, 0) / all.length) : 0;
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
-      <AdminTabs />
-      <h1 className="font-display text-3xl font-bold text-ink md:text-4xl">Progress</h1>
-      <p className="mt-2 max-w-2xl text-slate">
-        How much of each worksheet every student has filled in. Click a percentage to read that student's answers.
-      </p>
-
-      {data && (
-        <p className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-card px-3 py-1 text-ink">
-            {data.students.length} student{data.students.length === 1 ? "" : "s"}
-          </span>
-          <span className="rounded-full bg-card px-3 py-1 text-ink">{started} started</span>
-          <span className="rounded-full bg-card px-3 py-1 text-ink">{avg}% average completion</span>
+    <div className="bg-page-bg bg-space-grid">
+      <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-12">
+        <AdminTabs title="Track" accent="progress." />
+        <p className="max-w-2xl text-sm text-slate md:text-base">
+          How much of each worksheet every student has filled in. Click a percentage to read that student's answers.
         </p>
-      )}
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <label className="relative w-full max-w-xs">
-          <span className="sr-only">Search students</span>
-          <Search size={16} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by email or name"
-            className="w-full rounded-md border border-black/15 bg-paper py-2 pr-3 pl-9 text-sm text-ink focus:border-stage-2 focus:ring-2 focus:ring-stage-2/20 focus:outline-none"
-          />
-        </label>
-        {data && data.students.length > 0 && (
-          <button
-            type="button"
-            onClick={() => downloadCsv(data.worksheets, rows)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-black/10 bg-paper px-3 py-2 text-xs font-medium text-ink hover:bg-card"
-          >
-            <Download size={14} aria-hidden="true" /> Download as CSV
-          </button>
+        {data && (
+          <p className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="rounded-full border border-line bg-paper px-3.5 py-1 text-ink">
+              {data.students.length} student{data.students.length === 1 ? "" : "s"}
+            </span>
+            <span className="rounded-full border border-line bg-paper px-3.5 py-1 text-ink">{started} started</span>
+            <span className="rounded-full border border-line bg-paper px-3.5 py-1 text-ink">{avg}% average completion</span>
+          </p>
         )}
+
+        <div className="mt-7 rounded-3xl border border-line bg-paper p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-lg font-bold text-ink">Student progress</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="relative w-full sm:w-64">
+                <span className="sr-only">Search students</span>
+                <Search size={15} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate" />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search students"
+                  className="w-full rounded-full border border-line bg-page-bg py-2 pr-4 pl-9 text-xs text-ink focus:border-stage-2 focus:ring-2 focus:ring-stage-2/20 focus:outline-none"
+                />
+              </label>
+              {data && data.students.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => downloadCsv(data.worksheets, rows)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-page-bg px-4 py-2 font-display text-xs font-semibold text-ink hover:bg-card"
+                >
+                  <Download size={14} aria-hidden="true" /> Download CSV
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-4 text-xs text-slate">
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#2f8a4c]" /> Complete</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-stage-2" /> Half or more</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-stage-2/20" /> Started</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-card" /> Not started</span>
+          </div>
       </div>
 
       {summaryFor && (
@@ -178,23 +190,23 @@ export default function AdminProgress() {
           </p>
         )}
         {data && data.students.length > 0 && (
-          <div className="overflow-x-auto rounded-xl border border-black/5">
+          <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full text-left text-sm">
-              <thead className="bg-card text-xs text-slate">
+              <thead className="bg-page-bg text-xs text-slate">
                 <tr>
-                  <th className="sticky left-0 z-10 bg-card px-4 py-2.5 font-semibold uppercase tracking-wide">Student</th>
-                  <th className="px-3 py-2.5 font-semibold uppercase tracking-wide">Overall</th>
+                  <th className="sticky left-0 z-10 bg-page-bg px-4 py-3 font-semibold uppercase tracking-wide">Student</th>
+                  <th className="px-3 py-3 font-semibold uppercase tracking-wide">Overall</th>
                   {data.worksheets.map((w) => (
-                    <th key={w.id} className="min-w-28 px-3 py-2.5 align-bottom font-medium" title={documentById[w.id]?.title}>
+                    <th key={w.id} className="min-w-28 px-3 py-3 align-bottom font-medium" title={documentById[w.id]?.title}>
                       {shortTitle(w.id)}
                     </th>
                   ))}
-                  <th className="px-4 py-2.5 font-semibold uppercase tracking-wide whitespace-nowrap">Last activity</th>
+                  <th className="px-4 py-3 font-semibold uppercase tracking-wide whitespace-nowrap">Last activity</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map(({ s, sum }) => (
-                  <tr key={s.id} className="border-t border-black/5">
+                  <tr key={s.id} className="border-t border-line">
                     <td className="sticky left-0 z-10 bg-paper px-4 py-3">
                       <div className="font-medium text-ink">{s.name || s.email}</div>
                       {s.name && <div className="text-xs text-slate">{s.email}</div>}
@@ -230,6 +242,7 @@ export default function AdminProgress() {
           </div>
         )}
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

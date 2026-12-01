@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Check, CloudOff, Eye, Loader2, Minus, Plus } from "lucide-react";
+import { ArrowLeft, Check, CloudOff, Eye, Loader2 } from "lucide-react";
 import AiSummary from "../components/AiSummary";
 import { documentById } from "../data/documents";
+import worksheetLabels from "../../shared/worksheet-labels.js";
 import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers, worksheets } from "../worksheets/api";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -100,6 +101,8 @@ export default function Worksheet() {
   const [student, setStudent] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [edits, setEdits] = useState(0);
+  const [panelMode, setPanelMode] = useState("list");
+  const [activeId, setActiveId] = useState(null);
 
   const answersRef = useRef({});
   const dirty = useRef(false);
@@ -222,56 +225,65 @@ export default function Worksheet() {
   const readOnly = !["ready", "pending", "saving", "saved", "error", "local"].includes(status);
   const filled = countFilled(answers);
   const pct = percent(filled, sheet.fieldCount);
-  const zi = ZOOMS.indexOf(zoom);
   const back = student ? { to: "/admin/progress", label: "Progress" } : { to: doc.stagePath, label: doc.stage };
 
   return (
-    <div className="bg-card">
-      {/* toolbar */}
-      <div className="sticky top-0 z-20 border-b border-black/5 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 md:px-8">
-          <Link to={back.to} className="inline-flex items-center gap-1 text-sm font-medium text-stage-2 hover:underline">
-            <ArrowLeft size={16} aria-hidden="true" />
-            {back.label}
-          </Link>
-          <h1 className="min-w-0 flex-1 truncate font-display text-base font-semibold text-ink md:text-lg">{doc.title}</h1>
-          {fillable && (
-            <span className="flex items-center gap-2 text-xs font-medium text-slate">
-              <span
-                className="h-1.5 w-24 overflow-hidden rounded-full bg-black/10"
-                role="progressbar"
-                aria-valuenow={pct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Blanks filled in"
-              >
-                <span className="block h-full rounded-full bg-stage-2" style={{ width: `${pct}%` }} />
+    <div className="bg-page-bg bg-space-grid">
+      {/* Stage-colored worksheet hero */}
+      <section className="bg-stage-2 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 py-8 md:flex-row md:items-center md:px-8 md:py-10">
+          <div className="max-w-2xl">
+            <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-display text-xs font-semibold text-white hover:bg-white/25">
+              <ArrowLeft size={14} aria-hidden="true" />
+              {back.label}
+            </Link>
+            <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              {doc.title}
+            </h1>
+            <p className="mt-2 text-sm text-white/85 md:text-base">{doc.description}</p>
+            {fillable && (
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <span className="font-display text-sm font-bold">
+                  {filled} of {sheet.fieldCount} <span className="font-normal text-white/80">answers filled in</span>
+                </span>
+                <div className="h-2 w-40 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Blanks filled in">
+                  <div className="h-full rounded-full bg-white transition-all duration-300" style={{ width: `${pct}%` }} />
+                </div>
+                <span className="font-display text-xs font-bold">{pct}%</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* sticky toolbar */}
+      <div className="sticky top-[62px] z-20 border-b border-line bg-paper/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2.5 md:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="truncate font-display text-sm font-bold text-ink">{doc.title}</span>
+            {fillable && (
+              <span className="hidden text-xs font-medium text-slate sm:inline">
+                {filled}/{sheet.fieldCount} filled
               </span>
-              {filled}/{sheet.fieldCount} filled
-            </span>
-          )}
-          <SaveStatus status={status} error={error} />
-          <span className="flex items-center gap-1">
-            <button
-              type="button"
-              className="rounded-md border border-black/10 bg-paper p-1.5 text-ink hover:bg-card disabled:opacity-40"
-              onClick={() => setZoom(ZOOMS[zi - 1])}
-              disabled={zi <= 0}
-              aria-label="Zoom out"
-            >
-              <Minus size={14} />
-            </button>
-            <span className="w-11 text-center font-mono text-xs text-slate">{Math.round(zoom * 100)}%</span>
-            <button
-              type="button"
-              className="rounded-md border border-black/10 bg-paper p-1.5 text-ink hover:bg-card disabled:opacity-40"
-              onClick={() => setZoom(ZOOMS[zi + 1])}
-              disabled={zi >= ZOOMS.length - 1}
-              aria-label="Zoom in"
-            >
-              <Plus size={14} />
-            </button>
-          </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <SaveStatus status={status} error={error} />
+            <div className="flex items-center rounded-full border border-line bg-page-bg p-0.5" role="group" aria-label="Zoom">
+              {ZOOMS.map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  onClick={() => setZoom(z)}
+                  className={`rounded-full px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
+                    zoom === z ? "bg-ink text-paper" : "text-slate hover:text-ink"
+                  }`}
+                >
+                  {Math.round(z * 100)}%
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
         {student && (
           <div className="bg-navy text-white">
@@ -283,50 +295,151 @@ export default function Worksheet() {
         )}
       </div>
 
-      {/* pages */}
+      {/* pages + Your answers side panel */}
       <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
-      <div className="ws-pages overflow-x-auto px-4 py-6 md:py-10">
-        <div className="mx-auto space-y-6" style={{ width: `calc(min(880px, 100vw - 2rem) * ${zoom})` }}>
-          {sheet.pages.map((page, pi) => (
-            <div
-              key={pi}
-              className={`ws-page relative select-none overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/5 ${
-                readOnly ? "ws-readonly" : ""
-              }`}
-              style={{ aspectRatio: `1 / ${page.aspect}` }}
-              onContextMenu={(e) => {
-                if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
-              }}
-            >
-              <img
-                src={`/worksheet-pages/${docId}/${pi + 1}.webp`}
-                alt={`${doc.title} — page ${pi + 1} of ${sheet.pages.length}`}
-                draggable={false}
-                loading={pi === 0 ? "eager" : "lazy"}
-                className="pointer-events-none absolute inset-0 h-full w-full"
-              />
-              {page.fields.map((f, fi) => (
-                <Field
-                  key={f.id}
-                  field={f}
-                  value={answers[f.id]}
-                  onChange={update}
-                  readOnly={readOnly}
-                  label={`Page ${pi + 1}, ${f.type === "checkbox" ? "tick box" : "answer"} ${fi + 1} of ${page.fields.length}`}
-                />
+      <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
+        <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
+          <div className="ws-pages min-w-0 overflow-x-auto">
+            <div className="mx-auto space-y-6" style={{ width: `calc(min(880px, 100%) * ${zoom})` }}>
+              {sheet.pages.map((page, pi) => (
+                <div
+                  key={pi}
+                  className={`ws-page relative select-none overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/10 ${
+                    readOnly ? "ws-readonly" : ""
+                  }`}
+                  style={{ aspectRatio: `1 / ${page.aspect}` }}
+                  onContextMenu={(e) => {
+                    if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
+                  }}
+                >
+                  <img
+                    src={`/worksheet-pages/${docId}/${pi + 1}.webp`}
+                    alt={`${doc.title} — page ${pi + 1} of ${sheet.pages.length}`}
+                    draggable={false}
+                    loading={pi === 0 ? "eager" : "lazy"}
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                  />
+                  {page.fields.map((f, fi) => (
+                    <div key={f.id} onFocus={() => setActiveId(f.id)}>
+                      <Field
+                        field={f}
+                        value={answers[f.id]}
+                        onChange={update}
+                        readOnly={readOnly}
+                        label={`Page ${pi + 1}, ${f.type === "checkbox" ? "tick box" : "answer"} ${fi + 1} of ${page.fields.length}`}
+                      />
+                    </div>
+                  ))}
+                </div>
               ))}
             </div>
-          ))}
-          {["ready", "pending", "saving", "saved", "error", "readonly"].includes(status) && (
+          </div>
+
+          {fillable && (
+            <aside
+              aria-label="Your answers"
+              className={`rounded-3xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-[126px] ${
+                panelMode === "page" ? "hidden" : ""
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-line">
+                <h2 className="font-display text-base font-bold text-ink">Your answers</h2>
+                <div className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium" role="group" aria-label="Answer view">
+                  <button
+                    type="button"
+                    onClick={() => setPanelMode("list")}
+                    className={`rounded-full px-3 py-1 transition-colors ${panelMode === "list" ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}
+                  >
+                    List
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPanelMode("page")}
+                    className={`rounded-full px-3 py-1 transition-colors ${panelMode === "page" ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}
+                  >
+                    Page
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 max-h-[62vh] space-y-3 overflow-y-auto pr-1">
+                {sheet.pages
+                  .flatMap((p, pi) => p.fields.map((f) => ({ ...f, page: pi + 1 })))
+                  .map((f, idx) => {
+                    const prompt = worksheetLabels[docId]?.[f.id];
+                    const label = prompt && prompt.length > 2 ? prompt : `Page ${f.page} · Question ${idx + 1}`;
+                    const val = answers[f.id];
+                    const isActive = activeId === f.id;
+                    return (
+                      <div
+                        key={f.id}
+                        className={`rounded-2xl border p-3 transition-colors ${
+                          isActive ? "border-stage-2 bg-stage-2/5 ring-2 ring-stage-2/15" : "border-line bg-page-bg"
+                        }`}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stage-2/15 font-display text-[11px] font-bold text-stage-2">
+                            {idx + 1}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-medium leading-snug text-ink">{label}</p>
+                            {f.type === "checkbox" ? (
+                              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-slate">
+                                <input
+                                  type="checkbox"
+                                  checked={val === true}
+                                  disabled={readOnly}
+                                  onFocus={() => setActiveId(f.id)}
+                                  onChange={(e) => update(f.id, e.target.checked)}
+                                  className="h-4 w-4 rounded border-line text-stage-2 focus:ring-stage-2"
+                                />
+                                {val === true ? "Checked" : "Unchecked"}
+                              </label>
+                            ) : (
+                              <input
+                                type="text"
+                                value={val ?? ""}
+                                readOnly={readOnly}
+                                maxLength={2000}
+                                placeholder="Tap to answer"
+                                onFocus={() => setActiveId(f.id)}
+                                onChange={(e) => update(f.id, e.target.value)}
+                                className="mt-2 w-full rounded-xl border border-line bg-paper px-3 py-1.5 text-xs text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none"
+                              />
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </aside>
+          )}
+        </div>
+
+        {fillable && panelMode === "page" && (
+          <div className="mt-4 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setPanelMode("list")}
+              className="rounded-full border border-line bg-paper px-4 py-1.5 font-display text-xs font-semibold text-ink hover:bg-card"
+            >
+              Show “Your answers” list
+            </button>
+          </div>
+        )}
+
+        {["ready", "pending", "saving", "saved", "error", "readonly"].includes(status) && (
+          <div className="mx-auto mt-8 max-w-4xl">
             <AiSummary
               docId={docId}
               userId={student ? studentId : undefined}
               edits={edits}
               busy={["pending", "saving", "error"].includes(status)}
-              surface="bg-paper shadow-sm ring-1 ring-black/5"
+              surface="bg-paper border border-line shadow-sm"
             />
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

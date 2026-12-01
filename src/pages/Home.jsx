@@ -10,19 +10,22 @@ import SupportersGrid from "../components/SupportersGrid";
 import Reveal from "../components/Reveal";
 
 const STAGE_CARDS = [
-  { key: "getStarted", to: "/get-started", label: "Get Started", color: "stage-1", img: "/images/figma/stage-1.png", darkInk: false },
-  { key: "potential", to: "/potential", label: "Potential", color: "stage-2", img: "/images/figma/stage-2.png", darkInk: false },
-  { key: "practical", to: "/practical-phases", label: "Practical Phases", color: "stage-3", img: "/images/figma/stage-3.png", darkInk: true },
-  { key: "training", to: "/training", label: "Training", color: "stage-4", img: "/images/figma/stage-4.png", darkInk: true },
-  { key: "documents", to: "/documents", label: "Documents", color: "stage-5", img: "/images/figma/stage-5.png", darkInk: false },
-  { key: "conclusion", to: "/conclusion", label: "Conclusion", color: "stage-6", img: "/images/figma/stage-6.png", darkInk: false },
+  { key: "getStarted", to: "/get-started", label: "Get Started", short: "Get Started", color: "stage-1", img: "/images/figma/stage-1.png", darkInk: false },
+  { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", img: "/images/figma/stage-2.png", darkInk: false },
+  { key: "practical", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", img: "/images/figma/stage-3.png", darkInk: true },
+  { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", img: "/images/figma/stage-4.png", darkInk: true },
+  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", img: "/images/figma/stage-5.png", darkInk: false },
+  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", img: "/images/figma/stage-6.png", darkInk: false },
 ];
 
-const HERO_CARDS = [
-  { role: "Future engineer", img: "/images/figma/hero-center.png", cls: "col-span-2 row-span-2 min-h-[210px]" },
-  { role: "Lab scientist", img: "/images/figma/stage-3.png", cls: "min-h-[100px]" },
-  { role: "Data analyst", img: "/images/figma/stage-2.png", cls: "min-h-[100px]" },
-  { role: "Mission lawyer", img: "/images/figma/stage-5.png", cls: "col-span-2 min-h-[96px]" },
+// Positioned along a parabolic arc matching Figma 836:2's curved mission timeline
+const TIMELINE_OFFSETS = [
+  "lg:-translate-y-4",
+  "lg:translate-y-0",
+  "lg:translate-y-3",
+  "lg:translate-y-3",
+  "lg:translate-y-0",
+  "lg:-translate-y-4",
 ];
 
 function computeStageStats(progress) {
@@ -75,26 +78,49 @@ export default function Home() {
 
   return (
     <div className="bg-page-bg bg-space-grid">
-      {/* ── Space Hero ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-space-hero text-white">
+      {/* ── Space Hero (Figma 836:2) ───────────────────────────────────── */}
+      <section
+        className="relative overflow-hidden text-white"
+        style={{
+          background:
+            "radial-gradient(circle at 74% 44%, #0d3c66 0%, #07223d 32%, #041426 65%, #020914 100%)",
+        }}
+      >
+        {/* Subtle starfield */}
         <div
-          className="pointer-events-none absolute -right-24 -top-24 h-[520px] w-[520px] rounded-full opacity-25"
-          style={{ background: "radial-gradient(circle, rgba(248,181,0,0.5) 0%, transparent 65%)" }}
           aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-75"
+          style={{
+            backgroundImage: [
+              "radial-gradient(1.5px 1.5px at 8% 18%, rgba(255,255,255,0.75), transparent)",
+              "radial-gradient(1px 1px at 22% 35%, rgba(255,255,255,0.55), transparent)",
+              "radial-gradient(1.5px 1.5px at 34% 14%, rgba(255,255,255,0.65), transparent)",
+              "radial-gradient(1px 1px at 48% 28%, rgba(255,255,255,0.5), transparent)",
+              "radial-gradient(1.5px 1.5px at 62% 12%, rgba(255,255,255,0.75), transparent)",
+              "radial-gradient(1px 1px at 78% 22%, rgba(255,255,255,0.6), transparent)",
+              "radial-gradient(1.5px 1.5px at 91% 42%, rgba(255,255,255,0.7), transparent)",
+              "radial-gradient(1px 1px at 14% 72%, rgba(255,255,255,0.55), transparent)",
+              "radial-gradient(1.5px 1.5px at 42% 82%, rgba(255,255,255,0.65), transparent)",
+              "radial-gradient(1px 1px at 68% 76%, rgba(255,255,255,0.5), transparent)",
+              "radial-gradient(1.5px 1.5px at 86% 68%, rgba(255,255,255,0.65), transparent)",
+            ].join(", "),
+          }}
         />
 
-        <div className="mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-8 md:pt-20 md:pb-14">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
+        <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-8 md:pt-16 md:pb-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            {/* Left headline + CTAs */}
+            <div className="lg:col-span-5">
+              <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[72px]">
                 Find your
-                <span className="mt-1 block text-lime">
-                  future.<span className="ml-2 inline-block h-10 w-1 align-middle bg-lime/80 md:h-12" aria-hidden="true" />
+                <span className="mt-1 block text-[#38b6ff]">
+                  future.
+                  <span
+                    className="ml-2 inline-block h-11 w-[3px] align-middle bg-[#38b6ff] shadow-[0_0_14px_#38b6ff] sm:h-14"
+                    aria-hidden="true"
+                  />
                 </span>
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
-                Discover your strengths, explore real career paths, and build your personal orientation plan across six guided stages.
-              </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
@@ -115,45 +141,127 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative mx-auto grid max-w-md grid-cols-3 gap-3 rounded-3xl border border-white/15 bg-white/5 p-3 backdrop-blur-sm">
-                {HERO_CARDS.map((card) => (
-                  <div key={card.role} className={`relative overflow-hidden rounded-2xl ${card.cls}`}>
-                    <img src={card.img} alt={card.role} className="h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2.5 py-0.5 font-display text-[11px] font-medium text-white backdrop-blur-sm">
-                      {card.role}
-                    </span>
-                  </div>
-                ))}
+            {/* Right orbital wireframe globe + satellite + 4 floating career cards */}
+            <div className="lg:col-span-7">
+              <div className="relative mx-auto h-[340px] max-w-[540px] sm:h-[400px]">
+                {/* Orbital wireframe globe + satellite SVG */}
+                <svg
+                  viewBox="0 0 520 400"
+                  fill="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                >
+                  {/* Outer atmosphere glow */}
+                  <circle cx="275" cy="205" r="175" stroke="rgba(127,178,238,0.18)" strokeWidth="1" />
+                  <circle cx="275" cy="205" r="158" stroke="rgba(127,178,238,0.24)" strokeWidth="1.2" />
+                  {/* Latitude rings */}
+                  <ellipse cx="275" cy="205" rx="158" ry="44" stroke="rgba(127,178,238,0.18)" strokeWidth="1" />
+                  <ellipse cx="275" cy="205" rx="158" ry="96" stroke="rgba(127,178,238,0.14)" strokeWidth="1" />
+                  <ellipse cx="275" cy="205" rx="146" ry="136" stroke="rgba(127,178,238,0.12)" strokeWidth="1" />
+                  {/* Longitude arcs */}
+                  <ellipse cx="275" cy="205" rx="48" ry="158" stroke="rgba(127,178,238,0.18)" strokeWidth="1" />
+                  <ellipse cx="275" cy="205" rx="104" ry="158" stroke="rgba(127,178,238,0.14)" strokeWidth="1" />
+                  <line x1="117" y1="205" x2="433" y2="205" stroke="rgba(127,178,238,0.14)" strokeWidth="1" />
+                  <line x1="275" y1="47" x2="275" y2="363" stroke="rgba(127,178,238,0.14)" strokeWidth="1" />
+                  {/* Dashed orbital trajectory */}
+                  <ellipse
+                    cx="275"
+                    cy="205"
+                    rx="225"
+                    ry="86"
+                    transform="rotate(-16 275 205)"
+                    stroke="rgba(127,178,238,0.38)"
+                    strokeWidth="1.2"
+                    strokeDasharray="4 5"
+                  />
+                  {/* Satellite icon at top-right */}
+                  <g transform="translate(392, 46) rotate(-22)">
+                    <rect x="-34" y="-6" width="24" height="12" rx="2" fill="#2563eb" stroke="#93c5fd" strokeWidth="1" />
+                    <rect x="10" y="-6" width="24" height="12" rx="2" fill="#2563eb" stroke="#93c5fd" strokeWidth="1" />
+                    <rect x="-7" y="-8" width="14" height="16" rx="3" fill="#e2e8f0" />
+                    <circle cx="0" cy="11" r="2.5" fill="#38bdf8" />
+                  </g>
+                </svg>
+
+                {/* Card 1: Future engineer (center-large) */}
+                <div className="absolute left-[22%] top-[14%] z-10 h-[56%] w-[41%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl">
+                  <img src="/images/figma/hero-center.png" alt="Future engineer" className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display text-[11px] font-bold text-[#06213a] shadow">
+                    Future engineer
+                  </span>
+                </div>
+
+                {/* Card 2: Lab scientist (top-right) */}
+                <div className="absolute right-[2%] top-[28%] z-20 h-[28%] w-[30%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                  <img src="/images/figma/stage-3.png" alt="Lab scientist" className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
+                    Lab scientist
+                  </span>
+                </div>
+
+                {/* Card 3: Data analyst (bottom-left, clear of Future engineer) */}
+                <div className="absolute left-[2%] bottom-[6%] z-20 h-[27%] w-[27%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                  <img src="/images/figma/stage-2.png" alt="Data analyst" className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
+                    Data analyst
+                  </span>
+                </div>
+
+                {/* Card 4: Lawyer (bottom-right) */}
+                <div className="absolute right-[6%] bottom-[4%] z-20 h-[28%] w-[29%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                  <img src="/images/figma/stage-5.png" alt="Lawyer" className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
+                    Lawyer
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* 6-stop horizontal mission timeline */}
-          <nav aria-label="Mission timeline" className="mt-12 border-t border-white/15 pt-6">
-            <ol className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {/* 6-stop curved mission timeline */}
+          <nav aria-label="Mission timeline" className="relative mt-10 pt-4 pb-2">
+            {/* Curved arc behind timeline nodes on desktop */}
+            <svg
+              viewBox="0 0 1200 72"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-1 hidden h-16 w-full lg:block"
+            >
+              <path
+                d="M 0 10 Q 600 74 1200 10"
+                stroke="rgba(127, 178, 238, 0.32)"
+                strokeWidth="1.5"
+              />
+            </svg>
+
+            <ol className="relative grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:items-end">
               {nav.map((item, idx) => {
                 const isNext = nextItem?.stage.to === item.to;
                 return (
-                  <li key={item.to}>
+                  <li key={item.to} className={TIMELINE_OFFSETS[idx]}>
                     <Link
                       to={item.to}
-                      className="group flex flex-col items-start gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/10"
+                      className="group flex flex-col items-center gap-2.5 rounded-xl px-2 py-1.5 text-center transition-colors hover:bg-white/5"
                     >
-                      <span className="flex items-center gap-2">
-                        <span
-                          className={`h-2.5 w-2.5 rounded-full transition-transform group-hover:scale-125 ${
-                            isNext ? "bg-white ring-4 ring-white/25" : "border border-white/60 bg-transparent"
-                          }`}
-                        />
-                        <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-white/60">
-                          0{idx + 1}
-                        </span>
-                      </span>
-                      <span className={`font-display text-xs font-semibold ${isNext ? "text-white" : "text-white/80 group-hover:text-white"}`}>
+                      <span
+                        className={`font-display text-xs transition-colors ${
+                          isNext ? "font-bold text-white" : "font-medium text-white/65 group-hover:text-white"
+                        }`}
+                      >
                         {item.label}
                       </span>
+                      <span
+                        className={`h-3 w-3 rounded-full transition-transform group-hover:scale-125 ${
+                          isNext
+                            ? "bg-white shadow-[0_0_0_5px_rgba(255,255,255,0.22),0_0_16px_rgba(56,182,255,0.85)]"
+                            : "border-2 border-white/60 bg-[#05182d]"
+                        }`}
+                      />
                     </Link>
                   </li>
                 );
@@ -163,7 +271,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Welcome Back Dashboard ─────────────────────────────────────── */}
+      {/* ── Section 2: Welcome Back Dashboard ──────────────────────────── */}
       <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
@@ -223,8 +331,8 @@ export default function Home() {
                 const c = stageClasses[s.color];
                 return (
                   <div key={s.key} className="grid grid-cols-[112px_1fr_38px] items-center gap-3 text-xs">
-                    <span className="truncate font-medium text-slate">{s.label}</span>
-                    <div className="h-2 overflow-hidden rounded-full bg-card">
+                    <span className="truncate font-medium text-slate">{s.short}</span>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-card">
                       <div className={`h-full rounded-full ${c.bg}`} style={{ width: `${st.pct}%` }} />
                     </div>
                     <span className="text-right font-display font-semibold text-ink">{st.pct}%</span>
@@ -249,7 +357,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Your Mission Path (6 Stage Cards) ──────────────────────────── */}
+      {/* ── Section 3: Your Mission Path (6 Stage Cards) ───────────────── */}
       <section id="mission-path" className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
@@ -266,18 +374,15 @@ export default function Home() {
               <Reveal key={s.key} delay={i * 50}>
                 <Link
                   to={s.to}
-                  className={`group relative flex h-52 flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-sm transition-transform hover:-translate-y-1 ${c.bg} ${inkCls}`}
+                  className={`group relative flex h-56 flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-sm transition-transform hover:-translate-y-1 ${c.bg} ${inkCls}`}
                 >
                   <img
                     src={s.img}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-2/3 object-cover opacity-30 mix-blend-luminosity transition-transform duration-300 group-hover:scale-105"
+                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-2/3 object-cover opacity-35 mix-blend-luminosity transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-display text-xs font-bold uppercase tracking-widest opacity-80">
-                      0{i + 1}
-                    </span>
+                  <div className="relative z-10 flex justify-end">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm transition-transform group-hover:rotate-12">
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </span>
@@ -285,10 +390,10 @@ export default function Home() {
 
                   <div className="relative z-10">
                     <h3 className="font-display text-2xl font-bold">{s.label}</h3>
-                    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/15">
+                    <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-black/15">
                       <div
-                        className="h-full rounded-full bg-white/85"
-                        style={{ width: `${st.total ? Math.max(st.pct, 6) : 15}%` }}
+                        className="h-full rounded-full bg-white/90"
+                        style={{ width: `${st.total ? Math.max(st.pct, 6) : 14}%` }}
                       />
                     </div>
                   </div>
@@ -299,7 +404,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Editorial Statement ────────────────────────────────────────── */}
+      {/* ── Section 4: Editorial Statement ─────────────────────────────── */}
       <section className="mx-auto max-w-5xl px-5 py-16 text-center md:px-8 md:py-24">
         <Reveal>
           <p className="font-display text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl md:text-6xl">
@@ -329,14 +434,19 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* ── Stuck? Just Ask. (Career Helper Banner) ────────────────────── */}
+      {/* ── Section 5: Stuck? Just Ask. (Career Helper Banner) ─────────── */}
       <section className="mx-auto max-w-7xl px-5 pb-14 md:px-8">
-        <Reveal className="grid items-center gap-8 overflow-hidden rounded-3xl bg-space-hero p-8 text-white shadow-lg md:p-12 lg:grid-cols-12">
+        <Reveal
+          className="grid items-center gap-8 overflow-hidden rounded-3xl p-8 text-white shadow-lg md:p-12 lg:grid-cols-12"
+          style={{
+            background: "radial-gradient(circle at 80% 50%, #0d3c66 0%, #051e36 55%, #020f1d 100%)",
+          }}
+        >
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
               Stuck? Just ask.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-white/75 md:text-base">
               Ask the Career Helper about internships, CVs, study paths, or how to tackle any worksheet.
             </p>
             <button
@@ -362,11 +472,16 @@ export default function Home() {
             <div className="ml-auto max-w-sm rounded-2xl rounded-br-sm bg-stage-2 px-4 py-3 text-sm text-white shadow">
               Mühəndis olmaq üçün hansı fənlər vacibdir?
             </div>
+            <div className="flex items-center gap-1.5 pl-2 pt-1" aria-hidden="true">
+              <span className="h-2 w-2 rounded-full bg-white/40" />
+              <span className="h-2 w-2 rounded-full bg-white/60" />
+              <span className="h-2 w-2 rounded-full bg-white/40" />
+            </div>
           </div>
         </Reveal>
       </section>
 
-      {/* ── Supported By ───────────────────────────────────────────────── */}
+      {/* ── Section 6: Supported By ────────────────────────────────────── */}
       <SupportersGrid />
     </div>
   );
