@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { site, nav } from "../config/site";
@@ -6,20 +6,31 @@ import { stageClasses } from "../config/colors";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const tagColors = ["text-stage-2", "text-stage-3", "text-stage-1"];
+  const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === "dark");
+
+  useEffect(() => {
+    const obs = new MutationObserver(() => {
+      setIsDark(document.documentElement.dataset.theme === "dark");
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, []);
+
+  const tagColors = ["text-stage-2", "text-stage-3", "text-ink"];
+  const logoSrc = isDark ? "/logo/space-academy-logo-white.png" : site.logoSrc;
 
   return (
-    <header className="border-b border-black/5 bg-paper">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-8">
-        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          {site.logoSrc && (
-            <img src={site.logoSrc} alt={site.organization} className="h-9 w-auto md:h-11" />
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
+        <Link to="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+          {logoSrc && (
+            <img src={logoSrc} alt={site.organization} className="h-8 w-auto md:h-9" />
           )}
           <span className="flex flex-col">
-            <span className="font-display text-xl font-bold tracking-tight text-ink">
-              {site.name}
+            <span className="font-display text-base font-bold tracking-tight text-ink md:text-lg leading-tight">
+              CAREER GUIDANCE
             </span>
-            <span className="font-display text-xs font-medium tracking-wide text-slate">
+            <span className="font-display text-[11px] font-medium tracking-wide text-slate">
               {site.taglineWords.map((w, i) => (
                 <span key={w} className={i > 0 ? "ml-1" : ""}>
                   <span className={tagColors[i % tagColors.length]}>{w}</span>
@@ -29,17 +40,35 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden lg:block">
-          <ul className="flex items-center gap-2">
+        <nav className="hidden xl:block" aria-label="Primary">
+          <ul className="flex items-center gap-1.5">
+            <li>
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) =>
+                  `inline-flex items-center rounded-full px-4 py-2 font-display text-xs font-semibold transition-colors ${
+                    isActive
+                      ? "bg-ink text-paper shadow-sm"
+                      : "text-ink/80 hover:bg-card hover:text-ink"
+                  }`
+                }
+              >
+                Home
+              </NavLink>
+            </li>
             {nav.map((item) => {
               const c = stageClasses[item.color];
+              const isGold = item.color === "stage-3";
               return (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
                     className={({ isActive }) =>
-                      `btn-pop inline-flex items-center rounded-md px-5 py-2.5 font-display text-sm font-semibold text-white transition-opacity ${c.bg} ${
-                        isActive ? "opacity-100 ring-2 ring-offset-2 ring-black/10" : "opacity-90 hover:opacity-100"
+                      `inline-flex items-center rounded-full px-4 py-2 font-display text-xs font-semibold transition-all ${
+                        isActive
+                          ? `${c.bg} ${isGold ? "text-[#022d51]" : "text-white"} shadow-sm`
+                          : `${c.text} hover:bg-card`
                       }`
                     }
                   >
@@ -53,7 +82,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="rounded-md p-2 text-ink hover:bg-card lg:hidden"
+          className="rounded-full p-2 text-ink hover:bg-card xl:hidden"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
@@ -63,16 +92,33 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-black/5 bg-paper lg:hidden">
+        <nav className="border-t border-line bg-paper xl:hidden" aria-label="Mobile">
           <ul className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4">
+            <li>
+              <NavLink
+                to="/"
+                end
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  `block rounded-full px-4 py-2.5 text-center font-display text-sm font-semibold ${
+                    isActive ? "bg-ink text-paper" : "bg-card text-ink"
+                  }`
+                }
+              >
+                Home
+              </NavLink>
+            </li>
             {nav.map((item) => {
               const c = stageClasses[item.color];
+              const isGold = item.color === "stage-3";
               return (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
                     onClick={() => setOpen(false)}
-                    className={`btn-pop block rounded-md px-4 py-2.5 text-center font-display text-sm font-semibold text-white ${c.bg}`}
+                    className={`block rounded-full px-4 py-2.5 text-center font-display text-sm font-semibold ${c.bg} ${
+                      isGold ? "text-[#022d51]" : "text-white"
+                    }`}
                   >
                     {item.label}
                   </NavLink>
