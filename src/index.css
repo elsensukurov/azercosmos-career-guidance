@@ -446,3 +446,44 @@ textarea.ws-field {
 }
 
 /* FIGMA_VERIFIED_PRECISION_END */
+
+
+/* Figma Visual Completion: Admin, Worksheet, responsive cards — presentation only. */
+@media (min-width: 1280px) {
+  .figma-admin-layout { max-width: 1440px; width: 100%; padding-inline: 4.4%; }
+  .figma-admin-hero { height: 290px; min-height: 290px; border-radius: 36px; }
+  .figma-admin-layout .figma-admin-table { border-radius: 28px; }
+  .figma-worksheet-hero-inner, .figma-worksheet-page #worksheet-pages,
+  .figma-worksheet-toolbar > div { max-width: 1440px; width: 100%; padding-inline: 4.4%; }
+}
+@media (min-width: 768px) {
+  .figma-admin-hero { border-radius: 36px; }
+  .figma-worksheet-hero-image { border-radius: 30px; }
+  .figma-worksheet-photo { min-height: 260px; }
+}
+@media (max-width: 767px) {
+  /* Figma R6 Worksheet 390: 838px hero at a 390px viewport.
+     Keep the real field editor below the hero, never scale inputs or change save logic. */
+  .figma-worksheet-hero { min-height: 838px; }
+  .figma-worksheet-hero-inner {
+    display: flex; flex-direction: column; justify-content: flex-start;
+    align-items: stretch; width: 100%; min-height: 838px;
+    gap: 22px; padding: 26px 22px 34px;
+  }
+  .figma-worksheet-hero-inner > div:first-child { width: 100%; max-width: none; }
+  .figma-worksheet-hero-image {
+    display: block; width: 100%; margin-top: auto;
+    height: 320px; min-height: 320px; flex-shrink: 0;
+    border-radius: 22px;
+  }
+  .figma-worksheet-photo { width:100%; height:100%; object-fit:cover; }
+  .figma-worksheet-hero h1 { overflow-wrap: anywhere; }
+  .figma-admin-layout { padding-inline: 17px; }
+  .figma-admin-hero { min-height: 235px; border-radius: 28px; }
+  .figma-admin-layout .figma-admin-card,
+  .figma-admin-layout .figma-admin-table { border-radius: 24px; }
+}
+@media (max-width: 360px) {
+  .figma-worksheet-hero-inner { padding-inline: 17px; }
+  .figma-worksheet-hero h1 { font-size: clamp(26px, 8vw, 36px); }
+}

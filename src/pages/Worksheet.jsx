@@ -232,10 +232,10 @@ export default function Worksheet() {
   const stageTone = stageClasses[stageMeta.color] ?? stageClasses["stage-2"];
 
   return (
-    <div className="bg-page-bg bg-space-grid">
+    <div className="figma-worksheet-page bg-page-bg bg-space-grid">
       {/* Stage-colored worksheet hero */}
-      <section className={`${stageTone.bg} text-white`}>
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[minmax(0,1fr)_380px] md:items-center md:px-8 md:py-10">
+      <section className={`figma-worksheet-hero ${stageTone.bg} text-white`}>
+        <div className="figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[minmax(0,1fr)_380px] md:items-center md:px-8 md:py-10">
           <div className="max-w-2xl">
             <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-display text-xs font-semibold text-white hover:bg-white/25">
               <ArrowLeft size={14} aria-hidden="true" />
@@ -265,11 +265,11 @@ export default function Worksheet() {
             )}
           </div>
 
-          <div className="hidden overflow-hidden rounded-[28px] border border-white/20 bg-white/10 shadow-2xl md:block">
+          <div className="figma-worksheet-hero-image overflow-hidden rounded-[22px] border border-white/20 bg-white/10 shadow-2xl md:rounded-[30px]">
             <img
               src={stageMeta.hero?.src}
               alt={stageMeta.hero?.alt || ""}
-              className="h-[260px] w-full object-cover"
+              className="figma-worksheet-photo h-[260px] w-full object-cover"
               style={{ objectPosition: stageMeta.hero?.position || "center" }}
             />
           </div>
@@ -277,7 +277,7 @@ export default function Worksheet() {
       </section>
 
       {/* sticky toolbar */}
-      <div className="sticky top-[62px] z-20 border-b border-line bg-paper/95 backdrop-blur">
+      <div className="figma-worksheet-toolbar sticky top-[62px] z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2.5 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold text-ink">{doc.title}</span>
