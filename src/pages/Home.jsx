@@ -198,8 +198,8 @@ export default function Home() {
                     className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
                   />
                   <div className="relative z-10 flex justify-end">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm transition-transform group-hover:rotate-12">
-                      <ArrowUpRight size={16} aria-hidden="true" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm">
+                      <ArrowUpRight size={16} aria-hidden="true" className="motion-safe:transition-transform group-hover:-rotate-45 group-focus-visible:-rotate-45" />
                     </span>
                   </div>
 
