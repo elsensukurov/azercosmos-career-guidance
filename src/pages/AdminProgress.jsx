@@ -112,7 +112,7 @@ export default function AdminProgress() {
 
   return (
     <div className="bg-page-bg bg-space-grid">
-      <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-12">
+      <section className="figma-admin-layout mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-6">
         <AdminTabs title="Track" accent="progress." />
         <p className="max-w-2xl text-sm text-slate md:text-base">
           How much of each worksheet every student has filled in. Click a percentage to read that student's answers.
@@ -128,7 +128,7 @@ export default function AdminProgress() {
           </p>
         )}
 
-        <div className="mt-7 rounded-3xl border border-line bg-paper p-6 shadow-sm">
+        <div className="figma-admin-table mt-7 rounded-[24px] border border-line bg-paper p-6 shadow-sm md:rounded-[28px]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-lg font-bold text-ink">Student progress</h2>
             <div className="flex flex-wrap items-center gap-3">

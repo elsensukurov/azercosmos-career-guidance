@@ -37,10 +37,10 @@ const exerciseCards = [
 
 export default function Potential() {
   return (
-    <div className="bg-page-bg">
-      <PageHero lines={["Discover your", "strengths."]} accentIndex={1} color="stage-2" image={site.heroImages.potential} />
+    <div className="figma-stage-page bg-page-bg">
+      <PageHero lines={["Discover your", "strengths."]} accentIndex={1} color="stage-2" image={site.heroImages.potential} subtitle={"Find what you're good at."} />
 
-      <section className="bg-page-bg bg-space-grid">
+      <section className="figma-stage-page bg-page-bg bg-space-grid">
         <div className="mx-auto max-w-5xl px-5 pb-4 pt-14 md:px-8 md:pb-6 md:pt-16">
           <Reveal
             as="p"

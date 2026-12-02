@@ -39,7 +39,7 @@ export default function Documents() {
     return map;
   },[progress]);
   const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress) === filter)})).filter(group => group.items.length),[filter,progress]);
-  return <div className="bg-page-bg bg-space-grid">
+  return <div className="figma-stage-page bg-page-bg bg-space-grid">
     <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={site.heroImages.documents} subtitle="Everything you filled in, in one place."/>
     <section className="mx-auto max-w-5xl px-5 pb-10 pt-14 md:px-8 md:pb-20 md:pt-20">
       <Reveal as="h2" className="max-w-4xl font-display text-[clamp(27px,3.5vw,45px)] font-semibold leading-[1.18] tracking-[-.035em] text-ink">

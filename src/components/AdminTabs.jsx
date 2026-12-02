@@ -9,7 +9,7 @@ export default function AdminTabs({ title = "Manage", accent = "accounts." }) {
     }`;
 
   return (
-    <div className="mb-8 flex flex-col justify-between gap-6 rounded-3xl bg-stage-1 p-7 text-white shadow-sm sm:flex-row sm:items-end md:p-10">
+    <div className="figma-admin-hero mb-7 flex flex-col justify-between gap-6 rounded-[28px] bg-stage-1 p-7 text-white shadow-sm sm:flex-row sm:items-end md:rounded-[36px] md:p-10">
       <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
         {title} <span className="font-light text-white/85">{accent}</span>
       </h1>

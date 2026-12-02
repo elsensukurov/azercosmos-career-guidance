@@ -38,10 +38,10 @@ const checklist = [
 export default function PracticalPhases() {
   const [selectedPhase, setSelectedPhase] = useState(0);
   return (
-    <div className="bg-page-bg">
-      <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={site.heroImages.practicalPhases} />
+    <div className="figma-stage-page bg-page-bg">
+      <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={site.heroImages.practicalPhases} subtitle={"Try real work for a day."} />
 
-      <section className="bg-page-bg bg-space-grid">
+      <section className="figma-stage-page bg-page-bg bg-space-grid">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal
             as="p"

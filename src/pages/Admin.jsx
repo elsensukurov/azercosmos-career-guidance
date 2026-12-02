@@ -70,7 +70,7 @@ const primaryBtn =
   "inline-flex items-center justify-center gap-1.5 rounded-full bg-navy px-5 py-2.5 font-display text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60";
 const smallBtn =
   "inline-flex items-center gap-1.5 rounded-full border border-line bg-page-bg px-3 py-1.5 text-xs font-medium text-ink hover:bg-card disabled:opacity-60";
-const cardCls = "rounded-3xl border border-line bg-paper p-5 shadow-sm md:p-6";
+const cardCls = "figma-admin-card rounded-[24px] border border-line bg-paper p-5 shadow-sm md:rounded-[28px] md:p-6";
 
 function CopyButton({ text, label = "Copy" }) {
   const [copied, setCopied] = useState(false);
@@ -454,7 +454,7 @@ function AccountList({ users, me, onChange, error }) {
   }, [users, query]);
 
   return (
-    <div className="rounded-3xl border border-line bg-paper p-4 shadow-sm md:p-5">
+    <div className="figma-admin-table rounded-[24px] border border-line bg-paper p-4 shadow-sm md:rounded-[28px] md:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-display text-xl font-semibold text-ink">All accounts</h2>
         <label className="relative w-full max-w-xs">
@@ -522,7 +522,7 @@ function AdminPanel({ me }) {
 
   return (
     <div className="bg-page-bg bg-space-grid">
-      <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-12">
+      <section className="figma-admin-layout mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-6">
         <AdminTabs title="Manage" accent="accounts." />
         <p className="max-w-2xl text-sm text-slate md:text-base">
           Everyone needs an account to open this site. Passwords are stored encrypted, so you only see them when you create or

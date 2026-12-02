@@ -242,7 +242,7 @@ export default function Conclusion() {
   };
 
   return (
-    <div className="bg-page-bg bg-space-grid">
+    <div className="figma-stage-page bg-page-bg bg-space-grid">
       <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Turn it all into one plan." image={site.heroImages.conclusion} />
 
       <section>
