@@ -2,16 +2,22 @@ import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 
+function loadSelections(key) {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(key) || "{}");
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function Checklist({ items, stage = "get-started", color = "stage-1" }) {
   const { user } = useAuth();
   const key = `azc-checklist-v1:${user?.id ?? "guest"}:${stage}`;
-  const [checked, setChecked] = useState({});
+  const [checked, setChecked] = useState(() => loadSelections(key));
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(key) || "{}");
-      setChecked(saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {});
-    } catch { setChecked({}); }
+    setChecked(loadSelections(key));
   }, [key]);
 
   const toggle = (index) => {
@@ -24,11 +30,11 @@ export default function Checklist({ items, stage = "get-started", color = "stage
 
   return (
     <div>
-      <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-paper shadow-sm">
+      <ul className="divide-y divide-line border-y border-line">
         {items.map((item, i) => (
           <li key={`${i}-${item}`}>
-            <label className="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 hover:bg-page-bg">
-              <span className="text-[15px] leading-snug text-ink">{item}</span>
+            <label className="flex min-h-[76px] cursor-pointer items-center justify-between gap-4 py-4 hover:bg-paper/60 lg:min-h-[116px]">
+              <span className="max-w-[620px] text-base leading-snug text-ink lg:text-2xl">{item}</span>
               <input
                 type="checkbox"
                 checked={Boolean(checked[i])}
@@ -36,8 +42,8 @@ export default function Checklist({ items, stage = "get-started", color = "stage
                 aria-label={item}
                 className="sr-only peer"
               />
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-transparent peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${selectedClass}`}>
-                <Check size={14} strokeWidth={2.5} />
+              <span className={`flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-transparent peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 lg:size-11 ${selectedClass}`}>
+                <Check size={18} strokeWidth={2.5} aria-hidden="true" />
               </span>
             </label>
           </li>

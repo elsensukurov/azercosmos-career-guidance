@@ -468,7 +468,7 @@ function AccountList({ users, me, onChange, error }) {
         {!users && !error && <p className="text-sm text-slate">Loading accounts…</p>}
         {users && filtered.length === 0 && <p className="text-sm text-slate">No accounts match.</p>}
         {users && filtered.length > 0 && (
-          <div className="overflow-x-auto rounded-xl border border-black/5">
+          <div className="relative overflow-x-auto rounded-xl border border-black/5">
             <table className="w-full min-w-[750px] text-left text-xs">
               <thead className="bg-card text-xs tracking-wide text-slate uppercase">
                 <tr>

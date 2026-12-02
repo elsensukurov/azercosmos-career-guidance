@@ -20,10 +20,10 @@ export default function AccountBar() {
   if (!user) return null;
   return (
     <div className="figma-account-bar relative z-40 border-b border-white/10 bg-navy text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-[11px] md:px-8">
-        <div className="flex items-center gap-3 text-white/75"><span>Space Academy</span><span className="text-white/35">/</span><span>Career Guidance</span></div>
-        <div ref={menuRef} className="relative">
-          <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex max-w-[220px] items-center gap-2 rounded-full px-3 py-1.5 text-white/90 transition-colors hover:bg-white/10">
+      <div className="home-content flex items-center justify-between gap-1 text-[11px]">
+        <div className="flex shrink-0 items-center gap-3 text-white/75"><span className="hidden sm:inline">Space Academy</span><span className="hidden text-white/35 sm:inline">/</span><span>Career Guidance</span></div>
+        <div ref={menuRef} className="relative min-w-0">
+          <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-white/90 transition-colors hover:bg-white/10 sm:max-w-[220px]">
             <UserRound size={13}/><span className="truncate">{user.dev ? "Local preview" : (user.name || user.email)}</span><ChevronDown size={13} className={open ? "rotate-180" : ""}/>
           </button>
           {open && <div role="menu" className="absolute right-0 top-full mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-paper p-2 text-ink shadow-2xl">
