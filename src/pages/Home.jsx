@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import HomeHero from "../components/HomeHero";
 import { stageClasses } from "../config/colors";
+import { stageMetaByKey } from "../config/stageMeta";
 import { documentsByPage } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
 import { fillableIds, percent } from "../worksheets/api";
@@ -10,12 +11,12 @@ import SupportersGrid from "../components/SupportersGrid";
 import Reveal from "../components/Reveal";
 
 const STAGE_CARDS = [
-  { key: "getStarted", to: "/get-started", label: "Get Started", short: "Get Started", color: "stage-1", img: "/photos/academy-event-1.webp", darkInk: false },
-  { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", img: "/photos/academy-event-2.webp", darkInk: false },
-  { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", img: "/photos/academy-event-3.webp", darkInk: true },
-  { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", img: "/photos/academy-event-4.webp", darkInk: true },
-  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", img: "/photos/academy-event-5.webp", darkInk: false },
-  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", img: "/photos/academy-event-6.webp", darkInk: false },
+  { key: "getStarted", to: "/get-started", label: "Get Started", short: "Get Started", color: "stage-1", darkInk: false },
+  { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", darkInk: false },
+  { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", darkInk: true },
+  { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", darkInk: true },
+  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", darkInk: false },
+  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", darkInk: false },
 ];
 
 function computeStageStats(progress) {
@@ -184,19 +185,24 @@ export default function Home() {
             const c = stageClasses[s.color];
             const st = stageStats[s.key];
             const inkCls = s.darkInk ? "text-[#022d51]" : "text-white";
+            const hero = stageMetaByKey[s.key].hero;
+            const photoSrc = typeof hero === "string" ? hero : hero?.src;
             return (
               <Reveal key={s.key} delay={i * 50}>
                 <Link
                   to={s.to}
                   className={`group relative flex h-44 flex-col justify-between overflow-hidden rounded-[20px] p-4 shadow-lg transition-transform hover:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
                 >
-                  <img
-                    src={s.img}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
-                  />
+                  {photoSrc && (
+                    <img
+                      src={photoSrc}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      style={{ objectPosition: hero?.position }}
+                      className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
+                    />
+                  )}
                   <div className="relative z-10 flex justify-end">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm">
                       <ArrowUpRight size={16} aria-hidden="true" className="motion-safe:transition-transform group-hover:-rotate-45 group-focus-visible:-rotate-45" />
