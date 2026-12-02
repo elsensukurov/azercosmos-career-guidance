@@ -453,6 +453,25 @@
         .showcase { height: 305px; min-height: 305px; }
         .orbit-stage { transform: translateX(-50%) scale(.43); }
       }
+
+      /* Mobile-only final layout: allocate an independent image row and text row. */
+      @media (max-width: 767px) {
+        .showcase { display:flex; height:auto; min-height:0; padding:20px 18px 20px; border-radius:0 0 28px 28px; }
+        .brand-top { flex:none; gap:8px; }
+        .brand-top img { height:22px; max-width:88px; }
+        .brand-top b { font-size:10px; white-space:nowrap; }
+        .brand-top small { font-size:8px; }
+        .showcase .orbit-stage { display:flex; position:relative; left:50%; top:auto; flex:0 0 430px; width:600px; height:430px; margin:16px 0 -210px -300px; transform:scale(.48); transform-origin:center top; }
+        .showcase-headline { position:relative; left:auto; right:auto; bottom:auto; margin:0; font-size:clamp(25px,7.5vw,34px); line-height:1.08; }
+        .showcase-headline strong { display:inline; }
+        .showcase-headline .light { margin-left:4px; }
+        .form-panel { padding:22px 20px 45px; }
+        .card-brand,.stripe { display:none; }
+      }
+      @media (max-width: 360px) {
+        .showcase .orbit-stage { transform:scale(.42); margin-bottom:-232px; }
+        .showcase-headline { font-size:24px; }
+      }
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     </style>
   </head>

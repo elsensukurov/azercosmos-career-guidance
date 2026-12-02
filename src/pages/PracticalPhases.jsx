@@ -52,28 +52,29 @@ export default function PracticalPhases() {
 
           <Reveal as="div" id="phases" className="mt-16">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Ways to get hands-on experience</h2>
-            {/* Mobile tabs are deliberately separate from desktop three-column content. */}
+            {/* Mobile: Figma tabs with stacked cards. Desktop keeps original 3 columns. */}
             <div className="mt-7 md:hidden">
-              <div className="flex gap-2 overflow-x-auto border-b border-line pb-2" role="tablist" aria-label="Experience types">
+              <div className="grid grid-cols-3 gap-1 border-b border-line" role="tablist" aria-label="Experience types">
                 {phases.map((item, i) => (
-                  <button key={item.title} type="button" role="tab" aria-selected={selectedPhase === i}
-                    onClick={() => setSelectedPhase(i)}
-                    className={`shrink-0 border-b-2 px-2 pb-2 text-xs font-semibold transition-colors ${selectedPhase === i ? "border-stage-3 text-ink" : "border-transparent text-slate"}`}>
+                  <button key={item.title} id={`phase-tab-${i}`} type="button" role="tab" aria-selected={selectedPhase === i}
+                    aria-controls={`phase-panel-${i}`} onClick={() => {
+                      setSelectedPhase(i);
+                      document.getElementById(`phase-panel-${i}`)?.scrollIntoView({behavior:"smooth",block:"center"});
+                    }}
+                    className={`min-w-0 border-b-[3px] px-1.5 py-3 text-center text-[11px] leading-tight font-semibold transition-colors ${selectedPhase === i ? "border-stage-3 text-ink" : "border-transparent text-slate"}`}>
                     {item.title}
                   </button>
                 ))}
               </div>
-              <article role="tabpanel" className="mt-6 rounded-3xl border border-line bg-paper p-6 shadow-sm">
-                <h3 className="font-display text-xl font-bold text-ink">{phases[selectedPhase].title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate">{phases[selectedPhase].description}</p>
-                <span className="mt-5 inline-flex rounded-full bg-stage-3/10 px-4 py-2 text-xs font-semibold text-ink">{phases[selectedPhase].length}</span>
-              </article>
-              <div className="mt-5 space-y-3">
-                {phases.map((item, i) => selectedPhase === i ? null : (
-                  <button key={item.title} type="button" onClick={() => setSelectedPhase(i)}
-                    className="flex w-full items-center justify-between rounded-2xl border border-line bg-paper px-5 py-4 text-left text-sm font-semibold text-ink shadow-sm">
-                    {item.title}<span className="text-stage-3">View</span>
-                  </button>
+              <div className="relative mt-6 space-y-4 border-l border-stage-3/30 pl-5">
+                {phases.map((item,i) => (
+                  <article id={`phase-panel-${i}`} key={item.title} role="tabpanel" aria-labelledby={`phase-tab-${i}`}
+                    className={`relative scroll-mt-28 rounded-[25px] border bg-paper p-5 shadow-sm transition-colors ${selectedPhase===i ? "border-stage-3/60" : "border-line"}`}>
+                    <span aria-hidden="true" className="absolute -left-[25px] top-9 h-3 w-3 rounded-full bg-stage-3 shadow-[0_0_0_5px_#f8f9fb]" />
+                    <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
+                    <p className="mt-2 text-[13px] leading-6 text-slate">{item.description}</p>
+                    <span className="mt-4 inline-flex rounded-full border border-line px-3 py-1.5 text-[11px] font-semibold text-slate">{item.length}</span>
+                  </article>
                 ))}
               </div>
             </div>
