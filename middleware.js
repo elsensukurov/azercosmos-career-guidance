@@ -10,7 +10,7 @@ import { next, rewrite } from "@vercel/functions";
 import { ConfigError, getSessionToken, verifySession } from "./server/session.js";
 
 export const config = {
-  matcher: ["/((?!api/|login|favicon\\.svg|logo/).*)"],
+  matcher: ["/((?!api/|login|logout\\.html|favicon\\.svg|logo/).*)"],
 };
 
 function redirect(location) {
