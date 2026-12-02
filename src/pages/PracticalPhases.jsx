@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Checklist from "../components/Checklist";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -35,6 +36,7 @@ const checklist = [
 ];
 
 export default function PracticalPhases() {
+  const [selectedPhase, setSelectedPhase] = useState(0);
   return (
     <div className="bg-page-bg">
       <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={site.heroImages.practicalPhases} />
@@ -50,7 +52,32 @@ export default function PracticalPhases() {
 
           <Reveal as="div" id="phases" className="mt-16">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Ways to get hands-on experience</h2>
-            <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {/* Mobile tabs are deliberately separate from desktop three-column content. */}
+            <div className="mt-7 md:hidden">
+              <div className="flex gap-2 overflow-x-auto border-b border-line pb-2" role="tablist" aria-label="Experience types">
+                {phases.map((item, i) => (
+                  <button key={item.title} type="button" role="tab" aria-selected={selectedPhase === i}
+                    onClick={() => setSelectedPhase(i)}
+                    className={`shrink-0 border-b-2 px-2 pb-2 text-xs font-semibold transition-colors ${selectedPhase === i ? "border-stage-3 text-ink" : "border-transparent text-slate"}`}>
+                    {item.title}
+                  </button>
+                ))}
+              </div>
+              <article role="tabpanel" className="mt-6 rounded-3xl border border-line bg-paper p-6 shadow-sm">
+                <h3 className="font-display text-xl font-bold text-ink">{phases[selectedPhase].title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate">{phases[selectedPhase].description}</p>
+                <span className="mt-5 inline-flex rounded-full bg-stage-3/10 px-4 py-2 text-xs font-semibold text-ink">{phases[selectedPhase].length}</span>
+              </article>
+              <div className="mt-5 space-y-3">
+                {phases.map((item, i) => selectedPhase === i ? null : (
+                  <button key={item.title} type="button" onClick={() => setSelectedPhase(i)}
+                    className="flex w-full items-center justify-between rounded-2xl border border-line bg-paper px-5 py-4 text-left text-sm font-semibold text-ink shadow-sm">
+                    {item.title}<span className="text-stage-3">View</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-8 hidden gap-8 md:grid md:grid-cols-3">
               {phases.map((item, i) => (
                 <Reveal key={item.title} delay={i * 90} className="relative pt-7">
                   <div className="absolute left-0 right-0 top-0 h-px bg-stage-3/35" />

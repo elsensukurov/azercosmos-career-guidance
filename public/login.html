@@ -389,7 +389,7 @@
         body { background-color: #f4f8fc; }
         .shell { display: block; min-height: 100dvh; }
         .showcase {
-          height: 390px; min-height: 390px; padding: 19px 19px 18px;
+          height: 320px; min-height: 320px; padding: 19px 19px 18px;
           border-radius: 0 0 28px 28px; justify-content: flex-start;
           background: radial-gradient(circle at 54% 43%, #086d9c 0%, #034a78 42%, #012743 78%, #01182c 100%);
         }
@@ -399,14 +399,14 @@
         .brand-top b { font-size: 10px; }
         .brand-top small { font-size: 8px; white-space: nowrap; }
         .orbit-stage {
-          display: flex; position: absolute; left: 50%; top: 0;
+          display: flex; position: absolute; left: 50%; top: 12px;
           width: 600px; height: 430px; max-width: none;
-          margin: 0; transform: translateX(-50%) scale(.40);
+          margin: 0; transform: translateX(-50%) scale(.47);
           transform-origin: 50% 28%;
         }
         .orbit-ring { border-color: #ffffff36; }
         .showcase-headline {
-          position: absolute; bottom: 12px; left: 20px; right: 20px;
+          position: absolute; bottom: 18px; left: 20px; right: 20px;
           font-size: clamp(25px, 8.1vw, 38px); line-height: 1.04;
           letter-spacing: -.055em; font-weight: 700;
         }
@@ -428,14 +428,30 @@
         p.lead { display: none; }
         .input-wrap { background: #fff; }
         .field { margin-bottom: 18px; }
-        input { padding-top: 13px; padding-bottom: 13px; }
+        input { padding-top: 13px; padding-bottom: 13px; font-size: 16px; }
         button.submit { height: 53px; }
         .submit-arrow { width: 39px; height: 39px; }
         .help { font-size: 11px; margin-top: 18px; }
       }
+      /* iPhone / mobile-only layout: image occupies its own row above the slogan. */
+      @media (max-width: 767px) {
+        .showcase { height: 340px; min-height: 340px; padding-top: 19px; }
+        .showcase .orbit-stage {
+          top: 57px; height: 187px; width: 600px;
+          transform: translateX(-50%) scale(.39);
+          transform-origin: 50% 0;
+        }
+        .showcase-headline { bottom: 13px; left: 20px; right: 20px; font-size: clamp(24px, 7vw, 31px); }
+        .showcase-headline strong { display: inline; }
+        .showcase-headline .light { margin-left: 4px; display: inline-block; }
+      }
+      @media (max-width: 375px) {
+        .showcase .orbit-stage { transform: translateX(-50%) scale(.34); }
+        .showcase-headline { font-size: 24px; }
+      }
       @media (max-width: 360px) {
-        .showcase { height: 360px; min-height: 360px; }
-        .orbit-stage { transform: translateX(-50%) scale(.37); }
+        .showcase { height: 305px; min-height: 305px; }
+        .orbit-stage { transform: translateX(-50%) scale(.43); }
       }
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     </style>
@@ -568,8 +584,7 @@
         var params = new URLSearchParams(location.search);
         // Only allow returning to a page on this site (no open redirects).
         var next = params.get("next") || "/";
-        if (next.split("?")[0].startsWith("/logout")) next = "/";
-        if (next.split("?")[0] === "/logout.html") next = "/";
+        if (/^\/logout(?:\.html)?(?:\/|$)/.test(next.split("?")[0])) next = "/";
         if (next.charAt(0) !== "/" || next.charAt(1) === "/" || next.charAt(1) === "\\") next = "/";
 
         var form = document.getElementById("form");

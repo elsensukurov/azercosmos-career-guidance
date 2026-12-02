@@ -108,10 +108,10 @@ export default function Home() {
         />
 
         <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-8 md:pt-16 md:pb-12">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-6 lg:gap-10 lg:grid-cols-12">
             {/* Left headline + CTAs */}
             <div className="lg:col-span-5">
-              <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[72px]">
+              <h1 className="font-display text-[clamp(40px,11vw,58px)] font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-[72px]">
                 Find your
                 <span className="mt-1 block text-[#38b6ff]">
                   future.
@@ -122,7 +122,7 @@ export default function Home() {
                 </span>
               </h1>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
                 <Link
                   to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/get-started"}
                   className="inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 font-display text-sm font-bold text-[#06213a] shadow-lg transition-transform hover:-translate-y-0.5"
@@ -134,7 +134,7 @@ export default function Home() {
                 </Link>
                 <a
                   href="#mission-path"
-                  className="inline-flex items-center rounded-full border border-white/25 bg-white/5 px-6 py-3 font-display text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+                  className="hidden sm:inline-flex items-center rounded-full border border-white/25 bg-white/5 px-6 py-3 font-display text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
                 >
                   See all stages
                 </a>
@@ -143,7 +143,7 @@ export default function Home() {
 
             {/* Right orbital wireframe globe + satellite + 4 floating career cards */}
             <div className="lg:col-span-7">
-              <div className="relative mx-auto h-[340px] max-w-[540px] sm:h-[400px]">
+              <div className="relative mx-auto h-[340px] w-full max-w-[540px] sm:h-[400px]">
                 {/* Orbital wireframe globe + satellite SVG */}
                 <svg
                   viewBox="0 0 520 400"
@@ -223,7 +223,7 @@ export default function Home() {
           </div>
 
           {/* 6-stop curved mission timeline */}
-          <nav aria-label="Mission timeline" className="relative mt-10 pt-4 pb-2">
+          <nav aria-label="Mission timeline" className="relative mt-8 pt-4 pb-2 lg:mt-10">
             {/* Curved arc behind timeline nodes on desktop */}
             <svg
               viewBox="0 0 1200 72"
