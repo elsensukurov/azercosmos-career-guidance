@@ -384,6 +384,59 @@
       .help { margin: 20px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; text-align: center; }
       .help a { color: var(--brand); text-decoration: none; font-weight: 500; }
       .help a:hover { text-decoration: underline; }
+      /* Mobile matches the tall Figma login composition; desktop stays unchanged. */
+      @media (max-width: 767px) {
+        body { background-color: #f4f8fc; }
+        .shell { display: block; min-height: 100dvh; }
+        .showcase {
+          height: 320px; min-height: 320px; padding: 19px 19px 18px;
+          border-radius: 0 0 28px 28px; justify-content: flex-start;
+          background: radial-gradient(circle at 54% 43%, #086d9c 0%, #034a78 42%, #012743 78%, #01182c 100%);
+        }
+        .brand-top { gap: 9px; }
+        .brand-top img { height: 23px; max-width: 95px; }
+        .brand-divider { height: 21px; }
+        .brand-top b { font-size: 10px; }
+        .brand-top small { font-size: 8px; white-space: nowrap; }
+        .orbit-stage {
+          display: flex; position: absolute; left: 50%; top: 12px;
+          width: 600px; height: 430px; max-width: none;
+          margin: 0; transform: translateX(-50%) scale(.47);
+          transform-origin: 50% 28%;
+        }
+        .orbit-ring { border-color: #ffffff36; }
+        .showcase-headline {
+          position: absolute; bottom: 18px; left: 20px; right: 20px;
+          font-size: clamp(25px, 8.1vw, 38px); line-height: 1.04;
+          letter-spacing: -.055em; font-weight: 700;
+        }
+        .showcase-headline strong { display: block; }
+        .showcase-headline .light {
+          display: inline-block; margin: 4px 0 0; padding: 2px 11px 5px;
+          background: #ffc514; border-radius: 13px; color: #07243b;
+          font-weight: 700;
+        }
+        .form-panel { display: block; padding: 20px 20px 42px; }
+        .theme-btn { top: 14px; right: 17px; font-size: 11px; padding: 4px 8px; }
+        .card {
+          border: 0; box-shadow: none; background: transparent;
+          padding: 0; margin: 0; max-width: none; border-radius: 0;
+          overflow: visible;
+        }
+        .stripe, .card-brand { display: none; }
+        h1 { font-size: 29px; margin: 0 0 18px; }
+        p.lead { display: none; }
+        .input-wrap { background: #fff; }
+        .field { margin-bottom: 18px; }
+        input { padding-top: 13px; padding-bottom: 13px; }
+        button.submit { height: 53px; }
+        .submit-arrow { width: 39px; height: 39px; }
+        .help { font-size: 11px; margin-top: 18px; }
+      }
+      @media (max-width: 360px) {
+        .showcase { height: 305px; min-height: 305px; }
+        .orbit-stage { transform: translateX(-50%) scale(.43); }
+      }
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     </style>
   </head>
