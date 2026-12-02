@@ -154,12 +154,21 @@ export default function Home() {
                     boxShadow: "inset -19px -21px 30px rgba(0,6,24,.6), inset 8px 9px 24px rgba(92,178,253,.12), 0 0 36px rgba(17,109,194,.17)",
                   }}
                 />
+                {/* Desktop only: smaller, shaded globe, preserving mobile layout. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[52%] top-[51%] hidden h-[252px] w-[252px] -translate-x-1/2 -translate-y-1/2 rounded-full lg:block"
+                  style={{
+                    background: "radial-gradient(circle at 31% 24%, rgba(78,174,250,.23), rgba(23,92,160,.13) 43%, rgba(4,25,62,.25) 74%, rgba(0,8,25,.59) 100%)",
+                    boxShadow: "inset -26px -28px 42px rgba(0,5,19,.72), inset 12px 12px 30px rgba(93,173,241,.14), 0 0 42px rgba(20,105,192,.18)",
+                  }}
+                />
                 {/* Orbital wireframe globe + satellite SVG */}
                 <svg
                   viewBox="0 0 520 400"
                   fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full max-sm:scale-[.78] sm:scale-100"
+                  className="pointer-events-none absolute inset-0 h-full w-full max-sm:scale-[.78] sm:scale-100 lg:scale-[.84]"
                 >
                   {/* Outer atmosphere glow */}
                   <circle cx="275" cy="205" r="175" stroke="rgba(127,178,238,0.18)" strokeWidth="1" />
@@ -194,7 +203,7 @@ export default function Home() {
                 </svg>
 
                 {/* Card 1: Future engineer (center-large) */}
-                <div className="absolute left-[29%] top-[22%] z-10 h-[45%] w-[34%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl sm:left-[22%] sm:top-[14%] sm:h-[56%] sm:w-[41%]">
+                <div className="absolute left-[29%] top-[22%] z-10 h-[45%] w-[34%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl sm:left-[22%] sm:top-[14%] sm:h-[56%] sm:w-[41%] lg:left-[31%] lg:top-[18%] lg:h-[48%] lg:w-[32%]">
                   <img src="/images/figma/hero-center.png" alt="Future engineer" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display text-[11px] font-bold text-[#06213a] shadow">
@@ -203,7 +212,7 @@ export default function Home() {
                 </div>
 
                 {/* Card 2: Lab scientist (top-right) */}
-                <div className="hidden sm:block absolute right-[2%] top-[28%] z-20 h-[28%] w-[30%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                <div className="hidden sm:block absolute right-[2%] top-[28%] lg:right-[4%] lg:top-[29%] z-20 h-[28%] w-[30%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
                   <img src="/images/figma/stage-3.png" alt="Lab scientist" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -212,7 +221,7 @@ export default function Home() {
                 </div>
 
                 {/* Card 3: Data analyst (bottom-left, clear of Future engineer) */}
-                <div className="hidden sm:block absolute left-[2%] bottom-[6%] z-20 h-[27%] w-[27%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                <div className="hidden sm:block absolute left-[2%] bottom-[6%] lg:left-[9%] z-20 h-[27%] w-[27%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
                   <img src="/images/figma/stage-2.png" alt="Data analyst" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -221,7 +230,7 @@ export default function Home() {
                 </div>
 
                 {/* Card 4: Lawyer (bottom-right) */}
-                <div className="hidden sm:block absolute right-[6%] bottom-[4%] z-20 h-[28%] w-[29%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                <div className="hidden sm:block absolute right-[6%] bottom-[4%] lg:right-[8%] z-20 h-[28%] w-[29%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
                   <img src="/images/figma/stage-5.png" alt="Lawyer" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -274,7 +283,7 @@ export default function Home() {
           </nav>
 
           {/* Desktop/tablet timeline remains unchanged. */}
-          <nav aria-label="Mission timeline" className="relative mt-8 hidden pt-4 pb-2 sm:block lg:mt-10">
+          <nav aria-label="Mission timeline" className="relative mt-8 hidden pt-4 pb-2 sm:block lg:hidden">
             <svg viewBox="0 0 1200 72" fill="none" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-1 hidden h-16 w-full lg:block">
               <path d="M 0 10 Q 600 74 1200 10" stroke="rgba(127, 178, 238, 0.32)" strokeWidth="1.5" />
             </svg>
@@ -291,6 +300,42 @@ export default function Home() {
                 );
               })}
             </ol>
+          </nav>
+          {/* Desktop orbital timeline: the SVG line and every 3D dot use one coordinate system. */}
+          <nav aria-label="Mission timeline" className="relative mt-10 hidden h-[116px] lg:block">
+            <svg viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[10px] h-[72px] w-full">
+              <path d="M 0 18 Q 600 74 1200 18" stroke="rgba(132,194,252,.65)" strokeWidth="2" />
+            </svg>
+            {nav.map((item, idx) => {
+              const isNext = nextItem?.stage.to === item.to;
+              const t = (idx + 0.5) / nav.length;
+              const y = 18 + 112 * t * (1 - t);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-label={item.label}
+                  aria-current={isNext ? "step" : undefined}
+                  className="group absolute top-0 z-10 flex w-[145px] flex-col items-center"
+                  style={{left:`${t * 100}%`,transform:"translateX(-50%)"}}
+                >
+                  <span className={`absolute -top-3 whitespace-nowrap font-display text-xs ${isNext ? "font-bold text-white" : "font-medium text-white/75 group-hover:text-white"}`}>{item.label}</span>
+                  <span
+                    className={`absolute grid h-9 w-9 place-items-center rounded-full transition-transform group-hover:scale-110 ${isNext ? "shadow-[0_0_0_6px_rgba(84,168,241,.16),0_0_18px_rgba(86,175,255,.42)]" : ""}`}
+                    style={{top:`${10 + y / 100 * 72}px`,transform:"translateY(-50%)"}}
+                  >
+                    <span className={`block rounded-full border ${isNext ? "h-[18px] w-[18px] border-white" : "h-[13px] w-[13px] border-white/70"}`}
+                      style={{
+                        background: isNext
+                          ? "radial-gradient(circle at 32% 24%,#fff 0%,#d7f1ff 42%,#61a8e7 100%)"
+                          : "radial-gradient(circle at 32% 24%,#e3f4ff 0%,#83b4e0 48%,#20527f 100%)",
+                        boxShadow: isNext ? "inset -2px -2px 4px #1a588c,0 0 18px #83caff" : "inset -2px -2px 4px #153b60,0 1px 4px #020e1b",
+                      }}
+                    />
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </section>
