@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { stageClasses } from "../config/colors";
 
 const STAGE_META = {
-  "/get-started": { color: "stage-1", img: "/images/figma/stage-1.png", desc: "Six stages. One plan. Start here." },
   "/potential": { color: "stage-2", img: "/images/figma/stage-2.png", desc: "Find what you're good at, what you love and how you like to work." },
   "/practical-phases": { color: "stage-3", img: "/images/figma/stage-3.png", desc: "Try real workplaces: shadow, test and reflect." },
   "/training": { color: "stage-4", img: "/images/figma/stage-4.png", desc: "Compare apprenticeships, studies and dual programmes." },
@@ -12,53 +11,28 @@ const STAGE_META = {
   "/": { color: "stage-1", img: "/images/figma/hero-center.png", desc: "Come back to any stage whenever something changes." },
 };
 
-export default function StageNav({ prev, next }) {
-  const meta = next ? STAGE_META[next.to] || STAGE_META["/potential"] : null;
-  const c = meta ? stageClasses[meta.color] : null;
-  const isLight = meta?.color === "stage-3" || meta?.color === "stage-4";
-  const inkCls = isLight ? "text-[#022d51]" : "text-white";
+export default function StageNav({ next }) {
+  const meta = STAGE_META[next.to];
+  const { bg } = stageClasses[meta.color];
+  const isLight = meta.color === "stage-3" || meta.color === "stage-4";
 
   return (
-    <nav aria-label="Stage navigation" className="stage-content py-12 lg:pt-[56px] lg:pb-[108px]">
-      {next && meta && c && (
-        <Link
-          to={next.to}
-          className={`group relative flex flex-col justify-between overflow-hidden rounded-[30px] shadow-sm transition-transform hover:-translate-y-0.5 md:flex-row md:items-stretch lg:min-h-[405px] ${c.bg} ${inkCls}`}
-        >
-          <div className="flex flex-1 flex-col justify-between p-7 md:p-9 lg:p-12">
-            <div className="flex items-center justify-end">
-              <span className="flex size-11 items-center justify-center rounded-full border border-current/50 transition-transform group-hover:translate-x-1 lg:size-[62px]">
-                <ArrowRight size={16} aria-hidden="true" />
-              </span>
-            </div>
-            <div className="mt-6">
-              <h2 className="font-display text-3xl font-bold leading-none tracking-tight lg:text-[70px]">{next.label}</h2>
-              <p className="mt-4 max-w-md text-sm opacity-85 lg:text-lg">{meta.desc}</p>
-            </div>
+    <nav aria-label="Stage navigation" className="stage-content py-12 lg:pt-[56px] lg:pb-[120px]">
+      <Link
+        to={next.to}
+        className={`stage-next-card group relative block overflow-hidden rounded-[32px] focus-visible:outline-2 focus-visible:outline-offset-4 ${bg} ${isLight ? "text-[#022d51]" : "text-white"}`}
+      >
+        <div className="stage-next-copy relative min-h-[224px] p-7 md:min-h-[320px] lg:min-h-[403px]">
+          <span className="stage-next-arrow absolute flex size-11 items-center justify-center rounded-full border border-current lg:size-16">
+            <ArrowRight size={20} aria-hidden="true" />
+          </span>
+          <div className="stage-next-text">
+            <h2 className="font-bold leading-[.95] tracking-[-.055em] text-[clamp(34px,5.4vw,77.76px)]">{next.label}</h2>
+            <p className="mt-[14px] max-w-[404px] text-sm leading-[1.5] opacity-85 lg:text-[17.28px]">{meta.desc}</p>
           </div>
-          <div className="relative h-52 w-full shrink-0 overflow-hidden md:h-auto md:w-[42.5%]">
-            <img
-              src={meta.img}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          </div>
-        </Link>
-      )}
-
-      {prev && (
-        <div className="mt-6 flex justify-start">
-          <Link
-            to={prev.to}
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-2 font-display text-xs font-semibold text-slate transition-colors hover:bg-card hover:text-ink"
-          >
-            <ArrowLeft size={14} aria-hidden="true" />
-            Back to {prev.label}
-          </Link>
         </div>
-      )}
+        <img src={meta.img} alt="" loading="lazy" className="stage-next-photo block h-52 w-full object-cover md:absolute md:inset-y-0 md:right-0 md:h-full" />
+      </Link>
     </nav>
   );
 }

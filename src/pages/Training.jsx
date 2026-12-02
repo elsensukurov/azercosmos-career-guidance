@@ -23,7 +23,7 @@ const routes = [
   {
     title: "Dual study programmes",
     description:
-      "Study and on-the-job training in parallel with one employer. Great if you want a degree without stepping away from paid work.",
+      "Study and on-the-job training in parallel with one employer. A degree without stepping away from paid work.",
     style: "plain",
   },
 ];
@@ -37,21 +37,21 @@ const questions = [
 
 export default function Training() {
   return (
-    <div className="figma-stage-page bg-page-bg">
+    <div data-stage="stage-4" className="figma-stage-page bg-page-bg bg-constellations">
       <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={site.heroImages.training} subtitle={"Pick your route into work."} />
 
-      <section className="figma-stage-page bg-page-bg bg-space-grid">
-        <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
+      <section className="stage-content py-14 md:py-16 lg:py-[115px]">
+        <div>
           <Reveal
             as="p"
-            className="max-w-[860px] font-display text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.12] tracking-[-0.035em] text-ink"
+            className="max-w-[923px] text-[clamp(28px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
           >
-            There's usually <span className="text-stage-4">more than one route in.</span> Compare how people actually got into the field you like.
+            There's usually <span className="stage-ink">more than one route in</span>. Compare how people actually got into the field you like.
           </Reveal>
 
-          <Reveal as="div" id="routes" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Common routes</h2>
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <Reveal as="div" id="routes" className="mt-16 lg:mt-[115px]">
+            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Common routes</h2>
+            <div className="mt-7 grid gap-3.5 md:grid-cols-3 lg:mt-[43px]">
               {routes.map((item, i) => {
                 if (item.style === "image") {
                   const src = typeof item.image === "string" ? item.image : item.image?.src;
@@ -61,13 +61,13 @@ export default function Training() {
                     <Reveal
                       key={item.title}
                       delay={i * 90}
-                      className="relative min-h-[215px] overflow-hidden rounded-[24px] border border-line shadow-sm"
+                      className="relative flex min-h-[240px] overflow-hidden rounded-[30px] lg:min-h-[374px]"
                     >
                       <img src={src} alt={alt || ""} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#021b33]/82 via-[#021b33]/45 to-transparent" />
-                      <div className="relative flex h-full flex-col justify-end p-6 text-white">
-                        <h3 className="font-display text-[17px] font-bold leading-tight">{item.title}</h3>
-                        <p className="mt-2 text-xs leading-relaxed text-white/90">{item.description}</p>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#021428]/85 to-transparent to-65%" />
+                      <div className="relative flex flex-col justify-end p-6 text-white lg:p-[34.56px]">
+                        <h3 className="text-[21px] font-bold leading-[1.02] tracking-[-.045em] lg:max-w-[330px] lg:text-[34.56px]">{item.title}</h3>
+                        <p className="mt-3 text-sm leading-[1.55] lg:text-[15.5px] text-white/90">{item.description}</p>
                       </div>
                     </Reveal>
                   );
@@ -77,15 +77,15 @@ export default function Training() {
                   <Reveal
                     key={item.title}
                     delay={i * 90}
-                    className={`min-h-[215px] rounded-[24px] border p-6 shadow-sm ${
+                    className={`flex min-h-[240px] rounded-[30px] border p-6 lg:min-h-[374px] lg:p-[34.56px] ${
                       item.style === "solid"
                         ? "border-stage-4 bg-stage-4 text-[#022d51]"
                         : "border-line bg-paper text-ink"
                     }`}
                   >
-                    <div className="flex h-full flex-col justify-end">
-                      <h3 className="font-display text-[17px] font-bold leading-tight">{item.title}</h3>
-                      <p className={`mt-2 text-xs leading-relaxed ${item.style === "solid" ? "text-[#022d51]/85" : "text-slate"}`}>
+                    <div className="flex flex-col justify-end">
+                      <h3 className="text-[21px] font-bold leading-[1.02] tracking-[-.045em] lg:max-w-[330px] lg:text-[34.56px]">{item.title}</h3>
+                      <p className={`mt-3 text-sm leading-[1.55] lg:text-[15.5px] ${item.style === "solid" ? "text-[#022d51]/85" : "text-slate"}`}>
                         {item.description}
                       </p>
                     </div>
@@ -95,8 +95,8 @@ export default function Training() {
             </div>
           </Reveal>
 
-          <Reveal as="div" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Questions to ask before choosing</h2>
+          <Reveal as="div" className="mt-16 lg:mt-[115px]">
+            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Questions to ask before choosing</h2>
             <AnswerCards questions={questions} stage="training" color="stage-4" />
           </Reveal>
         </div>
@@ -111,7 +111,7 @@ export default function Training() {
       </section>
 
       <PageDownloads items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
-      <StageNav prev={{ to: nav[2].to, label: nav[2].label }} next={{ to: nav[4].to, label: nav[4].label }} />
+      <StageNav next={{ to: nav[4].to, label: nav[4].label }} />
     </div>
   );
 }

@@ -38,20 +38,20 @@ const checklist = [
 export default function PracticalPhases() {
   const [selectedPhase, setSelectedPhase] = useState(0);
   return (
-    <div className="figma-stage-page bg-page-bg">
+    <div data-stage="stage-3" className="figma-stage-page bg-page-bg bg-constellations">
       <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={site.heroImages.practicalPhases} subtitle={"Try real work for a day."} />
 
-      <section className="figma-stage-page bg-page-bg bg-space-grid">
-        <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
+      <section className="stage-content py-14 md:py-16 lg:py-[115px]">
+        <div>
           <Reveal
             as="p"
-            className="max-w-[820px] font-display text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.12] tracking-[-0.035em] text-ink"
+            className="max-w-[923px] text-[clamp(28px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
           >
-            Reading about a job and doing it for a day are <span className="text-stage-3">completely different experiences.</span> Get real information from real workplaces.
+            Reading about a job and doing it for a day are <span className="stage-ink">completely different experiences</span>. Get real information from real workplaces.
           </Reveal>
 
-          <Reveal as="div" id="phases" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Ways to get hands-on experience</h2>
+          <Reveal as="div" id="phases" className="mt-16 lg:mt-[115px]">
+            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Ways to get hands-on experience</h2>
             {/* Mobile: Figma tabs with stacked cards. Desktop keeps original 3 columns. */}
             <div className="mt-7 md:hidden">
               <div className="grid grid-cols-3 gap-1 border-b border-line" role="tablist" aria-label="Experience types">
@@ -78,29 +78,29 @@ export default function PracticalPhases() {
                 ))}
               </div>
             </div>
-            <div className="mt-8 hidden gap-8 md:grid md:grid-cols-3">
+            <div className="mt-10 hidden gap-3.5 md:grid md:grid-cols-3 lg:mt-[68px]">
               {phases.map((item, i) => (
-                <Reveal key={item.title} delay={i * 90} className="relative pt-7">
+                <Reveal key={item.title} delay={i * 90} className="relative pt-[43px] pr-4">
                   <div className="absolute left-0 right-0 top-0 h-px bg-stage-3/35" />
-                  <span className="absolute left-0 top-0 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-stage-3" />
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.02em] text-stage-3">{item.length}</p>
-                  <h3 className="mt-2 font-display text-[17px] font-bold leading-tight text-ink">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate">{item.description}</p>
+                  <span className="absolute left-0 top-0 size-3.5 -translate-y-1/2 rounded-full bg-stage-3 shadow-[0_0_0_6px_#f8b50030]" />
+                  <p className="text-sm font-medium stage-ink">{item.length}</p>
+                  <h3 className="mt-3 text-[clamp(22px,2.2vw,31.68px)] font-bold leading-[1.04] tracking-[-.04em] text-ink">{item.title}</h3>
+                  <p className="mt-3 max-w-[362px] text-[15.5px] leading-[1.6] text-slate">{item.description}</p>
                 </Reveal>
               ))}
             </div>
           </Reveal>
 
-          <Reveal as="div" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Before you go in</h2>
-            <div className="mt-6"><Checklist items={checklist} stage="practical-phases" color="stage-3" /></div>
+          <Reveal as="div" className="mt-16 lg:mt-[115px]">
+            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Before you go in</h2>
+            <div className="mt-7 lg:mt-[43px]"><Checklist items={checklist} stage="practical-phases" color="stage-3" /></div>
           </Reveal>
 
-          <Reveal as="div" className="mt-14">
-            <div className="rounded-[28px] border border-[#f1dfb0] bg-[#f8edc7] px-6 py-6 md:grid md:grid-cols-[240px_1fr] md:gap-8 md:px-8">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-ink">After it's over</h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-slate md:mt-1">
-                The placement itself is only half the value — what you write down afterwards is what actually informs your next decision. Use the reflection log from the documents page to capture what surprised you, what you'd want more of, and what you'd want to avoid.
+          <Reveal as="div" className="mt-14 lg:mt-[115px]">
+            <div className="rounded-[32px] bg-[#fef2d3] p-6 text-[#06213a] md:grid md:grid-cols-[5fr_7fr] md:gap-8 md:p-8 lg:min-h-[277px] lg:gap-[57.6px] lg:p-[57.6px]">
+              <h2 className="text-3xl font-bold leading-none tracking-[-.045em] lg:text-[46.08px]">After it's over</h2>
+              <p className="mt-4 text-base leading-[1.5] md:mt-0 lg:text-[21.6px]">
+                The placement itself is only half the value — what you write down afterwards is what informs your next decision. Use the reflection log on the Documents page to capture what surprised you, what you'd want more of, and what you'd want to avoid.
               </p>
             </div>
           </Reveal>
@@ -116,7 +116,7 @@ export default function PracticalPhases() {
       </section>
 
       <PageDownloads items={documentsByPage.practicalPhases} color="stage-3" progressImage="/photos/home-hero.jpg" />
-      <StageNav prev={{ to: nav[1].to, label: nav[1].label }} next={{ to: nav[3].to, label: nav[3].label }} />
+      <StageNav next={{ to: nav[3].to, label: nav[3].label }} />
     </div>
   );
 }

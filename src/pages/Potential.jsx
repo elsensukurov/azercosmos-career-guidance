@@ -127,7 +127,7 @@ export default function Potential() {
       </section>
 
       <PageDownloads items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
-      <StageNav prev={{ to: nav[0].to, label: nav[0].label }} next={{ to: nav[2].to, label: nav[2].label }} />
+      <StageNav next={{ to: nav[2].to, label: nav[2].label }} />
     </div>
   );
 }

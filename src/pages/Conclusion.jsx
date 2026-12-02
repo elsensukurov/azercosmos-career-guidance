@@ -4,7 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
-import { nav, site } from "../config/site";
+import { site } from "../config/site";
 import PageDownloads from "../components/PageDownloads";
 import { documentsByPage } from "../data/documents";
 import { NoBackend, fetchPlan, savePlan } from "../worksheets/api";
@@ -336,7 +336,7 @@ export default function Conclusion() {
       </section>
 
       <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
-      <StageNav prev={{ to: nav[4].to, label: nav[4].label }} next={{ to: "/", label: "Back to your overview" }} />
+      <StageNav next={{ to: "/", label: "Back to your overview" }} />
 
       <dialog
         ref={previewDialog}

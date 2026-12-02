@@ -124,29 +124,37 @@ function Globe() {
 function Satellite() {
   const id = useId();
   return (
-    <svg viewBox="0 0 270 68" className="home-satellite" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-panel`} x2="0" y2="1">
-          <stop stopColor="#287cce" /><stop offset="1" stopColor="#043e83" />
-        </linearGradient>
-        <linearGradient id={`${id}-chassis`} x2="1" y2="1">
-          <stop stopColor="#f6fbff" /><stop offset="1" stopColor="#8295ac" />
-        </linearGradient>
-      </defs>
-      <path d="M35 34H235" stroke="#a0b6cb" strokeWidth="3" />
-      {[4, 175].map((start) => (
-        <g key={start} transform={`translate(${start} 21)`}>
-          <rect width="91" height="26" rx="1" fill={`url(#${id}-panel)`} stroke="#3173a6" />
-          {[8, 16].map((y) => <path key={y} d={`M0 ${y}h91`} stroke="#052f68" strokeOpacity=".75" />)}
-          {[11, 22, 33, 44, 55, 66, 77, 88].map((x) => <path key={x} d={`M${x} 0v26`} stroke="#7cadde" strokeOpacity=".32" />)}
-        </g>
-      ))}
-      <rect x="119" y="18" width="33" height="37" rx="4" fill={`url(#${id}-chassis)`} stroke="#8e9daf" />
-      <path d="M120 30h31m-31 12h31m-21-23v35m11-35v35" stroke="#71839b" strokeOpacity=".65" />
-      <ellipse cx="130" cy="13" rx="9" ry="5" fill="#e9f5ff" />
-      <ellipse cx="143" cy="58" rx="9" ry="5" fill="#b9ccde" />
-      <circle cx="150" cy="24" r="2.5" fill="#fff5c9" className="home-satellite-light" />
-    </svg>
+    <div className="home-satellite" aria-hidden="true">
+      <span className="home-satellite-pulse" />
+      <span className="home-satellite-pulse" />
+      <span className="home-satellite-pulse" />
+      <svg viewBox="0 0 270 68" className="home-satellite-model">
+        <defs>
+          <linearGradient id={`${id}-panel`} x2="0" y2="1">
+            <stop stopColor="#287cce" /><stop offset="1" stopColor="#043e83" />
+          </linearGradient>
+          <linearGradient id={`${id}-chassis`} x2="1" y2="1">
+            <stop stopColor="#f6fbff" /><stop offset="1" stopColor="#8295ac" />
+          </linearGradient>
+        </defs>
+        <path d="M35 34H235" stroke="#a0b6cb" strokeWidth="3" />
+        {[4, 175].map((start) => (
+          <g key={start} transform={`translate(${start} 21)`}>
+            <rect width="91" height="26" rx="1" fill={`url(#${id}-panel)`} stroke="#3173a6" />
+            {[8, 16].map((y) => <path key={y} d={`M0 ${y}h91`} stroke="#052f68" strokeOpacity=".75" />)}
+            {[11, 22, 33, 44, 55, 66, 77, 88].map((x) => <path key={x} d={`M${x} 0v26`} stroke="#7cadde" strokeOpacity=".32" />)}
+          </g>
+        ))}
+        <path d="m119 22 8-8h25l7 9v30l-8 4h-26l-6-5z" fill="#8397ac" stroke="#60748b" />
+        <path d="m119 22 8-8h25l-4 7z" fill="#e5f0fa" />
+        <path d="m151 21 8 2v30l-8 4z" fill="#536b82" />
+        <rect x="119" y="18" width="33" height="37" rx="4" fill={`url(#${id}-chassis)`} stroke="#8e9daf" />
+        <path d="M120 30h31m-31 12h31m-21-23v35m11-35v35" stroke="#71839b" strokeOpacity=".65" />
+        <ellipse cx="130" cy="13" rx="9" ry="5" fill="#e9f5ff" />
+        <ellipse cx="143" cy="58" rx="9" ry="5" fill="#b9ccde" />
+        <circle cx="150" cy="24" r="2.5" fill="#fff5c9" className="home-satellite-light" />
+      </svg>
+    </div>
   );
 }
 
