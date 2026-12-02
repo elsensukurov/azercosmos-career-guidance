@@ -95,16 +95,16 @@ export default function Navbar() {
 
       {open && (
         <nav className="border-t border-line bg-page-bg xl:hidden" aria-label="Mobile stage menu">
-          <div className="mx-auto max-w-xl space-y-2.5 px-5 py-5">
+          <div className="mx-auto max-w-xl space-y-2.5 px-5 py-5 md:py-7">
             {nav.map((item, idx) => {
               const c = stageClasses[item.color];
               const isGold = item.color === "stage-3";
               return (
                 <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}
-                  className={`flex min-h-14 items-center gap-3 rounded-2xl px-4 py-3 font-display text-base font-semibold shadow-sm ${c.bg} ${isGold || item.color === "stage-4" ? "text-[#06213a]" : "text-white"}`}>
+                  className={`flex min-h-[66px] items-center gap-3 rounded-[22px] px-4 py-3 font-display text-[17px] font-semibold shadow-sm transition-transform active:scale-[.99] ${c.bg} ${isGold || item.color === "stage-4" ? "text-[#06213a]" : "text-white"}`}>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
                   <span className="flex-1">{item.label}</span>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#1e4f97]">
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${isGold || item.color === "stage-4" ? "bg-[#163d74] text-white" : "bg-white text-[#1e4f97]"}`}>
                     <ArrowRight size={19} aria-hidden="true" />
                   </span>
                 </NavLink>

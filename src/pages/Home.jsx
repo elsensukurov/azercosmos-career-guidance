@@ -108,7 +108,56 @@ export default function Home() {
         />
 
         <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-8 md:pt-16 md:pb-12">
-          <div className="grid items-center gap-6 lg:gap-10 lg:grid-cols-12">
+          {/* Mobile-only Figma journey hero. The full desktop grid is unchanged. */}
+          <div className="md:hidden">
+            <h1 className="font-display text-[clamp(39px,11.2vw,54px)] font-bold leading-[1.02] tracking-[-.05em]">
+              Find your<br /><span className="text-[#39b5ff]">future.<span className="ml-2 inline-block h-9 w-[3px] bg-[#38b6ff] align-middle shadow-[0_0_12px_#38b6ff]" aria-hidden="true" /></span>
+            </h1>
+            <Link to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/get-started"}
+              className="mt-6 inline-flex min-h-12 items-center gap-5 rounded-full bg-white py-1.5 pl-5 pr-1.5 font-display text-sm font-bold text-[#06213a]">
+              Continue journey<span className="grid h-9 w-9 place-items-center rounded-full bg-stage-1 text-white"><ArrowRight size={17}/></span>
+            </Link>
+            <div className="relative mx-auto mt-9 h-[310px] max-w-[370px]">
+              <svg viewBox="0 0 360 315" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
+                <circle cx="205" cy="166" r="115" stroke="#5a9aca" strokeOpacity=".3"/>
+                <ellipse cx="205" cy="166" rx="115" ry="36" stroke="#5a9aca" strokeOpacity=".28"/>
+                <ellipse cx="205" cy="166" rx="35" ry="115" stroke="#5a9aca" strokeOpacity=".28"/>
+                <ellipse cx="205" cy="166" rx="80" ry="115" stroke="#5a9aca" strokeOpacity=".2"/>
+                <path d="M20 192 Q180 30 343 190" stroke="#5a9aca" strokeDasharray="4 6" strokeOpacity=".5" />
+              </svg>
+              <div className="absolute left-[14%] top-[6%] h-[61%] w-[55%] overflow-hidden rounded-3xl border border-white/30 shadow-xl">
+                <img src="/images/figma/hero-center.png" alt="Future engineer" className="h-full w-full object-cover" />
+                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#06213a]">Future engineer</span>
+              </div>
+              <div className="absolute right-[1%] top-[30%] h-[35%] w-[34%] overflow-hidden rounded-2xl border border-white/20 shadow-xl">
+                <img src="/images/figma/stage-3.png" alt="Lab scientist" className="h-full w-full object-cover" />
+                <span className="absolute bottom-2 right-1 left-1 rounded-full bg-black/70 px-1.5 py-1 text-center text-[10px] font-semibold text-white">Lab scientist</span>
+              </div>
+              <div className="absolute bottom-[2%] left-[1%] h-[31%] w-[34%] overflow-hidden rounded-2xl border border-white/20 shadow-xl">
+                <img src="/images/figma/stage-2.png" alt="Data analyst" className="h-full w-full object-cover" />
+                <span className="absolute bottom-2 right-1 left-1 rounded-full bg-black/70 px-1.5 py-1 text-center text-[10px] font-semibold text-white">Data analyst</span>
+              </div>
+              <div className="absolute bottom-[1%] right-[2%] h-[31%] w-[34%] overflow-hidden rounded-2xl border border-white/20 shadow-xl">
+                <img src="/images/figma/stage-5.png" alt="Lawyer" className="h-full w-full object-cover" />
+                <span className="absolute bottom-2 right-1 left-1 rounded-full bg-black/70 px-1.5 py-1 text-center text-[10px] font-semibold text-white">Lawyer</span>
+              </div>
+            </div>
+            <nav aria-label="Journey stages" className="relative mt-8">
+              <ol className="grid grid-cols-6 gap-1.5">
+                {nav.map((item,i) => {
+                  const isCurrent = nextItem?.stage.to === item.to;
+                  return <li key={item.to} className="text-center">
+                    <Link to={item.to} aria-label={`Stage ${i+1}: ${item.label}`} className="flex flex-col items-center gap-2">
+                      <span className={`h-3 w-3 rounded-full ${isCurrent ? "bg-white shadow-[0_0_0_5px_#8ab9ec66,0_0_15px_#8ab9ec]" : "border-2 border-white/60"}`} />
+                      <span className={`text-[9px] leading-tight ${isCurrent ? "text-white" : "text-white/65"}`}>{i+1}</span>
+                    </Link>
+                  </li>;
+                })}
+              </ol>
+              <div className="mt-3 text-center text-xs font-medium text-white/80">{nextItem?.stage.label || "Get Started"}</div>
+            </nav>
+          </div>
+          <div className="hidden items-center gap-6 md:grid lg:gap-10 lg:grid-cols-12">
             {/* Left headline + CTAs */}
             <div className="lg:col-span-5">
               <h1 className="font-display text-[clamp(40px,11vw,58px)] font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-[72px]">
@@ -223,7 +272,7 @@ export default function Home() {
           </div>
 
           {/* 6-stop curved mission timeline */}
-          <nav aria-label="Mission timeline" className="relative mt-8 pt-4 pb-2 lg:mt-10">
+          <nav aria-label="Mission timeline" className="relative mt-8 hidden pt-4 pb-2 md:block lg:mt-10">
             {/* Curved arc behind timeline nodes on desktop */}
             <svg
               viewBox="0 0 1200 72"
