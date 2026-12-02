@@ -1,6 +1,5 @@
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
-import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav, site } from "../config/site";
@@ -51,7 +50,7 @@ export default function Training() {
           </Reveal>
 
           <Reveal as="div" id="routes" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Common routes</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Common routes</h2>
             <div className="mt-7 grid gap-4 md:grid-cols-3">
               {routes.map((item, i) => {
                 if (item.style === "image") {
@@ -97,13 +96,13 @@ export default function Training() {
           </Reveal>
 
           <Reveal as="div" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Questions to ask before choosing</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Questions to ask before choosing</h2>
             <AnswerCards questions={questions} stage="training" color="stage-4" />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-stage-4 text-[#022d51]">
+      <section className="stage-quote bg-stage-4 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
             “Reach out to one person who's already on a route you're considering. A 15-minute conversation usually tells you more than an hour of reading.”
@@ -111,8 +110,7 @@ export default function Training() {
         </div>
       </section>
 
-      <AcademyPhotoFeature title={"Skills in action"} description={"Hands-on activities connect classroom learning with real interests."} photos={[{"file": 4, "alt": "Space Academy practical workshop about robotics and engineering", "caption": "Building and testing ideas together."}, {"file": 5, "alt": "Students taking part in a hands-on STEM activity", "caption": "Learning through practical experience."}]} />
-      <PageDownloads items={documentsByPage.training} color="stage-4" />
+      <PageDownloads items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
       <StageNav prev={{ to: nav[2].to, label: nav[2].label }} next={{ to: nav[4].to, label: nav[4].label }} />
     </div>
   );

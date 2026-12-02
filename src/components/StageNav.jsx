@@ -19,32 +19,30 @@ export default function StageNav({ prev, next }) {
   const inkCls = isLight ? "text-[#022d51]" : "text-white";
 
   return (
-    <nav aria-label="Stage navigation" className="mx-auto max-w-5xl px-5 py-10 md:px-8">
+    <nav aria-label="Stage navigation" className="stage-content py-12 lg:pt-[56px] lg:pb-[108px]">
       {next && meta && c && (
         <Link
           to={next.to}
-          className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl shadow-md transition-transform hover:-translate-y-0.5 md:flex-row md:items-stretch ${c.bg} ${inkCls}`}
+          className={`group relative flex flex-col justify-between overflow-hidden rounded-[30px] shadow-sm transition-transform hover:-translate-y-0.5 md:flex-row md:items-stretch lg:min-h-[405px] ${c.bg} ${inkCls}`}
         >
-          <div className="flex flex-1 flex-col justify-between p-7 md:p-9">
-            <div className="flex items-center justify-between">
-              <span className="font-display text-xs font-semibold uppercase tracking-wider opacity-80">
-                Next stage
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/30 bg-white/15 transition-transform group-hover:translate-x-1">
+          <div className="flex flex-1 flex-col justify-between p-7 md:p-9 lg:p-12">
+            <div className="flex items-center justify-end">
+              <span className="flex size-11 items-center justify-center rounded-full border border-current/50 transition-transform group-hover:translate-x-1 lg:size-[62px]">
                 <ArrowRight size={16} aria-hidden="true" />
               </span>
             </div>
-            <div className="mt-8">
-              <h2 className="font-display text-2xl font-bold md:text-3xl">{next.label}</h2>
-              <p className="mt-1.5 max-w-md text-sm opacity-85">{meta.desc}</p>
+            <div className="mt-6">
+              <h2 className="font-display text-3xl font-bold leading-none tracking-tight lg:text-[70px]">{next.label}</h2>
+              <p className="mt-4 max-w-md text-sm opacity-85 lg:text-lg">{meta.desc}</p>
             </div>
           </div>
-          <div className="h-44 w-full shrink-0 overflow-hidden md:h-auto md:w-[320px]">
+          <div className="relative h-52 w-full shrink-0 overflow-hidden md:h-auto md:w-[42.5%]">
             <img
               src={meta.img}
               alt=""
               aria-hidden="true"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
         </Link>

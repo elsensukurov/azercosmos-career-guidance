@@ -93,8 +93,14 @@ export const countFilled = (answers) =>
 
 export const percent = (filled, total) => (total ? Math.round((filled / total) * 100) : 0);
 
+export function worksheetStatus(id, progress) {
+  if (!isFillable(id)) return "read";
+  if (!progress?.filled) return "not-started";
+  return progress.total && progress.filled >= progress.total ? "complete" : "progress";
+}
+
 export function progressLabel(p) {
-  if (!p || (!p.filled && !p.updatedAt)) return "Not started";
-  if (p.filled >= p.total) return "Complete";
+  if (!p?.filled) return "Not started";
+  if (p.total && p.filled >= p.total) return "Complete";
   return `${percent(p.filled, p.total)}% filled in`;
 }

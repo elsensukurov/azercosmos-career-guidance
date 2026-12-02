@@ -32,8 +32,8 @@ export default function AnswerCards({ questions, stage, color = "stage-2" }) {
         const expanded = Boolean(open[i]);
         const hasAnswer = Boolean(answers[i]?.trim());
         return (
-          <div key={question} className="rounded-[22px] border border-line bg-paper p-5 shadow-sm">
-            <h3 className="text-[15px] font-medium leading-snug text-ink">{question}</h3>
+          <div key={question} className="rounded-[24px] border border-line bg-paper p-5 shadow-sm lg:p-[30px]">
+            <h3 className="text-[15px] font-medium leading-snug text-ink lg:text-[22px]">{question}</h3>
             <button
               type="button"
               aria-expanded={expanded}

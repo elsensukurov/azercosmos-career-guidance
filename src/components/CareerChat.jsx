@@ -3,6 +3,7 @@ import { Loader2, MessageCircle, RotateCcw, Send, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import MiniMarkdown from "./MiniMarkdown";
 import { NoBackend, chatAvailable, sendChat } from "../worksheets/api";
+import { site } from "../config/site";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Career helper: a floating chat on every page. Answers come from
@@ -11,7 +12,6 @@ import { NoBackend, chatAvailable, sendChat } from "../worksheets/api";
 // isn't set up or there is no backend.
 // ─────────────────────────────────────────────────────────────────────────
 
-const STORE_KEY = "career-helper-chat";
 const MAX_LENGTH = 1500;
 const MAX_KEPT = 20; // the API accepts at most 20 messages
 
@@ -22,18 +22,18 @@ const SUGGESTIONS = [
   "How do I prepare for a job interview?",
 ];
 
-function load() {
+function load(key) {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]");
+    const saved = JSON.parse(sessionStorage.getItem(key) || "[]");
     return Array.isArray(saved) ? saved.filter((m) => m && typeof m.content === "string") : [];
   } catch {
     return [];
   }
 }
 
-function save(messages) {
+function save(key, messages) {
   try {
-    sessionStorage.setItem(STORE_KEY, JSON.stringify(messages));
+    sessionStorage.setItem(key, JSON.stringify(messages));
   } catch {
     // storage blocked: the chat still works for this page
   }
@@ -42,31 +42,33 @@ function save(messages) {
 export default function CareerChat() {
   const { user } = useAuth();
   const firstName = (user?.name || user?.email?.split("@")[0] || "").split(" ")[0];
-  const [available, setAvailable] = useState(false);
+  const storageKey = `career-helper-chat:${user?.id ?? "guest"}`;
+  const [available, setAvailable] = useState(null);
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState(load);
+  const [messages, setMessages] = useState(() => load(storageKey));
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const buttonRef = useRef(null);
+  const closeRef = useRef(null);
 
   useEffect(() => {
     let alive = true;
     chatAvailable()
       .then((d) => alive && setAvailable(Boolean(d.available)))
-      .catch((err) => alive && !(err instanceof NoBackend) && setAvailable(false));
+      .catch(() => alive && setAvailable(false));
     return () => {
       alive = false;
     };
   }, []);
 
-  useEffect(() => save(messages), [messages]);
+  useEffect(() => save(storageKey, messages), [storageKey, messages]);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
-  }, [open]);
+    if (open) (available ? inputRef.current : closeRef.current)?.focus();
+  }, [open, available]);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -81,7 +83,7 @@ export default function CareerChat() {
 
   const close = useCallback(() => {
     setOpen(false);
-    buttonRef.current?.focus();
+    requestAnimationFrame(() => buttonRef.current?.focus());
   }, []);
 
   const ask = useCallback(
@@ -119,8 +121,6 @@ export default function CareerChat() {
     inputRef.current?.focus();
   };
 
-  if (!available) return null;
-
   return (
     <>
       {!open && (
@@ -128,12 +128,11 @@ export default function CareerChat() {
           ref={buttonRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-3 font-display text-sm font-semibold text-white shadow-lg ring-1 ring-white/10 transition-transform hover:scale-[1.03] print:hidden"
+          className="fixed right-3 bottom-4 z-40 grid size-12 place-items-center rounded-full border border-[#d9e2ff] bg-white text-[#4a62e4] shadow-[0_8px_26px_#3753bf38] transition-transform hover:scale-105 md:right-5 md:size-[66px] print:hidden"
+          aria-label="Open the career helper"
           aria-haspopup="dialog"
         >
-          <MessageCircle size={18} aria-hidden="true" />
-          <span className="hidden sm:inline">Career helper</span>
-          <span className="sr-only sm:hidden">Open the career helper</span>
+          <MessageCircle size={26} aria-hidden="true" />
         </button>
       )}
 
@@ -150,7 +149,7 @@ export default function CareerChat() {
               <p className="text-xs text-white/70">Answers in any language</p>
             </div>
             <div className="flex items-center gap-1">
-              {messages.length > 0 && (
+              {available && messages.length > 0 && (
                 <button
                   type="button"
                   onClick={clear}
@@ -162,6 +161,7 @@ export default function CareerChat() {
                 </button>
               )}
               <button
+                ref={closeRef}
                 type="button"
                 onClick={close}
                 className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
@@ -172,7 +172,8 @@ export default function CareerChat() {
             </div>
           </div>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">
+          {available ? <>
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4 [overflow-wrap:anywhere]" aria-live="polite">
             {messages.length === 0 && (
               <div>
                 <p className="font-display text-xl font-bold text-ink">
@@ -249,7 +250,7 @@ export default function CareerChat() {
                 maxLength={MAX_LENGTH}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Ask anything…"
-                className="flex-1 bg-transparent text-sm text-ink placeholder:text-slate focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-slate focus:outline-none"
               />
               <button
                 type="submit"
@@ -264,6 +265,13 @@ export default function CareerChat() {
               AI can make mistakes. Messages aren't saved on the server.
             </p>
           </form>
+          </> : (
+            <div className="flex-1 px-5 py-6 text-sm text-slate" role="status">
+              {available === null ? "Connecting to the career helper…" : (
+                <>The career helper is currently unavailable. Contact <a className="underline" href={`mailto:${site.contactEmail}`}>Space Academy</a> for help.</>
+              )}
+            </div>
+          )}
         </div>
       )}
     </>
