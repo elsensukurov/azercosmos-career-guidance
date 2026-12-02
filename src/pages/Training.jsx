@@ -37,10 +37,10 @@ const questions = [
 
 export default function Training() {
   return (
-    <div className="bg-page-bg">
-      <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={site.heroImages.training} />
+    <div className="figma-stage-page bg-page-bg">
+      <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={site.heroImages.training} subtitle={"Pick your route into work."} />
 
-      <section className="bg-page-bg bg-space-grid">
+      <section className="figma-stage-page bg-page-bg bg-space-grid">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal
             as="p"

@@ -20,8 +20,8 @@ const checks = [
   "Keep an open mind — early answers are a starting point, not a final decision",
 ];
 export default function GetStarted() {
-  return <div className="bg-page-bg bg-space-grid">
-    <PageHero lines={["Let's get", "started."]} accentIndex={1} color="stage-1" image={site.heroImages.getStarted}/>
+  return <div className="figma-stage-page bg-page-bg bg-space-grid">
+    <PageHero lines={["Let's get", "started."]} accentIndex={1} color="stage-1" image={site.heroImages.getStarted} subtitle={"Six stages. One plan. Start here."} />
     <section className="mx-auto max-w-5xl px-5 pb-14 pt-16 md:px-8 md:pb-20 md:pt-20">
       <Reveal as="p" className="max-w-[850px] font-display text-[clamp(27px,3.3vw,43px)] font-semibold leading-[1.22] tracking-[-0.035em] text-ink">This guide is built around <span className="text-stage-1">six stages.</span> You don't need to finish them in one sitting, and it's fine to come back as your thinking changes.</Reveal>
       <Reveal as="div" className="mt-16" id="how-it-works"><h2 className="font-display text-3xl font-bold tracking-tight text-ink">How this works</h2><p className="mt-2 text-sm text-slate">Revisiting an earlier stage is normal, not a sign you're behind.</p>

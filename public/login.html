@@ -473,6 +473,24 @@
         .showcase-headline { font-size:24px; }
       }
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    
+      /* Figma Dev Mode mobile sign-in (390x944) and accessible single focus border. */
+      .input-wrap { border-radius: 16px; }
+      .input-wrap input:focus-visible { outline: none; }
+      .input-wrap:focus-within { border-color: #0080c2; box-shadow: 0 0 0 2px rgba(0,128,194,.16); }
+      @media (max-width: 767px) {
+        .showcase { display:block; position:relative; height:400px; min-height:400px; padding:20px 18px; overflow:hidden; }
+        .showcase .brand-top { position:relative; z-index:3; }
+        .showcase .orbit-stage { position:absolute; top:69px; left:50%; width:600px; height:430px;
+          margin:0; transform:translateX(-50%) scale(.45); transform-origin:center top; }
+        .showcase .showcase-headline { position:absolute; z-index:3; bottom:18px; left:20px; right:20px;
+          margin:0; font-size:clamp(24px,7.25vw,33px); line-height:1.08; }
+        .form-panel { padding-top: 22px; }
+      }
+      @media (max-width: 360px) {
+        .showcase .orbit-stage { transform:translateX(-50%) scale(.40); }
+      }
+
     </style>
   </head>
   <body>
@@ -515,7 +533,7 @@
       </aside>
 
       <main class="form-panel">
-        <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
+        
         <div class="card">
           <div class="stripe" aria-hidden="true">
             <span style="background:#2a5aa8"></span>

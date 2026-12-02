@@ -22,7 +22,7 @@ export default function Navbar() {
   const logoSrc = isDark ? "/logo/space-academy-logo-white.png" : site.logoSrc;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
+    <header className="figma-nav-header sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
         <Link to="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
           {logoSrc && (

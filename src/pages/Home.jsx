@@ -80,7 +80,7 @@ export default function Home() {
     <div className="bg-page-bg bg-space-grid">
       {/* ── Space Hero (Figma 836:2) ───────────────────────────────────── */}
       <section
-        className="relative overflow-hidden text-white"
+        className="figma-home-hero relative overflow-hidden text-white"
         style={{
           background:
             "radial-gradient(circle at 74% 44%, #0d3c66 0%, #07223d 32%, #041426 65%, #020914 100%)",
@@ -107,16 +107,16 @@ export default function Home() {
           }}
         />
 
-        <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-8 md:pt-16 md:pb-12">
-          <div className="grid items-center gap-6 lg:gap-10 lg:grid-cols-12">
+        <div className="figma-home-inner relative mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-8 md:pt-16 md:pb-12">
+          <div className="figma-home-grid grid items-center gap-6 lg:gap-10 lg:grid-cols-12">
             {/* Left headline + CTAs */}
-            <div className="lg:col-span-5">
+            <div className="figma-home-head lg:col-span-5">
               <h1 className="font-display text-[clamp(40px,11vw,58px)] font-bold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-[72px]">
                 Find your
-                <span className="mt-1 block text-[#38b6ff]">
+                <span className="figma-home-keyword mt-1 block text-[#6cc4ff]">
                   future.
                   <span
-                    className="ml-2 inline-block h-11 w-[3px] align-middle bg-[#38b6ff] shadow-[0_0_14px_#38b6ff] sm:h-14"
+                    className="figma-home-cursor ml-2 inline-block h-11 w-[3px] align-middle bg-[#6cc4ff] shadow-[0_0_18px_rgba(61,139,255,.9)] sm:h-14"
                     aria-hidden="true"
                   />
                 </span>
@@ -125,7 +125,7 @@ export default function Home() {
               <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
                 <Link
                   to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/get-started"}
-                  className="inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 font-display text-sm font-bold text-[#06213a] shadow-lg transition-transform hover:-translate-y-0.5"
+                  className="figma-home-cta inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 font-display text-sm font-bold text-[#06213a] shadow-lg transition-transform hover:-translate-y-0.5"
                 >
                   Continue journey
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-stage-1 text-white">
@@ -142,8 +142,8 @@ export default function Home() {
             </div>
 
             {/* Right orbital wireframe globe + satellite + 4 floating career cards */}
-            <div className="lg:col-span-7">
-              <div className="relative mx-auto h-[320px] w-full max-w-[540px] sm:h-[400px]">
+            <div className="figma-home-art-column lg:col-span-7">
+              <div className="figma-home-art relative mx-auto h-[320px] w-full max-w-[540px] sm:h-[400px]">
                 {/* On mobile the globe is smaller and has a 3D spherical glow/depth.
                     Desktop remains the original wireframe design. */}
                 <div
@@ -203,7 +203,7 @@ export default function Home() {
                 </svg>
 
                 {/* Card 1: Future engineer (center-large) */}
-                <div className="absolute left-[29%] top-[22%] z-10 h-[45%] w-[34%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl sm:left-[22%] sm:top-[14%] sm:h-[56%] sm:w-[41%] lg:left-[31%] lg:top-[18%] lg:h-[48%] lg:w-[32%]">
+                <div className="figma-home-main-photo absolute left-[29%] top-[22%] z-10 h-[45%] w-[34%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl sm:left-[22%] sm:top-[14%] sm:h-[56%] sm:w-[41%] lg:left-[31%] lg:top-[18%] lg:h-[48%] lg:w-[32%]">
                   <img src="/images/figma/hero-center.png" alt="Future engineer" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display text-[11px] font-bold text-[#06213a] shadow">
@@ -212,7 +212,7 @@ export default function Home() {
                 </div>
 
                 {/* Card 2: Lab scientist (top-right) */}
-                <div className="hidden sm:block absolute right-[2%] top-[28%] lg:right-[4%] lg:top-[29%] z-20 h-[28%] w-[30%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                <div className="figma-home-lab hidden sm:block absolute right-[2%] top-[28%] lg:right-[4%] lg:top-[29%] z-20 h-[28%] w-[30%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
                   <img src="/images/figma/stage-3.png" alt="Lab scientist" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -221,7 +221,7 @@ export default function Home() {
                 </div>
 
                 {/* Card 3: Data analyst (bottom-left, clear of Future engineer) */}
-                <div className="hidden sm:block absolute left-[2%] bottom-[6%] lg:left-[9%] z-20 h-[27%] w-[27%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                <div className="figma-home-data hidden sm:block absolute left-[2%] bottom-[6%] lg:left-[9%] z-20 h-[27%] w-[27%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
                   <img src="/images/figma/stage-2.png" alt="Data analyst" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -230,7 +230,7 @@ export default function Home() {
                 </div>
 
                 {/* Card 4: Lawyer (bottom-right) */}
-                <div className="hidden sm:block absolute right-[6%] bottom-[4%] lg:right-[8%] z-20 h-[28%] w-[29%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
+                <div className="figma-home-lawyer hidden sm:block absolute right-[6%] bottom-[4%] lg:right-[8%] z-20 h-[28%] w-[29%] overflow-hidden rounded-2xl border border-white/20 bg-navy/70 shadow-xl">
                   <img src="/images/figma/stage-5.png" alt="Lawyer" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 font-display text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -242,20 +242,20 @@ export default function Home() {
           </div>
 
           {/* Mobile orbit: SVG curve and interactive dots share EXACTLY the same coordinates. */}
-          <nav aria-label="Mission timeline" className="relative mx-auto mt-1 max-w-[520px] pb-3 sm:hidden">
+          <nav aria-label="Mission timeline" className="figma-home-mobile-timeline relative mx-auto mt-1 max-w-[520px] pb-3 sm:hidden">
             <p className="mb-2 text-center font-display text-sm font-semibold text-white/85">
               {nextItem?.stage.short || "Get Started"}
             </p>
-            <div className="relative h-[76px] w-full">
+            <div className="figma-home-mobile-curve relative h-[76px] w-full">
               <svg viewBox="0 0 600 85" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-                <path d="M 0 19 Q 300 93 600 19" fill="none" stroke="rgba(116,191,255,.65)" strokeWidth="2" />
+                <path d="M 0 19 Q 300 74 600 19" fill="none" stroke="rgba(116,191,255,.65)" strokeWidth="2" />
               </svg>
               {nav.map((item, idx) => {
                 const active = nextItem?.stage.to === item.to;
                 // Quadratic Bezier y(t): endpoints y=19, control point y=93.
                 // The same curve is drawn in the SVG above, so dots are centered ON it.
                 const t = (idx + 0.5) / nav.length;
-                const y = 19 + 148 * t * (1 - t);
+                const y = 19 + 110 * t * (1 - t);
                 return (
                   <Link
                     key={item.to}
@@ -303,13 +303,13 @@ export default function Home() {
           </nav>
           {/* Desktop orbital timeline: the SVG line and every 3D dot use one coordinate system. */}
           <nav aria-label="Mission timeline" className="relative mt-10 hidden h-[116px] lg:block">
-            <svg viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[10px] h-[72px] w-full">
-              <path d="M 0 18 Q 600 74 1200 18" stroke="rgba(132,194,252,.65)" strokeWidth="2" />
+            <svg viewBox="0 0 1200 150" preserveAspectRatio="none" fill="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[10px] h-[72px] w-full">
+              <path d="M 0 8.375 Q 600 143.375 1200 8.375" stroke="rgba(132,194,252,.65)" strokeWidth="2" />
             </svg>
             {nav.map((item, idx) => {
               const isNext = nextItem?.stage.to === item.to;
               const t = (idx + 0.5) / nav.length;
-              const y = 18 + 112 * t * (1 - t);
+              const y = 8.375 + 270 * t * (1 - t);
               return (
                 <Link
                   key={item.to}
@@ -322,7 +322,7 @@ export default function Home() {
                   <span className={`absolute -top-3 whitespace-nowrap font-display text-xs ${isNext ? "font-bold text-white" : "font-medium text-white/75 group-hover:text-white"}`}>{item.label}</span>
                   <span
                     className={`absolute grid h-9 w-9 place-items-center rounded-full transition-transform group-hover:scale-110 ${isNext ? "shadow-[0_0_0_6px_rgba(84,168,241,.16),0_0_18px_rgba(86,175,255,.42)]" : ""}`}
-                    style={{top:`${10 + y / 100 * 72}px`,transform:"translateY(-50%)"}}
+                    style={{top:`${y}px`,transform:"translateY(-50%)"}}
                   >
                     <span className={`block rounded-full border ${isNext ? "h-[18px] w-[18px] border-white" : "h-[13px] w-[13px] border-white/70"}`}
                       style={{

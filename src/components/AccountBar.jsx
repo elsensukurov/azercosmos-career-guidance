@@ -19,7 +19,7 @@ export default function AccountBar() {
   }, [open]);
   if (!user) return null;
   return (
-    <div className="relative z-40 border-b border-white/10 bg-navy text-white">
+    <div className="figma-account-bar relative z-40 border-b border-white/10 bg-navy text-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-[11px] md:px-8">
         <div className="flex items-center gap-3 text-white/75"><span>Space Academy</span><span className="text-white/35">/</span><span>Career Guidance</span></div>
         <div ref={menuRef} className="relative">
