@@ -143,13 +143,23 @@ export default function Home() {
 
             {/* Right orbital wireframe globe + satellite + 4 floating career cards */}
             <div className="lg:col-span-7">
-              <div className="relative mx-auto h-[360px] w-full max-w-[540px] sm:h-[400px]">
+              <div className="relative mx-auto h-[320px] w-full max-w-[540px] sm:h-[400px]">
+                {/* On mobile the globe is smaller and has a 3D spherical glow/depth.
+                    Desktop remains the original wireframe design. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[224px] w-[224px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:hidden"
+                  style={{
+                    background: "radial-gradient(circle at 30% 23%, rgba(68,160,232,.16) 0%, rgba(19,85,151,.13) 37%, rgba(3,25,56,.18) 65%, rgba(0,7,22,.42) 87%, transparent 100%)",
+                    boxShadow: "inset -19px -21px 30px rgba(0,6,24,.6), inset 8px 9px 24px rgba(92,178,253,.12), 0 0 36px rgba(17,109,194,.17)",
+                  }}
+                />
                 {/* Orbital wireframe globe + satellite SVG */}
                 <svg
                   viewBox="0 0 520 400"
                   fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  className="pointer-events-none absolute inset-0 h-full w-full max-sm:scale-[.78] sm:scale-100"
                 >
                   {/* Outer atmosphere glow */}
                   <circle cx="275" cy="205" r="175" stroke="rgba(127,178,238,0.18)" strokeWidth="1" />
@@ -184,7 +194,7 @@ export default function Home() {
                 </svg>
 
                 {/* Card 1: Future engineer (center-large) */}
-                <div className="absolute left-[22%] top-[14%] z-10 h-[70%] w-[52%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl sm:h-[56%] sm:w-[41%]">
+                <div className="absolute left-[29%] top-[22%] z-10 h-[45%] w-[34%] overflow-hidden rounded-3xl border border-white/25 bg-navy/70 shadow-2xl sm:left-[22%] sm:top-[14%] sm:h-[56%] sm:w-[41%]">
                   <img src="/images/figma/hero-center.png" alt="Future engineer" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display text-[11px] font-bold text-[#06213a] shadow">
@@ -222,52 +232,65 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 6-stop curved mission timeline */}
-          <nav aria-label="Mission timeline" className="relative mt-8 pt-4 pb-2 lg:mt-10">
-            {/* Curved arc behind timeline nodes on desktop */}
-            <svg
-              viewBox="0 0 1200 72"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-1 hidden h-16 w-full lg:block"
-            >
-              <path
-                d="M 0 10 Q 600 74 1200 10"
-                stroke="rgba(127, 178, 238, 0.32)"
-                strokeWidth="1.5"
-              />
-            </svg>
+          {/* Mobile orbit: SVG curve and interactive dots share EXACTLY the same coordinates. */}
+          <nav aria-label="Mission timeline" className="relative mx-auto mt-1 max-w-[520px] pb-3 sm:hidden">
+            <p className="mb-2 text-center font-display text-sm font-semibold text-white/85">
+              {nextItem?.stage.short || "Get Started"}
+            </p>
+            <div className="relative h-[76px] w-full">
+              <svg viewBox="0 0 600 85" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+                <path d="M 0 19 Q 300 93 600 19" fill="none" stroke="rgba(116,191,255,.65)" strokeWidth="2" />
+              </svg>
+              {nav.map((item, idx) => {
+                const active = nextItem?.stage.to === item.to;
+                // Quadratic Bezier y(t): endpoints y=19, control point y=93.
+                // The same curve is drawn in the SVG above, so dots are centered ON it.
+                const t = (idx + 0.5) / nav.length;
+                const y = 19 + 148 * t * (1 - t);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    aria-label={item.label}
+                    aria-current={active ? "step" : undefined}
+                    className={`absolute z-10 grid h-8 w-8 place-items-center rounded-full transition-transform active:scale-110 ${active ? "bg-[#173c62]/75 shadow-[0_0_0_5px_rgba(84,168,241,.18),0_0_20px_rgba(64,157,241,.4)]" : ""}`}
+                    style={{ left: `${t * 100}%`, top: `${y / 85 * 100}%`, transform: "translate(-50%, -50%)" }}
+                  >
+                    <span
+                      className={`block rounded-full border ${active ? "h-[19px] w-[19px] border-white/90" : "h-[13px] w-[13px] border-white/75"}`}
+                      style={{
+                        background: active
+                          ? "radial-gradient(circle at 33% 24%, #ffffff 0%, #f2faff 33%, #a5cef9 70%, #5599d6 100%)"
+                          : "radial-gradient(circle at 34% 25%, #f5fbff 0%, #8db4d9 40%, #3d719f 76%, #1b476f 100%)",
+                        boxShadow: active
+                          ? "inset -2px -3px 4px rgba(13,79,142,.3), 0 1px 4px rgba(0,0,0,.6), 0 0 19px 5px rgba(115,199,255,.48)"
+                          : "inset -2px -3px 3px rgba(0,23,53,.65), 0 1px 3px rgba(0,0,0,.6), 0 0 5px rgba(70,165,244,.22)",
+                      }}
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
 
-            <ol className="relative flex items-end justify-between gap-0 sm:grid sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:items-end">
+          {/* Desktop/tablet timeline remains unchanged. */}
+          <nav aria-label="Mission timeline" className="relative mt-8 hidden pt-4 pb-2 sm:block lg:mt-10">
+            <svg viewBox="0 0 1200 72" fill="none" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-1 hidden h-16 w-full lg:block">
+              <path d="M 0 10 Q 600 74 1200 10" stroke="rgba(127, 178, 238, 0.32)" strokeWidth="1.5" />
+            </svg>
+            <ol className="relative grid grid-cols-3 gap-4 lg:grid-cols-6 lg:items-end">
               {nav.map((item, idx) => {
                 const isNext = nextItem?.stage.to === item.to;
                 return (
                   <li key={item.to} className={TIMELINE_OFFSETS[idx]}>
-                    <Link
-                      to={item.to}
-                      className="group flex flex-col-reverse items-center gap-2.5 rounded-xl px-1 py-1.5 text-center transition-colors hover:bg-white/5 sm:flex-col sm:px-2"
-                    >
-                      <span
-                        className={`hidden font-display text-xs transition-colors sm:block ${
-                          isNext ? "font-bold text-white" : "font-medium text-white/65 group-hover:text-white"
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                      <span
-                        className={`h-3 w-3 rounded-full transition-transform group-hover:scale-125 sm:h-3 sm:w-3 ${
-                          isNext
-                            ? "bg-white shadow-[0_0_0_5px_rgba(255,255,255,0.22),0_0_16px_rgba(56,182,255,0.85)]"
-                            : "border-2 border-white/60 bg-[#05182d]"
-                        }`}
-                      />
+                    <Link to={item.to} className="group flex flex-col items-center gap-2.5 rounded-xl px-2 py-1.5 text-center transition-colors hover:bg-white/5">
+                      <span className={`font-display text-xs ${isNext ? "font-bold text-white" : "font-medium text-white/65 group-hover:text-white"}`}>{item.label}</span>
+                      <span className={`h-3 w-3 rounded-full transition-transform group-hover:scale-125 ${isNext ? "bg-white shadow-[0_0_0_5px_rgba(255,255,255,0.22),0_0_16px_rgba(56,182,255,0.85)]" : "border-2 border-white/60 bg-[#05182d]"}`} />
                     </Link>
                   </li>
                 );
               })}
             </ol>
-            <p className="mt-5 text-center font-display text-sm font-medium text-white/80 sm:hidden">{nextItem?.stage.label || "Get Started"}</p>
           </nav>
         </div>
       </section>
