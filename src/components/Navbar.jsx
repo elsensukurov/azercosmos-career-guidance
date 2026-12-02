@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight, LogOut } from "lucide-react";
+import { useAuth } from "../auth/AuthContext";
 import { site, nav } from "../config/site";
 import { stageClasses } from "../config/colors";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, logout } = useAuth();
   const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === "dark");
 
   useEffect(() => {
@@ -92,40 +94,27 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-line bg-paper xl:hidden" aria-label="Mobile">
-          <ul className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4">
-            <li>
-              <NavLink
-                to="/"
-                end
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-full px-4 py-2.5 text-center font-display text-sm font-semibold ${
-                    isActive ? "bg-ink text-paper" : "bg-card text-ink"
-                  }`
-                }
-              >
-                Home
-              </NavLink>
-            </li>
-            {nav.map((item) => {
+        <nav className="border-t border-line bg-page-bg xl:hidden" aria-label="Mobile stage menu">
+          <div className="mx-auto max-w-xl space-y-2.5 px-5 py-5">
+            {nav.map((item, idx) => {
               const c = stageClasses[item.color];
               const isGold = item.color === "stage-3";
               return (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className={`block rounded-full px-4 py-2.5 text-center font-display text-sm font-semibold ${c.bg} ${
-                      isGold ? "text-[#022d51]" : "text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
+                <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}
+                  className={`flex min-h-14 items-center gap-3 rounded-2xl px-4 py-3 font-display text-base font-semibold shadow-sm ${c.bg} ${isGold || item.color === "stage-4" ? "text-[#06213a]" : "text-white"}`}>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="flex-1">{item.label}</span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#1e4f97]">
+                    <ArrowRight size={19} aria-hidden="true" />
+                  </span>
+                </NavLink>
               );
             })}
-          </ul>
+            <div className="flex items-center justify-between gap-3 pt-4 text-xs text-slate">
+              <span className="truncate">{user?.name || user?.email || "Career Guidance"}</span>
+              {!user?.dev && <button type="button" onClick={() => { setOpen(false); logout(); }} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-2 hover:bg-card"><LogOut size={16}/>Log out</button>}
+            </div>
+          </div>
         </nav>
       )}
     </header>
