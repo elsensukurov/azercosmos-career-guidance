@@ -3,6 +3,8 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Check, CloudOff, Eye, Loader2 } from "lucide-react";
 import AiSummary from "../components/AiSummary";
 import { documentById } from "../data/documents";
+import { stageClasses } from "../config/colors";
+import { getStageMetaFromPath } from "../config/stageMeta";
 import worksheetLabels from "../../shared/worksheet-labels.js";
 import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers, worksheets } from "../worksheets/api";
 
@@ -226,12 +228,14 @@ export default function Worksheet() {
   const filled = countFilled(answers);
   const pct = percent(filled, sheet.fieldCount);
   const back = student ? { to: "/admin/progress", label: "Progress" } : { to: doc.stagePath, label: doc.stage };
+  const stageMeta = getStageMetaFromPath(doc.stagePath);
+  const stageTone = stageClasses[stageMeta.color] ?? stageClasses["stage-2"];
 
   return (
     <div className="bg-page-bg bg-space-grid">
       {/* Stage-colored worksheet hero */}
-      <section className="bg-stage-2 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 py-8 md:flex-row md:items-center md:px-8 md:py-10">
+      <section className={`${stageTone.bg} text-white`}>
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[minmax(0,1fr)_380px] md:items-center md:px-8 md:py-10">
           <div className="max-w-2xl">
             <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-display text-xs font-semibold text-white hover:bg-white/25">
               <ArrowLeft size={14} aria-hidden="true" />
@@ -240,18 +244,34 @@ export default function Worksheet() {
             <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
               {doc.title}
             </h1>
-            <p className="mt-2 text-sm text-white/85 md:text-base">{doc.description}</p>
+            <p className="mt-2 max-w-xl text-sm text-white/85 md:text-base">{doc.description}</p>
             {fillable && (
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                <span className="font-display text-sm font-bold">
-                  {filled} of {sheet.fieldCount} <span className="font-normal text-white/80">answers filled in</span>
-                </span>
-                <div className="h-2 w-40 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Blanks filled in">
-                  <div className="h-full rounded-full bg-white transition-all duration-300" style={{ width: `${pct}%` }} />
+              <>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <span className="font-display text-sm font-bold">
+                    {filled} of {sheet.fieldCount} <span className="font-normal text-white/80">answers filled in</span>
+                  </span>
+                  <div className="h-2 w-40 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Blanks filled in">
+                    <div className="h-full rounded-full bg-white transition-all duration-300" style={{ width: `${pct}%` }} />
+                  </div>
+                  <span className="font-display text-xs font-bold">{pct}%</span>
                 </div>
-                <span className="font-display text-xs font-bold">{pct}%</span>
-              </div>
+                <div className="mt-5">
+                  <a href="#worksheet-pages" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-display text-sm font-semibold text-ink shadow-sm hover:bg-white/90">
+                    Continue answering
+                  </a>
+                </div>
+              </>
             )}
+          </div>
+
+          <div className="hidden overflow-hidden rounded-[28px] border border-white/20 bg-white/10 shadow-2xl md:block">
+            <img
+              src={stageMeta.hero?.src}
+              alt={stageMeta.hero?.alt || ""}
+              className="h-[260px] w-full object-cover"
+              style={{ objectPosition: stageMeta.hero?.position || "center" }}
+            />
           </div>
         </div>
       </section>
@@ -297,7 +317,7 @@ export default function Worksheet() {
 
       {/* pages + Your answers side panel */}
       <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
-      <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
+      <div id="worksheet-pages" className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
         <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="ws-pages min-w-0 overflow-x-auto">
             <div className="mx-auto space-y-6" style={{ width: `calc(min(880px, 100%) * ${zoom})` }}>
@@ -396,15 +416,15 @@ export default function Worksheet() {
                                 {val === true ? "Checked" : "Unchecked"}
                               </label>
                             ) : (
-                              <input
-                                type="text"
+                              <textarea
                                 value={val ?? ""}
                                 readOnly={readOnly}
+                                rows={3}
                                 maxLength={2000}
                                 placeholder="Tap to answer"
                                 onFocus={() => setActiveId(f.id)}
                                 onChange={(e) => update(f.id, e.target.value)}
-                                className="mt-2 w-full rounded-xl border border-line bg-paper px-3 py-1.5 text-xs text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none"
+                                className="mt-2 w-full resize-y rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none"
                               />
                             )}
                           </div>
@@ -436,7 +456,9 @@ export default function Worksheet() {
               userId={student ? studentId : undefined}
               edits={edits}
               busy={["pending", "saving", "error"].includes(status)}
-              surface="bg-paper border border-line shadow-sm"
+              surface={`${stageTone.bg} shadow-sm`}
+              color={stageMeta.color}
+              variant="band"
             />
           </div>
         )}

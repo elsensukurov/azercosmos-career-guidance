@@ -14,7 +14,7 @@ const colorMap = {
 
 // One document in a list: opens the in-site viewer. Fill-in worksheets
 // show the student's progress; the rest are marked as reading.
-export default function DocumentCard({ doc, progress, color = "stage-2", delay = 0, surface = "bg-paper hover:bg-paper-dim" }) {
+export default function DocumentCard({ doc, progress, color = "stage-2", delay = 0, surface = "bg-paper hover:bg-paper-dim", variant = "card" }) {
   const fillable = isFillable(doc.id);
   const p = progress?.[doc.id];
   const done = p && p.total && p.filled >= p.total;
@@ -25,9 +25,9 @@ export default function DocumentCard({ doc, progress, color = "stage-2", delay =
       as={Link}
       to={`/worksheets/${doc.id}`}
       delay={delay}
-      className={`group flex items-center gap-4 rounded-2xl border border-line p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md ${surface}`}
+      className={`group flex items-center gap-4 p-4 transition-colors ${variant === "directory" ? "rounded-none border-0 shadow-none first:pt-5 last:pb-1" : "rounded-2xl border border-line shadow-xs hover:-translate-y-0.5 hover:shadow-md"} ${surface}`}
     >
-      <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-lg border border-line bg-card">
+      <div className={`relative shrink-0 overflow-hidden rounded-lg border border-line bg-card ${variant === "directory" ? "h-[80px] w-[59px]" : "h-16 w-12"}`}>
         <img
           src={`/worksheet-pages/${doc.id}/1.webp`}
           alt=""

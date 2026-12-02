@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, CloudOff, Loader2, RefreshCw } from "lucide-react";
+import { Check, CloudOff, Download, Loader2, RefreshCw } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -208,6 +208,20 @@ export default function Conclusion() {
     };
   }, []);
 
+
+  const downloadPlan = () => {
+    const studentName = user?.name || user?.email || "Student";
+    const body = PLAN_PROMPTS.map((item) => `${item.label}\n${plan[item.key] || ""}`).join("\n\n");
+    const content = `My one-page plan\n${studentName}\n\n${body}\n`;
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "one-page-plan.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const updatePlan = (key, value) => {
     const next = { ...planRef.current, [key]: value };
     planRef.current = next;
@@ -229,7 +243,7 @@ export default function Conclusion() {
 
   return (
     <div className="bg-page-bg bg-space-grid">
-      <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" image={site.heroImages.conclusion} />
+      <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Turn it all into one plan." image={site.heroImages.conclusion} />
 
       <section>
         <div className="mx-auto max-w-4xl px-5 py-12 md:px-8 md:py-16">
@@ -248,7 +262,16 @@ export default function Conclusion() {
                 <h3 className="font-display text-2xl font-bold">My one-page plan</h3>
                 <p className="mt-0.5 text-sm text-white/80">{user?.name || user?.email || "Student"}</p>
               </div>
-              <PlanSaveStatus status={status} error={error} onRetry={flush} />
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={downloadPlan}
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-display text-xs font-bold text-stage-6 shadow-sm hover:bg-white/90"
+                >
+                  <Download size={14} aria-hidden="true" /> Download plan
+                </button>
+                <PlanSaveStatus status={status} error={error} onRetry={flush} />
+              </div>
             </div>
             <div className="grid divide-y divide-line md:grid-cols-2 md:divide-x">
               {PLAN_PROMPTS.map((item) => (

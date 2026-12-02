@@ -13,7 +13,7 @@ const STAGE_IMAGES = {
 };
 
 // The worksheets for one stage page, paired with a stage progress summary.
-export default function PageDownloads({ items, color = "stage-2" }) {
+export default function PageDownloads({ items, color = "stage-2", progressImage = null }) {
   const progress = useProgress();
   if (!items || items.length === 0) return null;
 
@@ -50,7 +50,7 @@ export default function PageDownloads({ items, color = "stage-2" }) {
           </div>
           <div className="min-h-[200px] overflow-hidden rounded-3xl border border-line bg-card shadow-sm md:col-span-5">
             <img
-              src={STAGE_IMAGES[color] || STAGE_IMAGES["stage-2"]}
+              src={progressImage || STAGE_IMAGES[color] || STAGE_IMAGES["stage-2"]}
               alt=""
               aria-hidden="true"
               className="h-full w-full object-cover"
