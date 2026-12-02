@@ -195,7 +195,7 @@ export default function Home() {
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:scale-105 group-hover:opacity-55"
+                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
                   />
                   <div className="relative z-10 flex justify-end">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm transition-transform group-hover:rotate-12">

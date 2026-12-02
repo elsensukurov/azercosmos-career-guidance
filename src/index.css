@@ -331,6 +331,19 @@ textarea.ws-field {
 }
 .home-career-tile img { width: 100%; height: 100%; object-fit: cover; }
 .home-career-tile figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, #2777b262, #061d4c50); pointer-events: none; }
+@media (hover: hover) {
+  .home-career-tile figure { transition: scale .24s ease-out, box-shadow .24s ease-out; }
+  .home-career-tile figure::after { transition: opacity .24s ease-out; }
+  .home-career-tile:hover { z-index: 2; }
+  .home-career-tile:hover figure {
+    scale: 1.025;
+    box-shadow: 0 16px 36px #0007, 0 0 22px #77bfff57;
+  }
+  .home-career-tile:hover figure::after { opacity: .14; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-career-tile:hover figure { scale: 1; }
+}
 .home-career-light {
   position: absolute;
   top: -5px;
