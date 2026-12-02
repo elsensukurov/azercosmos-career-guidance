@@ -568,6 +568,7 @@
         var params = new URLSearchParams(location.search);
         // Only allow returning to a page on this site (no open redirects).
         var next = params.get("next") || "/";
+        if (next.split("?")[0].startsWith("/logout")) next = "/";
         if (next.split("?")[0] === "/logout.html") next = "/";
         if (next.charAt(0) !== "/" || next.charAt(1) === "/" || next.charAt(1) === "\\") next = "/";
 
