@@ -4,6 +4,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/login", "destination": "/login.html" },
+    { "source": "/logout", "destination": "/logout.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
