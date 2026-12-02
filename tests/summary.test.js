@@ -84,3 +84,23 @@ test("parseSummary rejects unusable answers", () => {
   assert.throws(() => parseSummary('{"keyPoints":["a"]}'));
   assert.throws(() => parseSummary('{"overview":"Long enough text.","keyPoints":"not a list"}'));
 });
+
+test("overall summaries keep only supported stage links and an exact overview highlight", () => {
+  const summary = parseSummary(JSON.stringify({
+    overview: "You mentioned space and design.",
+    overviewHighlight: "space and design",
+    interests: ["Space", "Space", "Design"],
+    actions: [
+      { label: "Try a taster day", stage: "practical-phases" },
+      { label: "Discuss your plan", stage: "https://example.com" },
+    ],
+    careers: [{ title: "Mission graphics designer", reason: "Space and design" }, { title: "No reason given" }],
+  }), true);
+  assert.equal(summary.overviewHighlight, "space and design");
+  assert.deepEqual(summary.interests, ["Space", "Design"]);
+  assert.deepEqual(summary.actions, [
+    { label: "Try a taster day", stage: "practical-phases" },
+    { label: "Discuss your plan", stage: "" },
+  ]);
+  assert.deepEqual(summary.careers, [{ title: "Mission graphics designer", reason: "Space and design" }]);
+});

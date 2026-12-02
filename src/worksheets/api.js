@@ -1,4 +1,5 @@
 import { goToLogin } from "../auth/AuthContext";
+import { documentById, documents } from "../data/documents";
 import worksheets from "../../shared/worksheet-fields.js";
 
 // ── Worksheet catalogue (generated from the PDFs) ─────────────────────────
@@ -103,4 +104,17 @@ export function progressLabel(p) {
   if (!p?.filled) return "Not started";
   if (p.total && p.filled >= p.total) return "Complete";
   return `${percent(p.filled, p.total)}% filled in`;
+}
+
+export function findNextWorksheet(progress) {
+  for (const { items } of documents) {
+    for (const doc of items) {
+      if (!isFillable(doc.id)) continue;
+      const entry = progress?.[doc.id];
+      if (!entry || entry.filled < entry.total) {
+        return { doc: documentById[doc.id], filled: entry?.filled ?? 0, total: entry?.total ?? 0 };
+      }
+    }
+  }
+  return null;
 }

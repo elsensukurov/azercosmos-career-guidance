@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
@@ -51,6 +53,9 @@ export default function Documents() {
         <div className="relative min-h-[200px] overflow-hidden rounded-[30px] shadow-sm"><img src="/photos/conclusion-hero.jpg" alt="Graduates celebrating their achievements" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/></div>
       </Reveal>
       {progress && <AiSummary color="stage-5" surface="bg-paper border border-line shadow-sm" className="mt-8"/>}
+      <Link to="/summary" className="mt-5 inline-flex items-center gap-2 rounded-full bg-stage-1 px-5 py-3 font-display text-sm font-semibold text-white hover:bg-stage-1/90">
+        View full summary <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
     </section>
     <section className="stage-content pb-16 md:pb-24">
       <div className="mb-8"><h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">All {counts.all} worksheets</h2>

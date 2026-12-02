@@ -5,7 +5,7 @@ import HomeHero from "../components/HomeHero";
 import { stageClasses } from "../config/colors";
 import { documentsByPage } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
-import { fillableIds, percent } from "../worksheets/api";
+import { fillableIds, findNextWorksheet, percent } from "../worksheets/api";
 import SupportersGrid from "../components/SupportersGrid";
 import Reveal from "../components/Reveal";
 
@@ -36,26 +36,17 @@ function computeStageStats(progress) {
   return stats;
 }
 
-function findNextWorksheet(progress) {
-  for (const s of STAGE_CARDS) {
-    for (const doc of documentsByPage[s.key] || []) {
-      if (!fillableIds.includes(doc.id)) continue;
-      const p = progress?.[doc.id];
-      if (!p || p.filled < p.total) {
-        return { doc, stage: s, filled: p?.filled ?? 0, total: p?.total ?? 0 };
-      }
-    }
-  }
-  return null;
-}
-
 export default function Home() {
   const { user } = useAuth();
   const progress = useProgress();
 
   const firstName = (user?.name || user?.email?.split("@")[0] || "Explorer").split(" ")[0];
   const stageStats = computeStageStats(progress);
-  const nextItem = findNextWorksheet(progress);
+  const nextWorksheet = findNextWorksheet(progress);
+  const nextItem = nextWorksheet && {
+    ...nextWorksheet,
+    stage: STAGE_CARDS.find(({ to }) => to === nextWorksheet.doc.stagePath),
+  };
 
   const allItems = fillableIds.map((id) => progress?.[id]).filter(Boolean);
   const totalFilled = allItems.reduce((n, p) => n + p.filled, 0);

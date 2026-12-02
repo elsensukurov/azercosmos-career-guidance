@@ -6,6 +6,7 @@ import Potential from "./pages/Potential";
 import PracticalPhases from "./pages/PracticalPhases";
 import Training from "./pages/Training";
 import Documents from "./pages/Documents";
+import AnswerSummary from "./pages/AnswerSummary";
 import Conclusion from "./pages/Conclusion";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Admin from "./pages/Admin";
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/practical-phases" element={<PracticalPhases />} />
         <Route path="/training" element={<Training />} />
         <Route path="/documents" element={<Documents />} />
+        <Route path="/summary" element={<AnswerSummary />} />
         <Route path="/conclusion" element={<Conclusion />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/admin" element={<Admin />} />

@@ -1,23 +1,15 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
-
-function loadSelections(key) {
-  try {
-    const saved = JSON.parse(window.localStorage.getItem(key) || "{}");
-    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
-  } catch {
-    return {};
-  }
-}
+import { checklistKey, loadChecklist } from "../data/checklists";
 
 export default function Checklist({ items, stage = "get-started", color = "stage-1" }) {
   const { user } = useAuth();
-  const key = `azc-checklist-v1:${user?.id ?? "guest"}:${stage}`;
-  const [checked, setChecked] = useState(() => loadSelections(key));
+  const key = checklistKey(user?.id, stage);
+  const [checked, setChecked] = useState(() => loadChecklist(key));
 
   useEffect(() => {
-    setChecked(loadSelections(key));
+    setChecked(loadChecklist(key));
   }, [key]);
 
   const toggle = (index) => {

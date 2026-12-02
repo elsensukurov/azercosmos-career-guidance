@@ -23,12 +23,12 @@ export default function Navbar() {
 
   return (
     <header className="figma-nav-header sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="home-content flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+      <div className="home-content flex items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           {logoSrc && (
             <img src={logoSrc} alt={site.organization} className="h-8 w-auto xl:h-9" />
           )}
-          <span className="flex flex-col">
+          <span className="flex min-w-0 flex-col">
             <span className="font-display text-base font-bold tracking-tight text-ink xl:text-lg leading-tight">
               CAREER GUIDANCE
             </span>
@@ -84,7 +84,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full border border-line bg-paper text-ink hover:bg-card lg:hidden"
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink hover:bg-card lg:hidden"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}

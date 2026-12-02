@@ -80,6 +80,7 @@ body {
   margin-inline: auto;
 }
 .stage-content { max-width: none; padding-inline: 0; }
+.summary-hero-inner { max-width: 1313.28px; }
 .stage-quote > div { padding-block: clamp(60px, 7.8vw, 112px); }
 .stage-quote blockquote {
   max-width: 930px;

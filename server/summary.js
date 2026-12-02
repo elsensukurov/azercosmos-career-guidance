@@ -11,10 +11,13 @@
 import { createHash } from "node:crypto";
 import worksheets from "../shared/worksheet-fields.js";
 import context from "./worksheet-context.js";
+import { nav } from "../src/config/site.js";
 import { documentById } from "../src/data/documents.js";
 import { groqChat, groqConfig } from "./groq.js";
 
-export const PROMPT_VERSION = 2; // 2: reply in the language of the answers
+const PROMPT_VERSION = 2; // Reply in the language of the answers.
+const OVERALL_PROMPT_VERSION = 3; // Add interests, linked actions and career directions.
+const STAGE_KEYS = nav.map(({ to }) => to.slice(1));
 
 const MAX_ANSWER_CHARS = 600; // per answer
 const MAX_INPUT_CHARS = 14_000; // whole prompt payload
@@ -110,7 +113,7 @@ Rules:
 - Do not repeat personal details such as phone numbers, addresses or email addresses.
 - Only list strengths or next steps that follow directly from the answers. Empty lists are fine.
 
-Reply with a JSON object only, in exactly this shape:
+Reply with a JSON object containing these fields:
 {
   "overview": "2–4 sentences: what the answers show overall",
   "keyPoints": ["up to 5 most important findings from the answers"],
@@ -119,9 +122,20 @@ Reply with a JSON object only, in exactly this shape:
   "gaps": ["up to 4 things left unanswered, unclear or worth completing"]
 }`;
 
+const OVERALL_PROMPT = `For a summary of all worksheets, also include these keys in the same JSON object:
+- "overviewHighlight": a short, exact substring of the overview naming a strength or interest, or "" if none.
+- "interests": up to 5 short interests explicitly supported by the answers.
+- "actions": up to 4 objects like {"label":"a concrete next step", "stage":"potential"}. Use these stage keys: ${STAGE_KEYS.join(", ")}. Use "" when there is no relevant stage. Keep these consistent with nextSteps.
+- "careers": up to 4 objects like {"title":"a career to explore", "reason":"a short combination of interests or strengths behind it"}. Give only plausible suggestions supported by the student's answers. An empty array is fine.
+Write all user-facing values in the language of the answers.`;
+
+function isOverall(input) {
+  return input.payload.scope === "all worksheets";
+}
+
 export function buildMessages(input) {
   return [
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: isOverall(input) ? `${SYSTEM_PROMPT}\n\n${OVERALL_PROMPT}` : SYSTEM_PROMPT },
     { role: "user", content: `Worksheet answers (JSON):\n${input.text}` },
   ];
 }
@@ -137,7 +151,7 @@ function cleanList(value, maxItems) {
 }
 
 // Parses and checks the model's JSON. Throws when it isn't usable.
-export function parseSummary(content) {
+export function parseSummary(content, overall = false) {
   let raw = String(content).trim();
   // tolerate ```json fences
   const fenced = raw.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
@@ -150,29 +164,49 @@ export function parseSummary(content) {
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("The AI answer was not an object.");
   if (typeof data.overview !== "string" || data.overview.trim().length < 10) throw new Error("The AI answer had no overview.");
-  return {
-    overview: clip(data.overview, LIMITS.overview),
+  const overview = clip(data.overview, LIMITS.overview);
+  const summary = {
+    overview,
     keyPoints: cleanList(data.keyPoints, LIMITS.keyPoints),
     strengths: cleanList(data.strengths, LIMITS.strengths),
     nextSteps: cleanList(data.nextSteps, LIMITS.nextSteps),
     gaps: cleanList(data.gaps, LIMITS.gaps),
+  };
+  if (!overall) return summary;
+
+  const highlight = typeof data.overviewHighlight === "string" ? data.overviewHighlight.trim() : "";
+  const actions = Array.isArray(data.actions) ? data.actions : [];
+  const careers = Array.isArray(data.careers) ? data.careers : [];
+  return {
+    ...summary,
+    overviewHighlight: highlight.length <= 80 && overview.includes(highlight) ? highlight : "",
+    interests: cleanList(data.interests, 5),
+    actions: actions
+      .filter((item) => typeof item?.label === "string" && item.label.trim())
+      .slice(0, 4)
+      .map(({ label, stage }) => ({ label: clip(label, LIMITS.item), stage: STAGE_KEYS.includes(stage) ? stage : "" })),
+    careers: careers
+      .filter((item) => typeof item?.title === "string" && item.title.trim() && typeof item.reason === "string" && item.reason.trim())
+      .slice(0, 4)
+      .map(({ title, reason }) => ({ title: clip(title, 100), reason: clip(reason, 140) })),
   };
 }
 
 export function inputHash(input) {
   const { model, fallbackModel } = groqConfig();
   return createHash("sha256")
-    .update(`${PROMPT_VERSION}\n${model}\n${fallbackModel}\n${input.text}`)
+    .update(`${isOverall(input) ? OVERALL_PROMPT_VERSION : PROMPT_VERSION}\n${model}\n${fallbackModel}\n${input.text}`)
     .digest("hex");
 }
 
 export async function generateSummary(input) {
   const result = await groqChat({
     messages: buildMessages(input),
-    maxTokens: 1200,
+    maxTokens: isOverall(input) ? 1800 : 1200,
     temperature: 0.2,
     json: true,
-    validate: parseSummary,
+    validate: (content) => parseSummary(content, isOverall(input)),
   });
-  return { summary: result.value, model: result.model };
+  const summary = isOverall(input) ? { ...result.value, worksheetCount: input.payload.worksheets.length } : result.value;
+  return { summary, model: result.model };
 }
