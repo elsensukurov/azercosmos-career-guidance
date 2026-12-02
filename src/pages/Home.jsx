@@ -301,10 +301,55 @@ export default function Home() {
               })}
             </ol>
           </nav>
-          {/* Desktop orbital timeline: the SVG line and every 3D dot use one coordinate system. */}
+          {/* Desktop orbit: ONE SVG renders the curve AND its six visible dots.
+              This makes it mathematically impossible for a dot to drift off the line. */}
           <nav aria-label="Mission timeline" className="relative mt-10 hidden h-[116px] lg:block">
-            <svg viewBox="0 0 1200 150" preserveAspectRatio="none" fill="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[10px] h-[72px] w-full">
-              <path d="M 0 8.375 Q 600 143.375 1200 8.375" stroke="rgba(132,194,252,.65)" strokeWidth="2" />
+            <svg
+              viewBox="0 0 1200 150"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 w-full"
+              style={{ top: 0, height: 150 }}
+            >
+              <defs>
+                <radialGradient id="homeOrbitDot" cx="32%" cy="25%" r="80%">
+                  <stop offset="0%" stopColor="#f2fbff" />
+                  <stop offset="48%" stopColor="#8ec4ef" />
+                  <stop offset="100%" stopColor="#24587d" />
+                </radialGradient>
+                <radialGradient id="homeOrbitActive" cx="32%" cy="25%" r="80%">
+                  <stop offset="0%" stopColor="#fff" />
+                  <stop offset="50%" stopColor="#d8f3ff" />
+                  <stop offset="100%" stopColor="#5aa5e5" />
+                </radialGradient>
+                <filter id="homeOrbitGlow" x="-250%" y="-250%" width="600%" height="600%">
+                  <feGaussianBlur stdDeviation="6" />
+                </filter>
+              </defs>
+              <path
+                d="M 0 8.375 Q 600 143.375 1200 8.375"
+                stroke="rgba(132,194,252,.65)"
+                strokeWidth="1.6"
+              />
+              {nav.map((item, idx) => {
+                const active = nextItem?.stage.to === item.to;
+                const t = (idx + 0.5) / nav.length;
+                const cx = 1200 * t;
+                const cy = 8.375 + 270 * t * (1 - t);
+                return (
+                  <g key={item.to}>
+                    {active && (
+                      <>
+                        <circle cx={cx} cy={cy} r="19" fill="#4ab2ff" opacity=".43" filter="url(#homeOrbitGlow)" />
+                        <circle cx={cx} cy={cy} r="13" fill="none" stroke="#92d3ff" strokeOpacity=".45" strokeWidth="4" />
+                      </>
+                    )}
+                    <circle cx={cx} cy={cy} r={active ? 8 : 6} fill={active ? "url(#homeOrbitActive)" : "url(#homeOrbitDot)"} stroke="#e6f5ff" strokeOpacity=".85" strokeWidth="1.5" />
+                    <circle cx={cx - 1.6} cy={cy - 1.8} r="1.8" fill="white" opacity=".8" />
+                  </g>
+                );
+              })}
             </svg>
             {nav.map((item, idx) => {
               const isNext = nextItem?.stage.to === item.to;
@@ -316,23 +361,12 @@ export default function Home() {
                   to={item.to}
                   aria-label={item.label}
                   aria-current={isNext ? "step" : undefined}
-                  className="group absolute top-0 z-10 flex w-[145px] flex-col items-center"
-                  style={{left:`${t * 100}%`,transform:"translateX(-50%)"}}
+                  className="group absolute top-0 z-10 flex h-[150px] w-[145px] flex-col items-center"
+                  style={{ left: `${t * 100}%`, transform: "translateX(-50%)" }}
                 >
                   <span className={`absolute -top-3 whitespace-nowrap font-display text-xs ${isNext ? "font-bold text-white" : "font-medium text-white/75 group-hover:text-white"}`}>{item.label}</span>
-                  <span
-                    className={`absolute grid h-9 w-9 place-items-center rounded-full transition-transform group-hover:scale-110 ${isNext ? "shadow-[0_0_0_6px_rgba(84,168,241,.16),0_0_18px_rgba(86,175,255,.42)]" : ""}`}
-                    style={{top:`${y}px`,transform:"translateY(-50%)"}}
-                  >
-                    <span className={`block rounded-full border ${isNext ? "h-[18px] w-[18px] border-white" : "h-[13px] w-[13px] border-white/70"}`}
-                      style={{
-                        background: isNext
-                          ? "radial-gradient(circle at 32% 24%,#fff 0%,#d7f1ff 42%,#61a8e7 100%)"
-                          : "radial-gradient(circle at 32% 24%,#e3f4ff 0%,#83b4e0 48%,#20527f 100%)",
-                        boxShadow: isNext ? "inset -2px -2px 4px #1a588c,0 0 18px #83caff" : "inset -2px -2px 4px #153b60,0 1px 4px #020e1b",
-                      }}
-                    />
-                  </span>
+                  {/* Invisible 36px hit target for the SVG dot directly beneath it. */}
+                  <span aria-hidden="true" className="absolute h-9 w-9 rounded-full" style={{ top: `${y}px`, transform: "translateY(-50%)" }} />
                 </Link>
               );
             })}
