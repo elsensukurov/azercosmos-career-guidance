@@ -120,8 +120,8 @@ export default function Potential() {
       <section className="bg-stage-2 text-white">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" id="next-steps" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
-            “Don't filter your answers by what sounds impressive. \"I'm good at calming people down\" is just as
-            useful here as \"I'm good at maths.\"”
+            “Don't filter your answers by what sounds impressive. "I'm good at calming people down" is just as
+            useful here as "I'm good at maths."”
           </Reveal>
         </div>
       </section>
