@@ -1,5 +1,6 @@
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
+import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav, site } from "../config/site";
@@ -126,6 +127,7 @@ export default function Potential() {
         </div>
       </section>
 
+      <AcademyPhotoFeature title={"Learning about your potential"} description={"Space Academy sessions encourage reflection, exploration and discussion."} photos={[{"file": 6, "alt": "Students taking part in a career guidance session", "caption": "Understanding strengths and exploring possible paths."}]} />
       <PageDownloads items={documentsByPage.potential} color="stage-2" />
       <StageNav prev={{ to: nav[0].to, label: nav[0].label }} next={{ to: nav[2].to, label: nav[2].label }} />
     </div>

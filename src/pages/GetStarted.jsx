@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import Checklist from "../components/Checklist";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
@@ -33,6 +34,7 @@ export default function GetStarted() {
       <Reveal as="div" id="checklist" className="mt-16"><h2 className="font-display text-3xl font-bold tracking-tight text-ink">Before you start</h2><p className="mb-6 mt-2 text-sm text-slate">A little preparation makes the rest of the guide go faster.</p><Checklist items={checks}/></Reveal>
     </section>
     <section className="bg-stage-1 text-white"><div className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24"><Reveal as="blockquote" className="max-w-[850px] font-display text-2xl font-medium leading-[1.35] tracking-tight md:text-[38px]">“There's no wrong way to begin. If you already have a career idea in mind, jump to the next stage and use it as a hypothesis to test rather than a fixed answer.”</Reveal></div></section>
+      <AcademyPhotoFeature title={"Take a look inside Space Academy"} description={"A real introduction to exploring interests and preparing your career journey."} photos={[{"file": 2, "alt": "Space Academy introductory career guidance presentation", "caption": "Career guidance: explore, plan and achieve."}]} />
     <PageDownloads items={documentsByPage.getStarted} color="stage-1" progressImage="/photos/documents-hero.jpg"/>
     <StageNav next={{to:nav[1].to,label:nav[1].label}}/>
   </div>;

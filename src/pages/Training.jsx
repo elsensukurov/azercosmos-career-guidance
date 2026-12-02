@@ -1,5 +1,6 @@
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
+import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav, site } from "../config/site";
@@ -110,6 +111,7 @@ export default function Training() {
         </div>
       </section>
 
+      <AcademyPhotoFeature title={"Skills in action"} description={"Hands-on activities connect classroom learning with real interests."} photos={[{"file": 4, "alt": "Space Academy practical workshop about robotics and engineering", "caption": "Building and testing ideas together."}, {"file": 5, "alt": "Students taking part in a hands-on STEM activity", "caption": "Learning through practical experience."}]} />
       <PageDownloads items={documentsByPage.training} color="stage-4" />
       <StageNav prev={{ to: nav[2].to, label: nav[2].label }} next={{ to: nav[4].to, label: nav[4].label }} />
     </div>

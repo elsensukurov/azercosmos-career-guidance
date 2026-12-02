@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Checklist from "../components/Checklist";
 import PageHero from "../components/PageHero";
+import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav, site } from "../config/site";
@@ -115,6 +116,7 @@ export default function PracticalPhases() {
         </div>
       </section>
 
+      <AcademyPhotoFeature title={"Exploring paths together"} description={"Career guidance becomes clearer when ideas are discussed and tested."} photos={[{"file": 3, "alt": "Participants exploring the stages of career planning", "caption": "Making career plans more practical."}]} />
       <PageDownloads items={documentsByPage.practicalPhases} color="stage-3" />
       <StageNav prev={{ to: nav[1].to, label: nav[1].label }} next={{ to: nav[3].to, label: nav[3].label }} />
     </div>

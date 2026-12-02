@@ -7,6 +7,7 @@ import { documentsByPage } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
 import { fillableIds, percent } from "../worksheets/api";
 import SupportersGrid from "../components/SupportersGrid";
+import AcademyPhotoGallery from "../components/AcademyPhotoGallery";
 import Reveal from "../components/Reveal";
 
 const STAGE_CARDS = [
@@ -602,6 +603,9 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+
+      {/* ── Space Academy activity gallery — below the original Figma Home */}
+      <AcademyPhotoGallery />
 
       {/* ── Section 6: Supported By ────────────────────────────────────── */}
       <SupportersGrid />
