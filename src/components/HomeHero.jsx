@@ -5,12 +5,37 @@ import { nav } from "../config/site";
 import { stageKeyByPath } from "../config/stageMeta";
 
 const words = ["future.", "profession.", "path.", "strengths."];
+const featuredCareers = ["Future engineer", "Future pilot", "Future scientist", "Future teacher", "Future designer"];
 const careerTiles = [
   ["engineer", "Future engineer", "/images/figma/hero-center.png"],
   ["lab", "Lab scientist", "/images/figma/stage-3.png"],
   ["lawyer", "Lawyer", "/images/figma/stage-5.png"],
   ["data", "Data analyst", "/images/figma/stage-4.png"],
 ];
+
+function FeaturedCareerLabel() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let interval;
+    const update = () => {
+      clearInterval(interval);
+      setIndex(0);
+      if (!preference.matches) {
+        interval = setInterval(() => setIndex((current) => (current + 1) % featuredCareers.length), 4000);
+      }
+    };
+    update();
+    preference.addEventListener("change", update);
+    return () => {
+      clearInterval(interval);
+      preference.removeEventListener("change", update);
+    };
+  }, []);
+
+  return <figcaption>{featuredCareers[index]}</figcaption>;
+}
 
 function RotatingHeadline() {
   const [word, setWord] = useState(words[0]);
@@ -197,7 +222,7 @@ export default function HomeHero({ nextItem, stageStats }) {
             <div className={`home-career-tile home-career-${key}`} key={key}>
               <figure>
                 <img src={src} alt="" />
-                <figcaption>{label}</figcaption>
+                {key === "engineer" ? <FeaturedCareerLabel /> : <figcaption>{label}</figcaption>}
               </figure>
               <span className="home-career-light" aria-hidden="true" />
             </div>
