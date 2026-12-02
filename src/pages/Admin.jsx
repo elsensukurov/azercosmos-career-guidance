@@ -67,10 +67,10 @@ function downloadCsv(rows, filename) {
 const inputCls =
   "w-full rounded-2xl border border-line bg-page-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none focus:ring-2 focus:ring-stage-2/20";
 const primaryBtn =
-  "inline-flex items-center justify-center gap-1.5 rounded-full bg-stage-1 px-5 py-2.5 font-display text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60";
+  "inline-flex items-center justify-center gap-1.5 rounded-full bg-navy px-5 py-2.5 font-display text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60";
 const smallBtn =
   "inline-flex items-center gap-1.5 rounded-full border border-line bg-page-bg px-3 py-1.5 text-xs font-medium text-ink hover:bg-card disabled:opacity-60";
-const cardCls = "rounded-3xl border border-line bg-paper p-6 shadow-sm";
+const cardCls = "rounded-3xl border border-line bg-paper p-5 shadow-sm md:p-6";
 
 function CopyButton({ text, label = "Copy" }) {
   const [copied, setCopied] = useState(false);
@@ -147,10 +147,10 @@ function AddOne({ onDone }) {
   return (
     <form onSubmit={submit} className={cardCls}>
       <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
-        <UserPlus size={18} aria-hidden="true" /> Add an account
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-stage-3 text-[#032039]"><UserPlus size={19} aria-hidden="true" /></span> Add an account
       </h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <label className="block sm:col-span-2">
+      <div className="mt-4 grid gap-3">
+        <label className="block">
           <span className="mb-1 block text-xs font-semibold text-ink">Email</span>
           <input type="email" required value={form.email} onChange={update("email")} className={inputCls} placeholder="student@example.com" />
         </label>
@@ -159,13 +159,6 @@ function AddOne({ onDone }) {
           <input value={form.name} onChange={update("name")} className={inputCls} placeholder="First Last" />
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs font-semibold text-ink">Role</span>
-          <select value={form.role} onChange={update("role")} className={inputCls}>
-            <option value="student">Student</option>
-            <option value="admin">Admin (can manage accounts)</option>
-          </select>
-        </label>
-        <label className="block sm:col-span-2">
           <span className="mb-1 block text-xs font-semibold text-ink">Password (at least 8 characters)</span>
           <div className="flex gap-2">
             <input required minLength={8} value={form.password} onChange={update("password")} className={`${inputCls} font-mono`} />
@@ -174,6 +167,7 @@ function AddOne({ onDone }) {
             </button>
           </div>
         </label>
+        <fieldset className="mt-1"><legend className="mb-2 text-xs font-semibold text-ink">Role</legend><div className="grid grid-cols-2 gap-2">{["student","admin"].map(role => <button key={role} type="button" aria-pressed={form.role === role} onClick={() => setForm(f => ({...f,role}))} className={`rounded-xl border px-3 py-2.5 text-xs font-semibold capitalize transition-colors ${form.role === role ? "border-stage-2 bg-stage-2/10 text-stage-2" : "border-line bg-paper text-slate hover:bg-card"}`}>{role}</button>)}</div></fieldset>
       </div>
       <div className="mt-4 space-y-3">
         {error && <Notice type="error">{error}</Notice>}
@@ -184,7 +178,7 @@ function AddOne({ onDone }) {
           </Notice>
         )}
         <button type="submit" disabled={busy} className={primaryBtn}>
-          {busy ? "Adding…" : "Add account"}
+          {busy ? "Adding…" : "Create account"}
         </button>
       </div>
     </form>
@@ -372,16 +366,16 @@ function UserRow({ u, me, onChange }) {
           </span>
         </td>
         <td className="whitespace-nowrap px-4 py-3 text-xs text-slate">{formatDate(u.lastLoginAt)}</td>
-        <td className="whitespace-nowrap px-4 py-3 text-xs text-slate">{formatDate(u.createdAt, false)}</td>
+        
         <td className="px-4 py-3">
           <div className="flex justify-end gap-1.5">
-            <button type="button" className={smallBtn} disabled={busy} onClick={() => setMode(mode === "password" ? null : "password")}>
-              <KeyRound size={14} aria-hidden="true" /> Reset password
+            <button type="button" className={smallBtn} title="Reset password" aria-label={`Reset password for ${u.email}`} disabled={busy} onClick={() => setMode(mode === "password" ? null : "password")}>
+              <KeyRound size={14} aria-hidden="true" /><span className="sr-only">Reset password</span>
             </button>
             {!isMe && (
               <>
-                <button type="button" className={smallBtn} disabled={busy} onClick={toggleActive}>
-                  {u.active ? "Disable" : "Enable"}
+                <button type="button" className={smallBtn} title={u.active ? "Disable account" : "Enable account"} aria-label={`${u.active ? "Disable" : "Enable"} ${u.email}`} disabled={busy} onClick={toggleActive}>
+                  <span className="sr-only">{u.active ? "Disable" : "Enable"}</span><span aria-hidden="true">{u.active ? "⊘" : "✓"}</span>
                 </button>
                 <button
                   type="button"
@@ -399,7 +393,7 @@ function UserRow({ u, me, onChange }) {
       </tr>
       {(mode || note) && (
         <tr className="bg-card/60">
-          <td colSpan={6} className="px-4 py-3">
+          <td colSpan={5} className="px-4 py-3">
             {mode === "password" && (
               <form onSubmit={savePassword} className="flex flex-wrap items-center gap-2">
                 <label className="text-xs font-semibold text-ink" htmlFor={`pw-${u.id}`}>
@@ -460,7 +454,7 @@ function AccountList({ users, me, onChange, error }) {
   }, [users, query]);
 
   return (
-    <div className="mt-12">
+    <div className="rounded-3xl border border-line bg-paper p-4 shadow-sm md:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-display text-xl font-semibold text-ink">All accounts</h2>
         <label className="relative w-full max-w-xs">
@@ -475,14 +469,14 @@ function AccountList({ users, me, onChange, error }) {
         {users && filtered.length === 0 && <p className="text-sm text-slate">No accounts match.</p>}
         {users && filtered.length > 0 && (
           <div className="overflow-x-auto rounded-xl border border-black/5">
-            <table className="w-full min-w-[820px] text-left text-sm">
+            <table className="w-full min-w-[750px] text-left text-xs">
               <thead className="bg-card text-xs tracking-wide text-slate uppercase">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Account</th>
                   <th className="px-4 py-2.5 font-semibold">Role</th>
                   <th className="px-4 py-2.5 font-semibold">Status</th>
-                  <th className="px-4 py-2.5 font-semibold">Last sign-in</th>
-                  <th className="px-4 py-2.5 font-semibold">Created</th>
+                  <th className="px-3 py-2.5 font-semibold">Last activity</th>
+                  
                   <th className="px-4 py-2.5 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
@@ -545,12 +539,12 @@ function AdminPanel({ me }) {
             {counts.disabled > 0 && <span className="rounded-full bg-[#fdecec] px-3.5 py-1 text-[#9b1c1d]">{counts.disabled} disabled</span>}
           </p>
         )}
-        <div className="mt-7 grid gap-6 lg:grid-cols-12">
-          <div className="min-w-0 space-y-6 lg:col-span-5">
+        <div className="mt-7 grid gap-5 lg:grid-cols-12">
+          <div className="min-w-0 space-y-5 lg:col-span-4">
             <AddOne onDone={refresh} />
             <AddMany onDone={refresh} />
           </div>
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 lg:col-span-8">
             <AccountList users={users} me={me} onChange={refresh} error={error} />
           </div>
         </div>

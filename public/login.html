@@ -65,7 +65,7 @@
       @media (min-width: 1024px) {
         .shell {
           display: grid;
-          grid-template-columns: 1.06fr 1fr;
+          grid-template-columns: 1fr 1fr;
         }
       }
 
@@ -85,7 +85,7 @@
       @media (min-width: 1024px) {
         .showcase {
           border-radius: 0 40px 40px 0;
-          padding: 48px 44px;
+          padding: 52px 56px;
           gap: 0;
         }
       }
@@ -211,11 +211,12 @@
         margin: 0;
       }
       @media (min-width: 1024px) {
-        .showcase-headline { font-size: 50px; line-height: 1.06; letter-spacing: -0.04em; }
+        .showcase-headline { font-size: clamp(44px, 3.8vw, 64px); line-height: 1.10; letter-spacing: -0.045em; max-width: 540px; }
       }
       .showcase-headline .light { font-weight: 300; color: var(--gold); display: inline; margin-left: 6px; }
       @media (min-width: 1024px) {
         .showcase-headline .light { display: block; margin-left: 0; }
+        .showcase-headline strong { display: block; max-width: 470px; }
       }
 
       /* Right Form Panel */
@@ -246,7 +247,7 @@
       .card {
         position: relative;
         width: 100%;
-        max-width: 480px;
+        max-width: 500px;
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 32px;
@@ -378,12 +379,11 @@
         font-size: 13.5px;
         line-height: 1.45;
       }
-      .error.show { display: block; }
+      .error.show { display: flex; align-items: flex-start; gap: 10px; }
+      .error.show::before { content: "⚠"; font-size: 17px; line-height: 1.2; flex-shrink: 0; }
       .help { margin: 20px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; text-align: center; }
       .help a { color: var(--brand); text-decoration: none; font-weight: 500; }
       .help a:hover { text-decoration: underline; }
-      .credit { margin: 18px 0 0; font-size: 12px; color: var(--ink-3); text-align: center; }
-      .credit a { color: inherit; }
       :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     </style>
   </head>
@@ -421,7 +421,7 @@
         </div>
 
         <h2 class="showcase-headline">
-          <strong>my strengths, my path,</strong>
+          <strong>my strengths,<br />my path,</strong>
           <span class="light">my goals.</span>
         </h2>
       </aside>

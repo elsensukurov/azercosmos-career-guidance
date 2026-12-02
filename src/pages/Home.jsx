@@ -467,7 +467,7 @@ export default function Home() {
             </div>
             <div className="max-w-lg rounded-2xl rounded-bl-sm border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/95 backdrop-blur-sm">
               Great mix! You could look at <strong>satellite image analyst</strong>,{" "}
-              <strong>mission graphics designer</strong>, or <strong>3D visualisation</strong> for space agencies.
+              <strong>mission graphics designer</strong> or <strong>3D visualisation</strong> for space agencies.
             </div>
             <div className="ml-auto max-w-sm rounded-2xl rounded-br-sm bg-stage-2 px-4 py-3 text-sm text-white shadow">
               Mühəndis olmaq üçün hansı fənlər vacibdir?

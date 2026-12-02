@@ -1,6 +1,6 @@
 import { ImagePlus } from "lucide-react";
 
-export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark", compact = false, image = null }) {
+export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark", compact = false, image = null, subtitle = "" }) {
   const src = typeof image === "string" ? image : image?.src;
   const alt = (typeof image === "object" && image?.alt) || "";
   const position = (typeof image === "object" && image?.position) || "center";
@@ -12,20 +12,20 @@ export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark"
     <section className={`${bgClass} relative overflow-hidden ${textCls}`}>
       <div
         className={`mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center md:gap-12 md:px-8 ${
-          compact ? "py-10 md:py-14" : "py-14 md:py-20"
+          compact ? "py-12 md:py-16" : "py-14 md:py-20"
         }`}
       >
-        <h1 className={`font-display font-bold leading-[1.05] tracking-tight ${compact ? "text-4xl sm:text-5xl md:text-[54px]" : "text-4xl sm:text-5xl md:text-6xl"}`}>
+        <div className="min-w-0"><h1 className={`font-display font-bold leading-[1.05] tracking-tight ${compact ? "text-4xl sm:text-5xl md:text-[clamp(52px,4vw,76px)]" : "text-4xl sm:text-5xl md:text-6xl"}`}>
           {lines.map((line, i) => (
             <span key={line} className={`block ${i === accentIndex ? accentCls : ""}`}>
               {line}
             </span>
           ))}
-        </h1>
+        </h1>{subtitle && <p className="mt-5 max-w-md text-sm text-white/85">{subtitle}</p>}</div>
 
         <div
           className={`flex w-full shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-black/15 shadow-xl ring-1 ring-white/15 md:w-[440px] ${
-            compact ? "h-48 md:h-56" : "h-56 md:h-72"
+            compact ? "h-52 md:h-[310px]" : "h-56 md:h-72"
           }`}
         >
           {src ? (

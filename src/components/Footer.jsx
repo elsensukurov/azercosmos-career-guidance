@@ -89,12 +89,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-2 pb-2 pr-16 text-center text-xs text-white/50 sm:pr-0">
-          {site.credit.label} {site.credit.name} ·{" "}
-          <a href={`mailto:${site.credit.email}`} className="hover:text-white">
-            {site.credit.email}
-          </a>
-        </p>
+
       </div>
     </footer>
   );
