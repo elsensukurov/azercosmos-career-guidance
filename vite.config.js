@@ -11,8 +11,12 @@ const loginPage = () => {
   }
   return {
     name: 'login-page',
-    configureServer: (server) => server.middlewares.use(rewrite),
-    configurePreviewServer: (server) => server.middlewares.use(rewrite),
+    configureServer(server) {
+      server.middlewares.use(rewrite)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewrite)
+    },
   }
 }
 

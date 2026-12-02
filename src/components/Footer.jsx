@@ -3,9 +3,9 @@ import { nav, site } from "../config/site";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-navy text-white">
+    <footer className="relative overflow-hidden rounded-t-[30px] bg-[#011b33] text-white lg:rounded-t-[44px]">
       {/* 6-color stage accent bar */}
-      <div className="flex h-1.5 w-full" aria-hidden="true">
+      <div className="flex h-[3px] w-full" aria-hidden="true">
         <span className="flex-1 bg-stage-1" />
         <span className="flex-1 bg-stage-2" />
         <span className="flex-1 bg-stage-3" />
@@ -14,17 +14,17 @@ export default function Footer() {
         <span className="flex-1 bg-stage-6" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-5 pt-12 pb-6 md:px-8">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="flex items-center gap-3">
+      <div className="home-content pt-10 lg:pt-[72px]">
+        <div className="grid gap-9 md:grid-cols-[1.3fr_1.9fr_1fr]">
+          <div>
+            <div className="flex items-center gap-4">
               <img
                 src="/logo/space-academy-logo-white.png"
                 alt={site.organization}
-                className="h-8 w-auto"
+                className="w-[105px] shrink-0 object-contain lg:w-[110px]"
               />
-              <div>
-                <p className="font-display text-sm font-bold tracking-wide text-white">
+              <div className="border-l border-white/20 pl-4">
+                <p className="font-display text-sm font-bold tracking-wide text-white lg:text-lg">
                   CAREER GUIDANCE
                 </p>
                 <p className="font-display text-xs font-medium">
@@ -34,16 +34,13 @@ export default function Footer() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-xs text-white/60">
-              © {new Date().getFullYear()} {site.copyrightHolder}
-            </p>
           </div>
 
-          <div className="md:col-span-5">
-            <p className="font-display text-xs font-semibold uppercase tracking-wider text-white/50">
+          <div>
+            <p className="font-display text-sm font-semibold text-white lg:text-base">
               Stages
             </p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-white/80">
+            <ul className="mt-4 grid grid-flow-col grid-rows-3 gap-x-4 gap-y-3 text-sm text-[#aac1d4]">
               {nav.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="hover:text-white transition-colors">
@@ -54,11 +51,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
-            <p className="font-display text-xs font-semibold uppercase tracking-wider text-white/50">
+          <div>
+            <p className="font-display text-sm font-semibold text-white lg:text-base">
               Help
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-white/80">
+            <ul className="mt-4 space-y-3 text-sm text-[#aac1d4]">
+              <li>
+                <button type="button" className="hover:text-white transition-colors" onClick={() => window.dispatchEvent(new Event("open-career-chat"))}>Career helper</button>
+              </li>
               <li>
                 <a href={`mailto:${site.contactEmail}`} className="hover:text-white transition-colors break-all">
                   {site.contactEmail}
@@ -66,15 +66,7 @@ export default function Footer() {
               </li>
               {site.legalLinks.map((l) => (
                 <li key={l.label}>
-                  {l.href.startsWith("/") ? (
-                    <Link to={l.href} className="hover:text-white transition-colors">
-                      {l.label}
-                    </Link>
-                  ) : (
-                    <a href={l.href} className="hover:text-white transition-colors">
-                      {l.label}
-                    </a>
-                  )}
+                  <Link to={l.href} className="hover:text-white transition-colors">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -82,11 +74,15 @@ export default function Footer() {
         </div>
 
         {/* Display wordmark */}
-        <div className="relative mt-12 select-none border-t border-white/10 pt-8 pb-4 text-center" aria-hidden="true">
-          <div className="inline-flex flex-wrap items-baseline justify-center gap-x-4 font-display text-5xl font-bold tracking-tight sm:text-7xl md:text-8xl">
-            <span className="text-stage-3">Career</span>
-            <span className="text-white">guidance</span>
-          </div>
+        <div className="footer-wordmark" aria-hidden="true">
+          <span className="footer-career text-stage-3">Career</span>
+          <span className="footer-guidance text-white">guidance</span>
+          <i className="footer-square bg-stage-1" />
+          <i className="footer-square bg-stage-2" />
+          <i className="footer-square bg-stage-3" />
+          <i className="footer-square bg-stage-4" />
+          <i className="footer-square bg-stage-5" />
+          <i className="footer-square bg-stage-6" />
         </div>
 
 

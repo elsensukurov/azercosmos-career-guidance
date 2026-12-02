@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
         </Reveal>
 
         <div className="mt-10 space-y-10">
-          <Reveal as="div">
+          <Reveal as="div" id="who-we-are" className="scroll-mt-28">
             <h2 className="font-display text-xl font-semibold text-ink">1. Who we are</h2>
             <p className="mt-3 leading-relaxed text-slate">
               This website is operated by {site.organization}. If you have

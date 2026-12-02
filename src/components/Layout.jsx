@@ -1,16 +1,18 @@
 import { Outlet, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import AccountBar from "./AccountBar";
 import CareerChat from "./CareerChat";
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  useLayoutEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
 
   return (
     <div className="flex min-h-screen flex-col">
