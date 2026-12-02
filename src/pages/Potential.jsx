@@ -1,6 +1,5 @@
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
-import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav, site } from "../config/site";
@@ -56,7 +55,7 @@ export default function Potential() {
       <section className="bg-page-bg bg-space-grid">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="div" id="assess-yourself">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Three angles worth checking</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Three angles worth checking</h2>
             <p className="mt-2 max-w-[720px] text-sm leading-relaxed text-slate md:text-[15px]">
               Together they narrow things down a lot faster than guessing from a list of career names.
             </p>
@@ -70,11 +69,11 @@ export default function Potential() {
                     <Reveal
                       key={item.title}
                       delay={i * 90}
-                      className="relative min-h-[185px] overflow-hidden rounded-[24px] border border-line shadow-sm"
+                      className="relative flex min-h-[225px] flex-col overflow-hidden rounded-[30px] border border-line shadow-sm lg:min-h-[374px]"
                     >
                       <img src={src} alt={alt || ""} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#021b33]/82 via-[#021b33]/35 to-transparent" />
-                      <div className="relative flex h-full flex-col justify-end p-6 text-white">
+                      <div className="relative mt-auto p-6 text-white lg:p-[34px]">
                         <h3 className="font-display text-[17px] font-bold leading-tight">{item.title}</h3>
                         <p className="mt-2 text-xs leading-relaxed text-white/90">{item.description}</p>
                       </div>
@@ -86,13 +85,13 @@ export default function Potential() {
                   <Reveal
                     key={item.title}
                     delay={i * 90}
-                    className={`min-h-[185px] rounded-[24px] border p-6 shadow-sm ${
+                    className={`flex min-h-[225px] flex-col justify-end rounded-[30px] border p-6 shadow-sm lg:min-h-[374px] lg:p-[34px] ${
                       item.style === "solid"
                         ? "border-stage-2 bg-stage-2 text-white"
                         : "border-line bg-paper text-ink"
                     }`}
                   >
-                    <div className="flex h-full flex-col justify-end">
+                    <div>
                       <h3 className="font-display text-[17px] font-bold leading-tight">{item.title}</h3>
                       <p
                         className={`mt-2 text-xs leading-relaxed ${
@@ -109,7 +108,7 @@ export default function Potential() {
           </Reveal>
 
           <Reveal as="div" id="assessment" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">A short exercise</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">A short exercise</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate md:text-[15px]">
               Open the worksheet, then answer these before you fill it in:
             </p>
@@ -118,7 +117,7 @@ export default function Potential() {
         </div>
       </section>
 
-      <section className="bg-stage-2 text-white">
+      <section className="stage-quote bg-stage-2 text-white">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" id="next-steps" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
             “Don't filter your answers by what sounds impressive. "I'm good at calming people down" is just as
@@ -127,8 +126,7 @@ export default function Potential() {
         </div>
       </section>
 
-      <AcademyPhotoFeature title={"Learning about your potential"} description={"Space Academy sessions encourage reflection, exploration and discussion."} photos={[{"file": 6, "alt": "Students taking part in a career guidance session", "caption": "Understanding strengths and exploring possible paths."}]} />
-      <PageDownloads items={documentsByPage.potential} color="stage-2" />
+      <PageDownloads items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
       <StageNav prev={{ to: nav[0].to, label: nav[0].label }} next={{ to: nav[2].to, label: nav[2].label }} />
     </div>
   );

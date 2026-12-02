@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, CloudOff, Download, Loader2, RefreshCw } from "lucide-react";
+import { ArrowRight, Check, CloudOff, Loader2, RefreshCw, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -8,6 +8,7 @@ import { nav, site } from "../config/site";
 import PageDownloads from "../components/PageDownloads";
 import { documentsByPage } from "../data/documents";
 import { NoBackend, fetchPlan, savePlan } from "../worksheets/api";
+import { downloadPlanPdf, planPdfName } from "../worksheets/planPdf";
 
 const PLAN_PROMPTS = [
   { key: "direction", label: "What direction feels most worth exploring right now, and why?" },
@@ -70,6 +71,12 @@ export default function Conclusion() {
   const [plan, setPlan] = useState(EMPTY_PLAN);
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [editable, setEditable] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
+  const previewDialog = useRef(null);
 
   const planRef = useRef(EMPTY_PLAN);
   const dirty = useRef(false);
@@ -109,6 +116,7 @@ export default function Conclusion() {
     clearTimeout(timer.current);
     dirty.current = false;
     canSave.current = false;
+    setEditable(false);
     setStatus("loading");
     setError("");
 
@@ -140,7 +148,6 @@ export default function Conclusion() {
         if (!data.updatedAt && !hasContent(serverPlan) && localDraft && canSave.current) {
           planRef.current = localDraft;
           setPlan(localDraft);
-          setStatus("saving");
           try {
             await savePlan(localDraft);
             if (!alive) return;
@@ -156,6 +163,7 @@ export default function Conclusion() {
             setError(err.message || "Couldn't migrate your local plan.");
             setStatus("error");
           }
+          if (alive) setEditable(true);
           return;
         }
 
@@ -170,6 +178,7 @@ export default function Conclusion() {
 
         planRef.current = serverPlan;
         setPlan(serverPlan);
+        setEditable(!data.readOnly);
         setStatus("ready");
       })
       .catch((err) => {
@@ -178,6 +187,7 @@ export default function Conclusion() {
           const fallback = localDraft || EMPTY_PLAN;
           planRef.current = fallback;
           setPlan(fallback);
+          setEditable(true);
           setStatus("local");
         } else {
           setError(err.message || "Couldn't load your plan.");
@@ -188,13 +198,15 @@ export default function Conclusion() {
     return () => {
       alive = false;
     };
-  }, [storeKey]);
+  }, [storeKey, loadAttempt]);
 
   useEffect(() => {
     const leave = () => {
-      if (dirty.current && canSave.current) {
+      if (dirty.current && canSave.current && !inflight.current) {
         dirty.current = false;
         savePlan(planRef.current, { keepalive: true }).catch(() => {});
+      } else if (dirty.current && inflight.current) {
+        queued.current = true;
       }
     };
     const onVisibility = () => document.visibilityState === "hidden" && leave();
@@ -209,17 +221,24 @@ export default function Conclusion() {
   }, []);
 
 
-  const downloadPlan = () => {
-    const studentName = user?.name || user?.email || "Student";
-    const body = PLAN_PROMPTS.map((item) => `${item.label}\n${plan[item.key] || ""}`).join("\n\n");
-    const content = `My one-page plan\n${studentName}\n\n${body}\n`;
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "one-page-plan.txt";
-    a.click();
-    URL.revokeObjectURL(url);
+  const studentName = user?.name || user?.email || "Student";
+
+  useEffect(() => {
+    if (preview && !previewDialog.current.open) previewDialog.current.showModal();
+  }, [preview]);
+
+  const downloadPlan = async () => {
+    setExporting(true);
+    setExportError("");
+    try {
+      const snapshot = { ...planRef.current };
+      await downloadPlanPdf(studentName, PLAN_PROMPTS, snapshot);
+      setPreview(snapshot);
+    } catch {
+      setExportError("Couldn't create the PDF. Please try again.");
+    } finally {
+      setExporting(false);
+    }
   };
 
   const updatePlan = (key, value) => {
@@ -246,48 +265,59 @@ export default function Conclusion() {
       <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Turn it all into one plan." image={site.heroImages.conclusion} />
 
       <section>
-        <div className="mx-auto max-w-4xl px-5 py-12 md:px-8 md:py-16">
-          <Reveal as="p" className="font-display text-2xl font-bold leading-snug tracking-tight text-ink md:text-4xl">
+        <div className="stage-content py-12 md:py-16 lg:py-[112px]">
+          <Reveal as="p" className="max-w-[910px] font-display text-3xl font-medium leading-[1.08] tracking-tight text-ink lg:text-[62px]">
             You don't need certainty — <span className="text-stage-6">you need a next step.</span>
           </Reveal>
 
-          <h2 className="mt-10 font-display text-2xl font-bold text-ink">Write your one-page plan</h2>
+          <h2 className="mt-14 font-display text-2xl font-bold tracking-tight text-ink lg:mt-[106px] lg:text-[56px]">Write your one-page plan</h2>
           <p className="mt-2 text-sm text-slate">
             Use what you collected in the earlier stages to answer these in a few sentences each.
           </p>
 
-          <Reveal className="mt-6 overflow-hidden rounded-3xl border border-line bg-paper shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-stage-6 px-7 py-6 text-white">
+          <Reveal className="mt-6 overflow-hidden rounded-[32px] border border-line bg-paper shadow-lg">
+            <div className="flex flex-wrap items-end justify-between gap-4 bg-stage-6 px-7 py-6 text-white lg:px-[43px] lg:py-[38px]">
               <div>
-                <h3 className="font-display text-2xl font-bold">My one-page plan</h3>
-                <p className="mt-0.5 text-sm text-white/80">{user?.name || user?.email || "Student"}</p>
+                <h3 className="font-display text-2xl font-bold leading-tight tracking-tight lg:text-[46px]">My one-page plan</h3>
+                <p className="mt-0.5 text-sm text-white/80">{studentName}</p>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="relative flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={downloadPlan}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-display text-xs font-bold text-stage-6 shadow-sm hover:bg-white/90"
+                  disabled={exporting || status === "loading" || (!editable && status === "error")}
+                  className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-4 font-display text-sm font-medium text-navy shadow-sm hover:bg-white/90 disabled:opacity-65"
                 >
-                  <Download size={14} aria-hidden="true" /> Download plan
+                  {exporting ? "Creating PDF…" : "Download PDF"}
+                  <span className="grid size-8 place-items-center rounded-full bg-navy text-white">
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </span>
                 </button>
-                <PlanSaveStatus status={status} error={error} onRetry={flush} />
+                <div className={status === "ready" || status === "saved" ? "sr-only" : ""}>
+                  <PlanSaveStatus
+                    status={status}
+                    error={error}
+                    onRetry={() => editable ? flush() : setLoadAttempt((attempt) => attempt + 1)}
+                  />
+                </div>
+                {exportError && <p role="alert" className="text-sm">{exportError}</p>}
               </div>
             </div>
-            <div className="grid divide-y divide-line md:grid-cols-2 md:divide-x">
+            <div className="grid gap-px bg-line md:grid-cols-2">
               {PLAN_PROMPTS.map((item) => (
-                <div key={item.key} className="p-6">
-                  <label htmlFor={`plan-${item.key}`} className="block font-display text-sm font-semibold leading-snug text-ink">
+                <div key={item.key} className="bg-paper p-6 lg:min-h-[270px] lg:p-10">
+                  <label htmlFor={`plan-${item.key}`} className="block max-w-[430px] font-display text-base font-medium leading-snug text-ink lg:text-[21px]">
                     {item.label}
                   </label>
                   <textarea
                     id={`plan-${item.key}`}
                     rows={3}
                     maxLength={4000}
-                    disabled={status === "loading"}
+                    disabled={!editable}
                     value={plan[item.key] || ""}
                     onChange={(e) => updatePlan(item.key, e.target.value)}
                     placeholder="Write a few sentences…"
-                    className="mt-3 w-full resize-none rounded-xl border border-line bg-page-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/60 focus:border-stage-6 focus:outline-none disabled:opacity-60"
+                    className="mt-4 w-full resize-y rounded-xl border border-transparent bg-transparent py-2 text-sm text-stage-2 placeholder:text-slate/75 focus:border-stage-6 focus:bg-page-bg focus:px-2 focus:outline-none disabled:opacity-60 lg:text-base"
                   />
                 </div>
               ))}
@@ -297,16 +327,49 @@ export default function Conclusion() {
       </section>
 
       {/* Full-width stage quote band */}
-      <section className="bg-stage-6 py-14 text-white md:py-16">
-        <div className="mx-auto max-w-4xl px-5 md:px-8">
-          <Reveal as="blockquote" className="font-display text-2xl font-medium leading-snug md:text-3xl">
+      <section className="bg-stage-6 py-14 text-white md:py-16 lg:py-[112px]">
+        <div className="stage-content">
+          <Reveal as="blockquote" className="max-w-[920px] font-display text-2xl font-medium leading-tight tracking-tight lg:text-[53px]">
             “Plans change, and that's expected — you can come back to any stage as new information comes in.”
           </Reveal>
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.conclusion} color="stage-6" />
+      <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
       <StageNav prev={{ to: nav[4].to, label: nav[4].label }} next={{ to: "/", label: "Back to your overview" }} />
+
+      <dialog
+        ref={previewDialog}
+        onClose={() => setPreview(null)}
+        aria-label="My one-page plan PDF preview"
+        className="m-auto max-h-[90dvh] w-[min(96vw,1377px)] overflow-auto rounded-3xl bg-page-bg text-ink shadow-2xl backdrop:bg-[#02162d]/65"
+      >
+        <div className="sticky top-0 z-10 flex items-center gap-4 bg-[#022d51] px-5 py-3 text-white">
+          <span className="text-sm font-semibold">{planPdfName}</span>
+          <span className="text-xs text-[#9bd8ad]">Download started</span>
+          <button type="button" aria-label="Close PDF preview" onClick={() => previewDialog.current.close()} className="ml-auto grid size-9 shrink-0 place-items-center rounded-full bg-white/15 hover:bg-white/25">
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+        {preview && (
+          <article className="m-4 overflow-hidden rounded-3xl bg-paper shadow-lg md:m-8">
+            <header className="bg-stage-6 p-7 text-white md:p-10">
+              <h2 className="font-display text-3xl font-bold md:text-5xl">My one-page plan</h2>
+              <p className="mt-2 text-white/85">{studentName}</p>
+            </header>
+            <div className="grid gap-px bg-line md:grid-cols-2">
+              {PLAN_PROMPTS.map(({ key, label }) => (
+                <section key={key} className="min-w-0 bg-paper p-7 md:min-h-60 md:p-10">
+                  <h3 className="max-w-xs text-lg font-semibold">{label}</h3>
+                  <p className={`mt-5 whitespace-pre-wrap break-words text-sm leading-relaxed ${preview[key]?.trim() ? "text-stage-2" : "text-slate"}`}>
+                    {preview[key]?.trim() || "Write a few sentences…"}
+                  </p>
+                </section>
+              ))}
+            </div>
+          </article>
+        )}
+      </dialog>
     </div>
   );
 }

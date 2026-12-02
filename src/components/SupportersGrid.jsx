@@ -1,50 +1,54 @@
 import { site } from "../config/site";
 import Reveal from "./Reveal";
 
-// Each logo sits in a fixed-height cell so the whole row shares one
-// centreline. Per-logo `height` (see site.js) balances wide wordmarks
-// against compact emblems; `max-w-full` keeps wide ones inside narrow
-// phone columns.
+function SupporterLogo({ supporter, label }) {
+  return (
+    <img
+      src={supporter.src}
+      alt={label}
+      loading="lazy"
+      className="w-auto max-w-full object-contain opacity-60 grayscale transition-[filter,opacity] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
+      style={{ height: supporter.height }}
+    />
+  );
+}
+
 export default function SupportersGrid() {
   if (site.supporters.length === 0) return null;
 
   return (
-    <section className="bg-paper">
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-8">
-        <Reveal>
-          <p className="mb-8 font-display text-lg font-medium text-ink">
-            This website is supported by:
-          </p>
-        </Reveal>
-        <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 md:grid-cols-4">
-          {site.supporters.map((s, i) => {
-            const img = (
-              <img
-                src={s.src}
-                alt={s.name}
-                loading="lazy"
-                className="w-auto max-w-full object-contain"
-                style={{ height: s.height ?? 40 }}
-              />
-            );
-            const cell = "flex h-20 items-center";
-            return (
-              <Reveal key={s.name} delay={i * 60}>
-                {s.href ? (
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`${cell} opacity-90 transition-opacity hover:opacity-100`}
-                  >
-                    {img}
+    <section className="home-content py-12 lg:pt-24 lg:pb-0">
+      <Reveal as="h2" className="mb-8 font-display text-2xl font-bold tracking-tight text-ink lg:text-[40px]">
+        Supported by
+      </Reveal>
+      <div className="supporter-viewport">
+        <div className="supporter-track">
+          <ul className="supporter-row">
+            {site.supporters.map((supporter) => (
+              <li className="min-w-0" key={supporter.name}>
+                {supporter.href ? (
+                  <a href={supporter.href} target="_blank" rel="noreferrer" className="group flex h-full items-center justify-center">
+                    <SupporterLogo supporter={supporter} label={supporter.name} />
                   </a>
                 ) : (
-                  <div className={cell}>{img}</div>
+                  <div className="group flex h-full items-center justify-center"><SupporterLogo supporter={supporter} label={supporter.name} /></div>
                 )}
-              </Reveal>
-            );
-          })}
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden="true" className="supporter-row supporter-repeat">
+            {site.supporters.map((supporter) => (
+              supporter.href ? (
+                <a tabIndex={-1} href={supporter.href} target="_blank" rel="noreferrer" className="group flex min-w-0 items-center justify-center" key={supporter.name}>
+                  <SupporterLogo supporter={supporter} label={supporter.name} />
+                </a>
+              ) : (
+                <div className="group flex min-w-0 items-center justify-center" key={supporter.name}>
+                  <SupporterLogo supporter={supporter} label="" />
+                </div>
+              )
+            ))}
+          </div>
         </div>
       </div>
     </section>

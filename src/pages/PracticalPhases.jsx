@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Checklist from "../components/Checklist";
 import PageHero from "../components/PageHero";
-import AcademyPhotoFeature from "../components/AcademyPhotoFeature";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav, site } from "../config/site";
@@ -52,7 +51,7 @@ export default function PracticalPhases() {
           </Reveal>
 
           <Reveal as="div" id="phases" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Ways to get hands-on experience</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Ways to get hands-on experience</h2>
             {/* Mobile: Figma tabs with stacked cards. Desktop keeps original 3 columns. */}
             <div className="mt-7 md:hidden">
               <div className="grid grid-cols-3 gap-1 border-b border-line" role="tablist" aria-label="Experience types">
@@ -93,7 +92,7 @@ export default function PracticalPhases() {
           </Reveal>
 
           <Reveal as="div" className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink md:text-[40px]">Before you go in</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">Before you go in</h2>
             <div className="mt-6"><Checklist items={checklist} stage="practical-phases" color="stage-3" /></div>
           </Reveal>
 
@@ -108,7 +107,7 @@ export default function PracticalPhases() {
         </div>
       </section>
 
-      <section className="bg-stage-3 text-[#022d51]">
+      <section className="stage-quote bg-stage-3 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
             “A placement that confirms a job isn't for you is just as useful as one that confirms it is. Both are progress.”
@@ -116,8 +115,7 @@ export default function PracticalPhases() {
         </div>
       </section>
 
-      <AcademyPhotoFeature title={"Exploring paths together"} description={"Career guidance becomes clearer when ideas are discussed and tested."} photos={[{"file": 3, "alt": "Participants exploring the stages of career planning", "caption": "Making career plans more practical."}]} />
-      <PageDownloads items={documentsByPage.practicalPhases} color="stage-3" />
+      <PageDownloads items={documentsByPage.practicalPhases} color="stage-3" progressImage="/photos/home-hero.jpg" />
       <StageNav prev={{ to: nav[1].to, label: nav[1].label }} next={{ to: nav[3].to, label: nav[3].label }} />
     </div>
   );

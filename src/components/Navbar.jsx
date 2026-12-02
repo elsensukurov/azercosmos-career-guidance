@@ -23,13 +23,13 @@ export default function Navbar() {
 
   return (
     <header className="figma-nav-header sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
+      <div className="home-content flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
           {logoSrc && (
-            <img src={logoSrc} alt={site.organization} className="h-8 w-auto md:h-9" />
+            <img src={logoSrc} alt={site.organization} className="h-8 w-auto xl:h-9" />
           )}
           <span className="flex flex-col">
-            <span className="font-display text-base font-bold tracking-tight text-ink md:text-lg leading-tight">
+            <span className="font-display text-base font-bold tracking-tight text-ink xl:text-lg leading-tight">
               CAREER GUIDANCE
             </span>
             <span className="font-display text-[11px] font-medium tracking-wide text-slate">
@@ -42,14 +42,14 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden xl:block" aria-label="Primary">
-          <ul className="flex items-center gap-1.5">
+        <nav className="hidden lg:block" aria-label="Primary">
+          <ul className="flex items-center gap-0.5 rounded-full border border-line/45 bg-paper p-1.5 xl:gap-1.5">
             <li>
               <NavLink
                 to="/"
                 end
                 className={({ isActive }) =>
-                  `inline-flex items-center rounded-full px-4 py-2 font-display text-xs font-semibold transition-colors ${
+                  `inline-flex min-h-10 items-center rounded-full px-2.5 font-display text-xs font-semibold whitespace-nowrap transition-all hover:scale-[1.04] xl:px-4 xl:text-sm ${
                     isActive
                       ? "bg-ink text-paper shadow-sm"
                       : "text-ink/80 hover:bg-card hover:text-ink"
@@ -61,16 +61,16 @@ export default function Navbar() {
             </li>
             {nav.map((item) => {
               const c = stageClasses[item.color];
-              const isGold = item.color === "stage-3";
+              const useDarkInk = item.color === "stage-3" || item.color === "stage-4";
               return (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
                     className={({ isActive }) =>
-                      `inline-flex items-center rounded-full px-4 py-2 font-display text-xs font-semibold transition-all ${
+                      `inline-flex min-h-10 items-center rounded-full px-2.5 font-display text-xs font-semibold whitespace-nowrap transition-all hover:scale-[1.04] xl:px-4 xl:text-sm ${
                         isActive
-                          ? `${c.bg} ${isGold ? "text-[#022d51]" : "text-white"} shadow-sm`
-                          : `${c.text} hover:bg-card`
+                          ? `${c.bg} ${useDarkInk ? "text-[#022d51]" : "text-white"} shadow-sm`
+                          : `${c.text} hover:bg-card hover:shadow-sm`
                       }`
                     }
                   >
@@ -84,7 +84,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="rounded-full p-2 text-ink hover:bg-card xl:hidden"
+          className="grid size-11 place-items-center rounded-full border border-line bg-paper text-ink hover:bg-card lg:hidden"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
@@ -94,17 +94,18 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-line bg-page-bg xl:hidden" aria-label="Mobile stage menu">
-          <div className="mx-auto max-w-xl space-y-2.5 px-5 py-5 md:py-7">
+        <nav className="max-h-[calc(100dvh-105px)] overflow-y-auto border-t border-line bg-page-bg lg:hidden" aria-label="Mobile stage menu">
+          <div className="mx-auto max-w-xl space-y-2.5 px-4 py-5 md:py-7">
             {nav.map((item, idx) => {
               const c = stageClasses[item.color];
               const isGold = item.color === "stage-3";
               return (
                 <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}
-                  className={`flex min-h-[66px] items-center gap-3 rounded-[22px] px-4 py-3 font-display text-[17px] font-semibold shadow-sm transition-transform active:scale-[.99] ${c.bg} ${isGold || item.color === "stage-4" ? "text-[#06213a]" : "text-white"}`}>
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
-                  <span className="flex-1">{item.label}</span>
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${isGold || item.color === "stage-4" ? "bg-[#163d74] text-white" : "bg-white text-[#1e4f97]"}`}>
+                  className={`relative flex min-h-[76px] items-center gap-3 overflow-hidden rounded-[22px] px-[18px] py-3 font-display text-xl font-semibold transition-transform active:scale-[.99] ${c.bg} ${isGold || item.color === "stage-4" ? "text-[#06213a]" : "text-white"}`}>
+                  <span className="pointer-events-none absolute -top-[31px] right-10 size-[90px] rounded-full bg-white/10" aria-hidden="true" />
+                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="relative flex-1">{item.label}</span>
+                  <span className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full ${isGold || item.color === "stage-4" ? "bg-[#06213a] text-white" : `bg-white ${c.text}`}`}>
                     <ArrowRight size={19} aria-hidden="true" />
                   </span>
                 </NavLink>

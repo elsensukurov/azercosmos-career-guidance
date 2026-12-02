@@ -21,7 +21,7 @@ export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark"
               {line}
             </span>
           ))}
-        </h1>{subtitle && <p className="mt-5 max-w-md text-sm text-white/85">{subtitle}</p>}</div>
+        </h1>{subtitle && <p className={`mt-5 max-w-md text-sm ${isLightBg ? "text-[#022d51]/85" : "text-white/85"}`}>{subtitle}</p>}</div>
 
         <div
           className={`figma-stage-hero-image flex w-full shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-black/15 shadow-xl ring-1 ring-white/15 md:w-[440px] ${

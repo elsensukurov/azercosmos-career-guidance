@@ -19,8 +19,8 @@ export const site = {
   contactEmail: "Info.SpaceAcademy@azercosmos.az",
 
   legalLinks: [
-    { label: "Imprint", href: "#" },
     { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Imprint", href: "/privacy-policy#who-we-are" },
   ],
 
   // The "is an initiative of" band — usually the organization(s) that
@@ -41,7 +41,6 @@ export const site = {
     { name: "GUHEM – Gökmen Space & Aviation Training Center", src: "/logo/supporters/guhem.png", height: 43, href: "https://www.guhem.org.tr" },
     { name: "Mohammed Bin Rashid Space Centre", src: "/logo/supporters/mbrsc.png", height: 55, href: "https://www.mbrsc.ae" },
     { name: "Leonardo", src: "/logo/supporters/leonardo.png", height: 36, href: "https://www.leonardo.com" },
-    { name: "NASA", src: "/logo/supporters/nasa.png", height: 70, href: "https://www.nasa.gov" },
     { name: "JAXA", src: "/logo/supporters/jaxa.png", height: 62, href: "https://global.jaxa.jp" },
     { name: "Israel Space Agency", src: "/logo/supporters/isa.png", height: 66, href: "https://www.gov.il/en/departments/units/most_isa1" },
   ],
