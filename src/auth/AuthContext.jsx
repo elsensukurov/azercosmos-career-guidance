@@ -43,7 +43,7 @@ export function AuthProvider({ children }) {
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
     } finally {
-      window.location.replace("/login");
+      window.location.replace("/logout.html");
     }
   }, []);
 
