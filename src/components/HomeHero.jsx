@@ -1,8 +1,10 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { nav } from "../config/site";
 import { stageKeyByPath } from "../config/stageMeta";
+import useInViewport from "../hooks/useInViewport";
 
 const words = ["future.", "profession.", "path.", "strengths."];
 const featuredCareers = ["Future engineer", "Future pilot", "Future scientist", "Future teacher", "Future designer"];
@@ -13,10 +15,11 @@ const careerTiles = [
   ["data", "Data analyst", "/images/figma/stage-4.png"],
 ];
 
-function FeaturedCareerLabel() {
+function FeaturedCareerLabel({ active }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (!active) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let interval;
     const update = () => {
@@ -32,15 +35,16 @@ function FeaturedCareerLabel() {
       clearInterval(interval);
       preference.removeEventListener("change", update);
     };
-  }, []);
+  }, [active]);
 
   return <figcaption>{featuredCareers[index]}</figcaption>;
 }
 
-function RotatingHeadline() {
+function RotatingHeadline({ active }) {
   const [word, setWord] = useState(words[0]);
 
   useEffect(() => {
+    if (!active) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer;
     const start = () => {
@@ -54,11 +58,12 @@ function RotatingHeadline() {
       const tick = () => {
         if (deleting) {
           length -= 1;
-          setWord(words[index].slice(0, length));
           if (length === 0) {
             index = (index + 1) % words.length;
+            length = 1;
             deleting = false;
           }
+          setWord(words[index].slice(0, length));
           timer = setTimeout(tick, deleting ? 50 : 180);
         } else {
           length += 1;
@@ -75,7 +80,7 @@ function RotatingHeadline() {
       preference.removeEventListener("change", start);
       clearTimeout(timer);
     };
-  }, []);
+  }, [active]);
 
   return (
     <h1 className="home-hero-headline font-display font-bold text-white">
@@ -199,15 +204,16 @@ function MissionOrbit({ stageStats, nextStage, mobile = false }) {
 }
 
 export default function HomeHero({ nextItem, stageStats }) {
+  const [ref, visible] = useInViewport();
   const next = nextItem ? `/worksheets/${nextItem.doc.id}` : "/documents";
   return (
-    <section className="home-hero">
+    <section ref={ref} className="home-hero" data-visible={visible}>
       <div className="home-hero-stars" aria-hidden="true" />
       <div className="home-hero-glow home-hero-glow-blue" aria-hidden="true" />
       <div className="home-hero-glow home-hero-glow-violet" aria-hidden="true" />
       <div className="home-hero-inner">
         <div className="home-hero-copy">
-          <RotatingHeadline />
+          <RotatingHeadline active={visible} />
           <div className="home-hero-actions">
             <Link to={next} className="home-hero-continue">
               {nextItem ? "Continue journey" : "View documents"}
@@ -227,10 +233,10 @@ export default function HomeHero({ nextItem, stageStats }) {
           </svg>
           <Satellite />
           {careerTiles.map(([key, label, src]) => (
-            <div className={`home-career-tile home-career-${key}`} key={key}>
+            <div className={`home-career-tile home-career-${key}`} key={key} {...touchFeedback}>
               <figure>
-                <img src={src} alt="" />
-                {key === "engineer" ? <FeaturedCareerLabel /> : <figcaption>{label}</figcaption>}
+                <img src={src} alt="" decoding="async" />
+                {key === "engineer" ? <FeaturedCareerLabel active={visible} /> : <figcaption>{label}</figcaption>}
               </figure>
               <span className="home-career-light" aria-hidden="true" />
             </div>

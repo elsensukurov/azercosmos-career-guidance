@@ -26,13 +26,13 @@ export default function Navbar() {
       <div className="home-content flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           {logoSrc && (
-            <img src={logoSrc} alt={site.organization} className="h-8 w-auto xl:h-9" />
+            <img src={logoSrc} alt={site.organization} className="h-6 w-auto shrink-0 sm:h-8 xl:h-9" />
           )}
           <span className="flex min-w-0 flex-col">
-            <span className="font-display text-base font-bold tracking-tight text-ink xl:text-lg leading-tight">
+            <span className="font-display text-[13px] font-bold leading-tight tracking-tight text-ink sm:text-base xl:text-lg">
               CAREER GUIDANCE
             </span>
-            <span className="font-display text-[11px] font-medium tracking-wide text-slate">
+            <span className="font-display text-[9px] font-medium leading-snug text-slate sm:text-[11px] sm:tracking-wide">
               {site.taglineWords.map((w, i) => (
                 <span key={w} className={i > 0 ? "ml-1" : ""}>
                   <span className={tagColors[i % tagColors.length]}>{w}</span>
