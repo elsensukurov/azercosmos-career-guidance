@@ -56,37 +56,20 @@ export default function Home() {
   const startedCount = allItems.filter((p) => p.filled > 0).length;
 
   return (
-    <div className="bg-page-bg bg-space-grid">
+    <div className="bg-page-bg bg-constellations">
       <HomeHero nextItem={nextItem} stageStats={stageStats} />
 
-      <section className="px-4 pb-6 pt-10 sm:hidden">
-        <div className="mx-auto max-w-md space-y-4">
-          <div className="rounded-3xl bg-stage-1 p-6 shadow-lg">
-            <h2 className="font-display text-xl font-bold leading-snug">{nextItem?.doc.title || "All worksheets complete"}</h2>
-            <Link to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/documents"} className="mt-5 inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold text-navy">
-              {nextItem ? "Continue" : "View documents"} <span className="grid h-8 w-8 place-items-center rounded-full bg-navy text-white"><ArrowRight size={15} aria-hidden="true" /></span>
-            </Link>
-          </div>
-          <div className="flex items-center gap-5 rounded-3xl bg-paper px-6 py-5 shadow-sm">
-            <div aria-hidden="true" className="relative grid size-14 shrink-0 place-items-center rounded-full" style={{background:`conic-gradient(var(--color-stage-2) ${overallPct}%, var(--color-card-icon) 0)`}}>
-              <div className="size-11 rounded-full bg-paper" />
-            </div>
-            <p className="font-display text-base font-semibold text-ink">{overallPct}% of the guide</p>
-          </div>
-        </div>
-      </section>
-
       {/* ── Section 2: Welcome Back Dashboard ──────────────────────────── */}
-      <section className="home-content hidden py-14 sm:block lg:pt-[122px] lg:pb-0">
+      <section className="home-content py-9 sm:py-14 lg:pt-[122px] lg:pb-0">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">
             Welcome back, {firstName}.
           </h2>
         </Reveal>
 
-        <div className="mt-8 grid gap-3.5 lg:grid-cols-[1.7fr_1.35fr_1fr]">
+        <div className="mt-5 grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-2.5 sm:mt-8 sm:gap-3.5 xl:grid-cols-[1.7fr_1.35fr_1fr]">
           {/* Next up card */}
-          <Reveal className="flex flex-col justify-between rounded-[30px] bg-stage-1 p-7 text-white shadow-lg lg:min-h-[490px] lg:p-[34px]">
+          <Reveal className="col-span-2 flex min-w-0 flex-col justify-between rounded-[22px] bg-stage-1 p-5 text-white shadow-lg sm:rounded-[30px] sm:p-7 xl:col-span-1 xl:min-h-[490px] xl:p-[34px]">
               <p className="font-display text-base font-semibold text-white/85 lg:text-lg">
                 {nextItem ? `Next up · ${nextItem.stage.label}` : "Your worksheets"}
               </p>
@@ -123,11 +106,11 @@ export default function Home() {
           </Reveal>
 
           {/* Progress breakdown card */}
-          <Reveal delay={80} className="rounded-[30px] border border-line bg-paper p-7 shadow-lg lg:p-[34px]">
+          <Reveal delay={80} className="min-w-0 rounded-[22px] border border-line bg-paper p-3 shadow-lg sm:rounded-[30px] sm:p-7 xl:p-[34px]">
             <p className="font-display text-base font-semibold text-slate lg:text-lg">Progress</p>
-            <div className="mt-2 flex items-baseline gap-2.5">
-              <span className="font-display text-5xl font-bold tracking-tight text-ink lg:text-[72px]">{overallPct}<span className="text-[.42em]">%</span></span>
-              <span className="text-sm text-slate">of the guide done</span>
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5">
+              <span className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[72px]">{overallPct}<span className="text-[.42em]">%</span></span>
+              <span className="text-xs text-slate sm:text-sm">of the guide done</span>
             </div>
 
             <div className="mt-4 divide-y divide-line border-t border-line">
@@ -135,7 +118,7 @@ export default function Home() {
                 const st = stageStats[s.key];
                 const c = stageClasses[s.color];
                 return (
-                  <div key={s.key} className="grid grid-cols-[84px_1fr_42px] items-center gap-3 py-2.5 text-xs">
+                  <div key={s.key} className="grid grid-cols-[minmax(47px,1.3fr)_1fr_2rem] items-center gap-1 py-2 text-[10px] sm:grid-cols-[84px_1fr_42px] sm:gap-3 sm:py-2.5 sm:text-xs">
                     <span className="truncate font-medium text-slate">{s.short}</span>
                     <div className="h-0.5 overflow-hidden rounded-full bg-card-icon">
                       <div className={`h-full rounded-full ${c.bg}`} style={{ width: `${st.pct}%` }} />
@@ -148,7 +131,7 @@ export default function Home() {
           </Reveal>
 
           {/* Workshop photo + started count */}
-          <Reveal as={Link} to="/documents" delay={140} className="relative min-h-[260px] overflow-hidden rounded-[30px] border border-line bg-card shadow-lg">
+          <Reveal as={Link} to="/documents" delay={140} className="relative min-h-[200px] min-w-0 overflow-hidden rounded-[22px] sm:min-h-[260px] sm:rounded-[30px] border border-line bg-card shadow-lg">
             <img
               src="/photos/potential-hero.jpg"
               alt=""
@@ -156,7 +139,7 @@ export default function Home() {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3.5 py-1.5 font-display text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-full bg-black/65 px-2 py-1.5 text-[10px] font-semibold text-white sm:bottom-4 sm:left-4 sm:px-3.5 sm:text-xs">
               {startedCount} of {fillableIds.length} worksheets started
             </span>
           </Reveal>
@@ -171,7 +154,7 @@ export default function Home() {
           </h2>
         </Reveal>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:mt-8 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-3 lg:mt-8 lg:gap-5">
           {STAGE_CARDS.map((s, i) => {
             const c = stageClasses[s.color];
             const st = stageStats[s.key];
@@ -181,7 +164,7 @@ export default function Home() {
               <Reveal key={s.key} delay={i * 50}>
                 <Link
                   to={s.to}
-                  className={`group relative flex h-44 flex-col justify-between overflow-hidden rounded-[20px] p-4 shadow-lg transition-transform hover:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
+                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg transition-transform hover:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
                 >
                   <img
                     src={src}
@@ -191,14 +174,14 @@ export default function Home() {
                     className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
                   />
                   <div className="relative z-10 flex justify-end">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm">
-                      <ArrowUpRight size={16} aria-hidden="true" className="motion-safe:transition-transform group-hover:-rotate-45 group-focus-visible:-rotate-45" />
+                    <span className="flex size-6 items-center justify-center rounded-full border sm:size-9 border-current/25 bg-white/15">
+                      <ArrowUpRight size={16} aria-hidden="true" className="size-3 motion-safe:transition-transform group-hover:-rotate-45 group-focus-visible:-rotate-45 sm:size-4" />
                     </span>
                   </div>
 
                   <div className="relative z-10">
-                    <h3 className="font-display text-lg font-bold leading-[1.05] tracking-tight sm:text-2xl lg:text-[40px]">{s.label}</h3>
-                    <div className="mt-4 h-[3px] w-full overflow-hidden rounded-full bg-white/25">
+                    <h3 className="font-display text-[clamp(12px,3.25vw,18px)] font-bold leading-[1.05] tracking-tight sm:text-2xl lg:text-[40px]">{s.label}</h3>
+                    <div className="mt-2 h-[3px] w-full sm:mt-4 overflow-hidden rounded-full bg-white/25">
                       <div
                         className="h-full rounded-full bg-current"
                         style={{ width: `${st.pct}%` }}
@@ -213,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* ── Section 4: Editorial Statement ─────────────────────────────── */}
-      <section className="home-content hidden py-16 sm:block lg:pt-[145px] lg:pb-[112px]">
+      <section className="home-content py-10 sm:py-16 lg:pt-[145px] lg:pb-[112px]">
         <Reveal>
           <p className="home-editorial font-display font-bold text-ink">
             <span>Read <img src="/photos/get-started-hero.jpg" alt="" loading="lazy" /> <span className="text-stage-2">the stage,</span></span>
@@ -224,17 +207,16 @@ export default function Home() {
       </section>
 
       {/* ── Section 5: Stuck? Just Ask. (Career Helper Banner) ─────────── */}
-      <section className="home-content pb-10 lg:pb-0">
+      <section className="home-content pb-3 lg:pb-0">
         <Reveal
-          className="grid items-center gap-6 overflow-hidden rounded-[26px] p-6 text-white shadow-lg md:p-10 lg:min-h-[344px] lg:grid-cols-[1.1fr_1fr] lg:rounded-[32px] lg:p-12"
+          className="grid items-center gap-4 overflow-hidden rounded-[22px] p-4 text-white shadow-lg sm:gap-6 sm:p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:p-8 lg:min-h-[344px] lg:rounded-[32px] lg:p-12"
           style={{
             background: "radial-gradient(ellipse at 93% 5%, #0577ac 0%, #03375e 34%, #022d51 58%)",
           }}
         >
           <div>
-            <h2 className="font-display text-3xl font-bold leading-none tracking-tight lg:text-[54px]">
-              <span className="sm:hidden">Stuck? Ask the career helper.</span>
-              <span className="hidden sm:inline">Stuck? Just ask.</span>
+            <h2 className="font-display text-2xl font-bold leading-none tracking-tight sm:text-3xl lg:text-[54px]">
+              Stuck? Just ask.
             </h2>
             <button
               type="button"
@@ -252,12 +234,12 @@ export default function Home() {
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
               Which jobs fit someone who likes space and drawing?
             </div>
-            <div className="max-w-lg rounded-2xl rounded-bl-sm border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/95 backdrop-blur-sm">
+            <div className="max-w-lg rounded-2xl rounded-bl-sm border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/95">
               Great mix! You could look at <strong>satellite image analyst</strong>,{" "}
               <strong>mission graphics designer</strong> or <strong>3D visualisation</strong> for space agencies.
             </div>
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
-              Mühəndis olmaq üçün hansı fənlər vacibdir?
+              Which subjects are important for becoming an engineer?
             </div>
             <div className="flex items-center gap-1.5 pl-2 pt-1" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-white/40" />
