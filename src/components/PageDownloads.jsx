@@ -26,7 +26,7 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
     <section>
       <div className="stage-content mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16 lg:pt-[112px]">
         {/* Stage Progress + Photo Bento */}
-        <Reveal className="mb-12 grid gap-3.5 md:grid-cols-[5fr_4fr] lg:mb-[106px]">
+        <Reveal className="mb-12 grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:mb-[106px]">
           <div className="flex flex-col justify-between rounded-[30px] border border-line bg-paper p-6 shadow-sm lg:min-h-[340px] lg:p-[34px]">
             <div>
               <h2 className="font-display text-base font-semibold text-ink">Your progress</h2>
@@ -40,7 +40,7 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
                 const status = isFillable(doc.id) ? (progress ? progressLabel(p) : "Fill in online") : "Read online";
                 return (
                   <li key={doc.id} className="flex items-center justify-between gap-4 py-2.5">
-                    <span className="truncate font-medium text-ink">{doc.title}</span>
+                    <span className="min-w-0 truncate font-medium text-ink">{doc.title}</span>
                     <span className="shrink-0 text-xs font-medium text-slate">{status}</span>
                   </li>
                 );

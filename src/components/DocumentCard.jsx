@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, CheckCircle2, PencilLine } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle2, PencilLine } from "lucide-react";
 import Reveal from "./Reveal";
+import { stageClasses } from "../config/colors";
 import { percent, progressLabel, worksheetStatus } from "../worksheets/api";
 
 const colorMap = {
@@ -12,13 +13,55 @@ const colorMap = {
   "stage-6": "bg-stage-6/12 text-stage-6",
 };
 
+function DirectoryRow({ doc, color, status, pct, delay }) {
+  const { bg } = stageClasses[color];
+  const accent = colorMap[color];
+  return (
+    <Reveal
+      as={Link}
+      to={`/worksheets/${doc.id}`}
+      delay={delay}
+      className="group flex items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-5 lg:gap-7 lg:py-4"
+    >
+      <span className={`grid h-[62px] w-[50px] shrink-0 place-items-center rounded-[14px] lg:h-[76px] lg:w-[64px] lg:rounded-[16px] ${accent}`}>
+        <img src={`/worksheet-pages/${doc.id}/1.webp`} alt="" loading="lazy" className="h-[46px] w-8 rounded-[3px] object-cover object-top shadow-md lg:h-[57px] lg:w-10" />
+      </span>
+      <span className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-3">
+        <span className="block min-w-0">
+          <span className="directory-row-title block text-[15px] font-bold leading-snug tracking-[-.015em] text-ink transition-colors lg:text-[17.5px]">{doc.title}</span>
+          <span className="mt-[5px] hidden text-sm leading-[1.45] text-slate sm:block lg:text-[14.5px]">{doc.description}</span>
+        </span>
+        <span className="mt-2 flex shrink-0 items-center gap-3 text-[13.5px] font-medium sm:mt-0">
+          {status === "progress" ? (
+            <>
+              <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-card-icon lg:block" aria-hidden="true">
+                <span className={`block h-full rounded-full ${bg}`} style={{ width: `${pct}%` }} />
+              </span>
+              <span className="stage-ink font-semibold" aria-label={`${pct}% filled in`}>{pct}%</span>
+            </>
+          ) : (
+            <span className={`inline-flex min-h-7 items-center gap-1.5 rounded-full px-3 text-xs lg:min-h-[34px] lg:px-3.5 lg:text-[13.5px] ${status === "complete" ? "bg-[#e0f2e6] text-[#176139]" : status === "read" ? "bg-card text-slate" : "border border-line text-slate"}`}>
+              {status === "read" && <BookOpen size={14} aria-hidden="true" />}
+              {status === "complete" && <CheckCircle2 size={14} aria-hidden="true" />}
+              {status === "read" ? "Read online" : status === "complete" ? "Complete" : "Not started"}
+            </span>
+          )}
+        </span>
+      </span>
+      <span className="directory-row-arrow grid size-9 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors lg:size-11 group-hover:border-transparent group-focus-visible:border-transparent">
+        <ArrowUpRight size={17} className="transition-transform group-hover:rotate-45 group-focus-visible:rotate-45" aria-hidden="true" />
+      </span>
+    </Reveal>
+  );
+}
+
 // One document in a list: opens the in-site viewer. Fill-in worksheets
 // show the student's progress; the rest are marked as reading.
 export default function DocumentCard({ doc, progress, color = "stage-2", delay = 0, surface = "bg-paper hover:bg-paper-dim", variant = "stage" }) {
   const p = progress?.[doc.id];
   const status = worksheetStatus(doc.id, p);
   const pct = p ? percent(p.filled, p.total) : 0;
-  const stage = variant === "stage";
+  if (variant === "directory") return <DirectoryRow doc={doc} status={status} pct={pct} color={color} delay={delay} />;
   const accent = colorMap[color] ?? colorMap["stage-2"];
 
   return (
@@ -26,25 +69,24 @@ export default function DocumentCard({ doc, progress, color = "stage-2", delay =
       as={Link}
       to={`/worksheets/${doc.id}`}
       delay={delay}
-      className={`group overflow-hidden transition-colors ${stage ? "block rounded-[24px] border border-line shadow-sm hover:shadow-md" : "flex items-center gap-3 p-3 sm:gap-4 sm:p-4"} ${surface}`}
+      className={`group overflow-hidden transition-colors block rounded-[24px] border border-line shadow-sm hover:shadow-md ${surface}`}
     >
-      <div className={`relative shrink-0 overflow-hidden ${stage ? `h-[160px] lg:h-[190px] ${accent}` : "h-[66px] w-12 rounded-lg border border-line bg-card sm:h-[80px] sm:w-[59px]"}`}>
+      <div className={`relative shrink-0 overflow-hidden h-[160px] lg:h-[190px] ${accent}`}>
         <img
           src={`/worksheet-pages/${doc.id}/1.webp`}
           alt=""
           loading="lazy"
-          className={stage ? "absolute left-1/2 top-5 w-[62%] -translate-x-1/2 rounded-t-md shadow-lg" : "h-full w-full object-cover object-top"}
+          className="absolute left-1/2 top-5 w-[62%] -translate-x-1/2 rounded-t-md shadow-lg"
         />
       </div>
 
-      <span className={`min-w-0 flex-1 ${stage ? "block px-4 py-4 lg:px-6" : "sm:flex sm:items-center sm:justify-between sm:gap-3"}`}>
+      <span className="block min-w-0 px-4 py-4 lg:px-6">
         <span className="block min-w-0">
           <span className="block font-display text-[15px] font-bold text-ink">{doc.title}</span>
-          {!stage && <span className="mt-0.5 block text-sm leading-relaxed text-slate line-clamp-2">{doc.description}</span>}
         </span>
-        <span className={`flex flex-wrap items-center gap-2 ${stage ? "mt-3" : "mt-2 shrink-0 sm:mt-0"}`}>
+        <span className="mt-3 flex flex-wrap items-center gap-2">
           {status === "progress" && (
-            <span className={`h-1 w-16 overflow-hidden rounded-full bg-card-icon ${stage ? "" : "hidden lg:block"}`} aria-hidden="true">
+            <span className="h-1 w-16 overflow-hidden rounded-full bg-card-icon" aria-hidden="true">
               <span className="block h-full rounded-full bg-stage-2" style={{ width: `${pct}%` }} />
             </span>
           )}
@@ -55,7 +97,6 @@ export default function DocumentCard({ doc, progress, color = "stage-2", delay =
         </span>
       </span>
 
-      {!stage && <ArrowRight size={16} className="shrink-0 text-slate transition-transform group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true" />}
     </Reveal>
   );
 }

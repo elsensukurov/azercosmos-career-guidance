@@ -1,11 +1,14 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import DocumentCard from "../components/DocumentCard";
 import AiSummary from "../components/AiSummary";
-import { nav, site } from "../config/site";
-import { documents } from "../data/documents";
+import { nav } from "../config/site";
+import { documentById, documents } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
 import { fillableIds, percent, worksheetStatus } from "../worksheets/api";
 
@@ -35,8 +38,8 @@ export default function Documents() {
     return map;
   },[progress]);
   const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress) === filter)})).filter(group => group.items.length),[filter,progress]);
-  return <div className="figma-stage-page bg-page-bg bg-space-grid">
-    <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={site.heroImages.documents} subtitle="Everything you filled in, in one place."/>
+  return <div className="figma-stage-page bg-page-bg bg-constellations">
+    <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Everything you filled in, in one place."/>
     <section className="stage-content pb-10 pt-14 md:pb-20 md:pt-20 lg:pt-[112px]">
       <Reveal as="h2" className="max-w-[870px] font-display text-[clamp(29px,4.2vw,62px)] font-medium leading-[1.09] tracking-[-.035em] text-ink">
         You've started <span className="text-stage-5">{stats.started} of {stats.totalCount} worksheets.</span> Keep going — every answer makes your summary sharper.
@@ -51,18 +54,46 @@ export default function Documents() {
         <div className="relative min-h-[200px] overflow-hidden rounded-[30px] shadow-sm"><img src="/photos/conclusion-hero.jpg" alt="Graduates celebrating their achievements" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/></div>
       </Reveal>
       {progress && <AiSummary color="stage-5" surface="bg-paper border border-line shadow-sm" className="mt-8"/>}
+      <Link to="/summary" className="mt-5 inline-flex items-center gap-2 rounded-full bg-stage-1 px-5 py-3 font-display text-sm font-semibold text-white hover:bg-stage-1/90">
+        View full summary <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
     </section>
     <section className="stage-content pb-16 md:pb-24">
-      <div className="mb-8"><h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">All {counts.all} worksheets</h2>
-      <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Filter worksheets">{FILTERS.map(f => <button key={f.id} type="button" role="tab" aria-selected={filter===f.id} onClick={() => setFilter(f.id)} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-xs font-semibold transition-colors ${filter === f.id ? "border-navy bg-navy text-white" : "border-line bg-paper text-slate hover:bg-card hover:text-ink"}`}>{f.label}<span className={filter === f.id ? "text-white/80" : "text-muted"}>{counts[f.id]}</span></button>)}</div>
+      <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All {counts.all} worksheets</h2>
+      <div className="mt-7 flex flex-wrap gap-2 lg:mt-[43px]" role="tablist" aria-label="Filter worksheets">
+        {FILTERS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={filter === id}
+            onClick={() => setFilter(id)}
+            className={`inline-flex min-h-10 items-center gap-3 rounded-full border pl-4 pr-2 text-sm font-medium transition-colors lg:min-h-[46px] lg:pl-5 lg:text-[15px] ${filter === id ? "border-[#06213a] bg-[#06213a] text-white" : "border-line bg-paper text-slate hover:bg-card hover:text-ink"}`}
+          >
+            {label}
+            <span className={`grid size-7 place-items-center rounded-full text-xs font-semibold ${filter === id ? "bg-white/15 text-white" : "bg-card text-slate"}`}>{counts[id]}</span>
+          </button>
+        ))}
       </div>
-      {filteredGroups.length === 0 && <p className="rounded-2xl border border-line bg-paper p-7 text-sm text-slate">No worksheets in this category yet.</p>}
-      <div className="space-y-5">{filteredGroups.map(group => <Reveal key={group.category} className="rounded-[30px] border border-line bg-paper p-4 shadow-lg md:p-7">
-        <div className="flex items-baseline justify-between gap-3 border-b border-line pb-4"><h3 className="font-display text-xl font-bold text-ink">{group.category}</h3><span className="text-xs text-slate">{group.items.length} worksheet{group.items.length === 1 ? "" : "s"}</span></div>
-        <div className="divide-y divide-line">{group.items.map((doc,i) => <DocumentCard key={doc.id} doc={doc} progress={progress} delay={i*40} color="stage-5" surface="bg-paper hover:bg-card" variant="directory"/>)}</div>
-      </Reveal>)}</div>
+      {filteredGroups.length === 0 && <p className="mt-8 rounded-2xl border border-line bg-paper p-7 text-sm text-slate">No worksheets in this category yet.</p>}
+      <div className="mt-8 space-y-[16px] lg:mt-9">
+        {filteredGroups.map(({ category, items }) => {
+          const stage = nav.find(({ to }) => to === documentById[items[0].id].stagePath);
+          return (
+            <Reveal key={category} data-stage={stage.color} className="rounded-[30px] bg-paper px-4 pt-5 pb-1 shadow-lg md:px-8 md:pt-8">
+              <div className="flex items-baseline justify-between gap-3 border-b border-line pb-4">
+                <h3 className="stage-ink text-xl font-bold leading-[1.08] tracking-[-.035em] lg:text-[27.36px]">{stage.label}</h3>
+                <span className="shrink-0 text-xs text-slate lg:text-[14px]">{items.length} worksheet{items.length === 1 ? "" : "s"}</span>
+              </div>
+              <div className="divide-y divide-line">
+                {items.map((doc, i) => <DocumentCard key={doc.id} doc={doc} progress={progress} delay={i * 40} color={stage.color} variant="directory" />)}
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
     </section>
     <section className="stage-quote bg-stage-5 text-white"><div className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24"><Reveal as="blockquote" className="max-w-4xl font-display text-2xl font-medium leading-[1.35] md:text-[38px]">“Start collecting certificates now — internship letters, club memberships and course results are easier to find today than in two years.”</Reveal></div></section>
-    <StageNav prev={{to:nav[3].to,label:nav[3].label}} next={{to:nav[5].to,label:nav[5].label}}/>
+    <StageNav next={{to:nav[5].to,label:nav[5].label}}/>
   </div>;
 }
