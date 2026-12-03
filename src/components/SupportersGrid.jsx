@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { site } from "../config/site";
@@ -11,7 +12,7 @@ function SupporterLogo({ supporter, label }) {
       alt={label}
       fetchPriority="low"
       decoding="async"
-      className="supporter-logo w-auto max-w-full object-contain opacity-60 grayscale transition-[filter,opacity] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
+      className="supporter-logo w-auto max-w-full object-contain opacity-60 grayscale motion-safe:transition-[filter,opacity] group-engaged:opacity-100 group-engaged:grayscale-0"
       style={{ height: supporter.height }}
     />
   );
@@ -40,11 +41,11 @@ export default function SupportersGrid() {
             {site.supporters.map((supporter) => (
               <li className="min-w-0" key={supporter.name}>
                 {supporter.href ? (
-                  <a href={supporter.href} target="_blank" rel="noreferrer" className="group flex h-full items-center justify-center">
+                  <a href={supporter.href} {...touchFeedback} target="_blank" rel="noreferrer" className="group flex touch-manipulation h-full items-center justify-center">
                     <SupporterLogo supporter={supporter} label={supporter.name} />
                   </a>
                 ) : (
-                  <div className="group flex h-full items-center justify-center"><SupporterLogo supporter={supporter} label={supporter.name} /></div>
+                  <div className="group flex touch-manipulation h-full items-center justify-center"><SupporterLogo supporter={supporter} label={supporter.name} /></div>
                 )}
               </li>
             ))}
@@ -52,11 +53,11 @@ export default function SupportersGrid() {
           <div aria-hidden="true" className="supporter-row supporter-repeat">
             {site.supporters.map((supporter) => (
               supporter.href ? (
-                <a tabIndex={-1} href={supporter.href} target="_blank" rel="noreferrer" className="group flex min-w-0 items-center justify-center" key={supporter.name}>
+                <a tabIndex={-1} href={supporter.href} {...touchFeedback} target="_blank" rel="noreferrer" className="group flex touch-manipulation min-w-0 items-center justify-center" key={supporter.name}>
                   <SupporterLogo supporter={supporter} label={supporter.name} />
                 </a>
               ) : (
-                <div className="group flex min-w-0 items-center justify-center" key={supporter.name}>
+                <div className="group flex touch-manipulation min-w-0 items-center justify-center" key={supporter.name}>
                   <SupporterLogo supporter={supporter} label="" />
                 </div>
               )

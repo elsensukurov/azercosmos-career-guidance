@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
@@ -164,18 +165,19 @@ export default function Home() {
               <Reveal key={s.key} delay={i * 50}>
                 <Link
                   to={s.to}
-                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg transition-transform hover:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
+                  {...touchFeedback}
+                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg touch-manipulation motion-safe:transition-transform motion-safe:engaged:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
                 >
                   <img
                     src={src}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
+                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity motion-safe:transition-[opacity,scale] duration-300 group-engaged:opacity-65 group-engaged:mix-blend-normal motion-safe:group-engaged:scale-105"
                   />
                   <div className="relative z-10 flex justify-end">
                     <span className="flex size-6 items-center justify-center rounded-full border sm:size-9 border-current/25 bg-white/15">
-                      <ArrowUpRight size={16} aria-hidden="true" className="size-3 motion-safe:transition-transform group-hover:-rotate-45 group-focus-visible:-rotate-45 sm:size-4" />
+                      <ArrowUpRight size={16} aria-hidden="true" className="size-3 motion-safe:transition-transform group-engaged:-rotate-45 sm:size-4" />
                     </span>
                   </div>
 
