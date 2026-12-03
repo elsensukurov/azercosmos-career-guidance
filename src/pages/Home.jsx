@@ -3,19 +3,20 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import HomeHero from "../components/HomeHero";
 import { stageClasses } from "../config/colors";
+import { stageMetaByKey } from "../config/stageMeta";
 import { documentsByPage } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
-import { fillableIds, percent } from "../worksheets/api";
+import { fillableIds, findNextWorksheet, percent } from "../worksheets/api";
 import SupportersGrid from "../components/SupportersGrid";
 import Reveal from "../components/Reveal";
 
 const STAGE_CARDS = [
-  { key: "getStarted", to: "/get-started", label: "Get Started", short: "Get Started", color: "stage-1", img: "/photos/academy-event-1.webp", darkInk: false },
-  { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", img: "/photos/academy-event-2.webp", darkInk: false },
-  { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", img: "/photos/academy-event-3.webp", darkInk: true },
-  { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", img: "/photos/academy-event-4.webp", darkInk: true },
-  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", img: "/photos/academy-event-5.webp", darkInk: false },
-  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", img: "/photos/academy-event-6.webp", darkInk: false },
+  { key: "getStarted", to: "/get-started", label: "Get Started", short: "Get Started", color: "stage-1", darkInk: false },
+  { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", darkInk: false },
+  { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", darkInk: true },
+  { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", darkInk: true },
+  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", darkInk: false },
+  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", darkInk: false },
 ];
 
 function computeStageStats(progress) {
@@ -36,26 +37,17 @@ function computeStageStats(progress) {
   return stats;
 }
 
-function findNextWorksheet(progress) {
-  for (const s of STAGE_CARDS) {
-    for (const doc of documentsByPage[s.key] || []) {
-      if (!fillableIds.includes(doc.id)) continue;
-      const p = progress?.[doc.id];
-      if (!p || p.filled < p.total) {
-        return { doc, stage: s, filled: p?.filled ?? 0, total: p?.total ?? 0 };
-      }
-    }
-  }
-  return null;
-}
-
 export default function Home() {
   const { user } = useAuth();
   const progress = useProgress();
 
   const firstName = (user?.name || user?.email?.split("@")[0] || "Explorer").split(" ")[0];
   const stageStats = computeStageStats(progress);
-  const nextItem = findNextWorksheet(progress);
+  const nextWorksheet = findNextWorksheet(progress);
+  const nextItem = nextWorksheet && {
+    ...nextWorksheet,
+    stage: STAGE_CARDS.find(({ to }) => to === nextWorksheet.doc.stagePath),
+  };
 
   const allItems = fillableIds.map((id) => progress?.[id]).filter(Boolean);
   const totalFilled = allItems.reduce((n, p) => n + p.filled, 0);
@@ -184,6 +176,7 @@ export default function Home() {
             const c = stageClasses[s.color];
             const st = stageStats[s.key];
             const inkCls = s.darkInk ? "text-[#022d51]" : "text-white";
+            const { src } = stageMetaByKey[s.key].eventPhoto;
             return (
               <Reveal key={s.key} delay={i * 50}>
                 <Link
@@ -191,7 +184,7 @@ export default function Home() {
                   className={`group relative flex h-44 flex-col justify-between overflow-hidden rounded-[20px] p-4 shadow-lg transition-transform hover:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
                 >
                   <img
-                    src={s.img}
+                    src={src}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
