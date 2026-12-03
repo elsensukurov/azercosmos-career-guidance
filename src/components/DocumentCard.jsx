@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BookOpen, CheckCircle2, PencilLine } from "lucide-react";
 import Reveal from "./Reveal";
@@ -21,7 +22,8 @@ function DirectoryRow({ doc, color, status, pct, delay }) {
       as={Link}
       to={`/worksheets/${doc.id}`}
       delay={delay}
-      className="group flex items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-5 lg:gap-7 lg:py-4"
+      {...touchFeedback}
+      className="group flex touch-manipulation items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-5 lg:gap-7 lg:py-4"
     >
       <span className={`grid h-[62px] w-[50px] shrink-0 place-items-center rounded-[14px] lg:h-[76px] lg:w-[64px] lg:rounded-[16px] ${accent}`}>
         <img src={`/worksheet-pages/${doc.id}/1.webp`} alt="" loading="lazy" className="h-[46px] w-8 rounded-[3px] object-cover object-top shadow-md lg:h-[57px] lg:w-10" />
@@ -48,8 +50,8 @@ function DirectoryRow({ doc, color, status, pct, delay }) {
           )}
         </span>
       </span>
-      <span className="directory-row-arrow grid size-9 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors lg:size-11 group-hover:border-transparent group-focus-visible:border-transparent">
-        <ArrowUpRight size={17} className="transition-transform group-hover:rotate-45 group-focus-visible:rotate-45" aria-hidden="true" />
+      <span className="directory-row-arrow grid size-9 shrink-0 place-items-center rounded-full border border-line text-ink motion-safe:transition-colors lg:size-11 group-engaged:border-transparent">
+        <ArrowUpRight size={17} className="motion-safe:transition-transform group-engaged:rotate-45" aria-hidden="true" />
       </span>
     </Reveal>
   );

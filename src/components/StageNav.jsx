@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { stageClasses } from "../config/colors";
@@ -20,7 +21,8 @@ export default function StageNav({ next }) {
     <nav aria-label="Stage navigation" className="stage-content py-12 lg:pt-[56px] lg:pb-[120px]">
       <Link
         to={next.to}
-        className={`stage-next-card group relative block overflow-hidden rounded-[32px] focus-visible:outline-2 focus-visible:outline-offset-4 ${bg} ${isLight ? "text-[#022d51]" : "text-white"}`}
+        {...touchFeedback}
+        className={`stage-next-card touch-manipulation relative block overflow-hidden rounded-[32px] focus-visible:outline-2 focus-visible:outline-offset-4 ${bg} ${isLight ? "text-[#022d51]" : "text-white"}`}
       >
         <div className="stage-next-copy relative min-h-[224px] p-7 md:min-h-[320px] lg:min-h-[403px]">
           <span className="stage-next-arrow absolute flex size-11 items-center justify-center rounded-full border border-current lg:size-16">
@@ -31,7 +33,9 @@ export default function StageNav({ next }) {
             <p className="mt-[14px] max-w-[404px] text-sm leading-[1.5] opacity-85 lg:text-[17.28px]">{meta.desc}</p>
           </div>
         </div>
-        <img src={meta.img} alt="" loading="lazy" className="stage-next-photo block h-52 w-full object-cover md:absolute md:inset-y-0 md:right-0 md:h-full" />
+        <div className="stage-next-photo h-52 w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-full">
+          <img src={meta.img} alt="" loading="lazy" className="block size-full object-cover" />
+        </div>
       </Link>
     </nav>
   );

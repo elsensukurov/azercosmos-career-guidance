@@ -55,6 +55,7 @@ export default function CareerChat() {
   const closeRef = useRef(null);
 
   useEffect(() => {
+    if (!open || available !== null) return;
     let alive = true;
     chatAvailable()
       .then((d) => alive && setAvailable(Boolean(d.available)))
@@ -62,7 +63,7 @@ export default function CareerChat() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [open, available]);
 
   useEffect(() => save(storageKey, messages), [storageKey, messages]);
 
