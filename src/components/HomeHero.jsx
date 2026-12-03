@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -232,7 +233,7 @@ export default function HomeHero({ nextItem, stageStats }) {
           </svg>
           <Satellite />
           {careerTiles.map(([key, label, src]) => (
-            <div className={`home-career-tile home-career-${key}`} key={key}>
+            <div className={`home-career-tile home-career-${key}`} key={key} {...touchFeedback}>
               <figure>
                 <img src={src} alt="" decoding="async" />
                 {key === "engineer" ? <FeaturedCareerLabel active={visible} /> : <figcaption>{label}</figcaption>}

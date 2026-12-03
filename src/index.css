@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant engaged {
+  &:is(:active, :focus-visible, [data-touch-pressed]) { @slot; }
+  @media (any-hover: hover) {
+    &:hover { @slot; }
+  }
+}
+
 :root {
   --theme-bg: #f4f7fb;
   --theme-surface: #ffffff;
@@ -142,7 +149,7 @@ body {
 }
 .supporter-track { animation: supporter-scroll 36s linear infinite; }
 .supporter-viewport[data-visible="false"] .supporter-track { animation-play-state: paused; }
-@media (hover: hover) {
+@media (any-hover: hover) {
   .supporter-viewport:hover .supporter-track { animation-play-state: paused; }
 }
 .supporter-viewport:is([data-paused="true"], :focus-within) { overflow-x: auto; }
@@ -372,9 +379,12 @@ textarea.ws-field {
 }
 .home-career-tile img { width: 100%; height: 100%; object-fit: cover; }
 .home-career-tile figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, #2777b262, #061d4c50); pointer-events: none; }
-@media (hover: hover) {
-  .home-career-tile figure { transition: scale .24s ease-out, box-shadow .24s ease-out; }
-  .home-career-tile figure::after { transition: opacity .24s ease-out; }
+.home-career-tile figure { transition: scale .24s ease-out, box-shadow .24s ease-out; }
+.home-career-tile figure::after { transition: opacity .24s ease-out; }
+.home-career-tile:is(:active, [data-touch-pressed]) { z-index: 2; }
+.home-career-tile:is(:active, [data-touch-pressed]) figure { scale: 1.025; }
+.home-career-tile:is(:active, [data-touch-pressed]) figure::after { opacity: .14; }
+@media (any-hover: hover) {
   .home-career-tile:hover { z-index: 2; }
   .home-career-tile:hover figure {
     scale: 1.025;
@@ -383,7 +393,7 @@ textarea.ws-field {
   .home-career-tile:hover figure::after { opacity: .14; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-career-tile:hover figure { scale: 1; }
+  .home-career-tile:is(:hover, :active, [data-touch-pressed]) figure { scale: 1; }
 }
 .home-career-light {
   position: absolute;
@@ -690,6 +700,7 @@ textarea.ws-field {
 /* Stage cards keep their outer frame in place during the Figma hover state. */
 .stage-next-card { --stage-next-padding: clamp(28px, 3.4vw, 49px); }
 .stage-next-arrow {
+  z-index: 1;
   top: clamp(24px, 2.6vw, 38px);
   right: clamp(24px, 2.6vw, 38px);
   transition: border-color .24s ease;
@@ -703,18 +714,22 @@ textarea.ws-field {
   transform: translateY(-100%);
   transition: top .3s ease, transform .3s ease;
 }
+.stage-next-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-next-text {
+  top: var(--stage-next-padding);
+  transform: translateY(0);
+  padding-right: 48px;
+}
+.stage-next-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-next-arrow { border-color: transparent; }
+.stage-next-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-next-arrow svg { rotate: -45deg; }
+.stage-next-photo img { transition: scale .3s ease; }
 @media (min-width: 768px) {
   .stage-next-copy { width: 57.5%; }
   .stage-next-photo { width: 42.5%; transition: width .3s ease; }
-  .stage-next-card:is(:hover, :focus-visible) .stage-next-text {
-    top: var(--stage-next-padding);
-    transform: translateY(0);
-    padding-right: 48px;
-  }
-  .stage-next-card:is(:hover, :focus-visible) .stage-next-photo { width: 43.6%; }
+  .stage-next-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-next-photo { width: 43.6%; }
 }
-.stage-next-card:is(:hover, :focus-visible) .stage-next-arrow { border-color: transparent; }
-.stage-next-card:is(:hover, :focus-visible) .stage-next-arrow svg { rotate: -45deg; }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .stage-next-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-next-photo img { scale: 1.045; }
+}
 @media (prefers-reduced-motion: reduce) {
   .stage-next-text, .stage-next-photo, .stage-next-arrow, .stage-next-arrow svg { transition: none; }
 }
@@ -724,19 +739,22 @@ textarea.ws-field {
   background-size: 720px 385px;
 }
 
-.stage-link-copy { transition: top .28s ease, transform .28s ease; }
-.stage-link-icon { transition: border-color .28s ease; }
-.stage-link-icon svg { transition: rotate .28s ease; }
-@media (min-width: 768px) {
-  .stage-link-copy { position: absolute; top: calc(100% - 34px); inset-inline: clamp(24px, 2.4vw, 35px); transform: translateY(-100%); }
-  .stage-link-card:is(:hover, :focus-visible) .stage-link-copy {
-    top: clamp(24px, 2.4vw, 35px);
-    transform: translateY(0);
-    padding-right: 42px;
-  }
+.stage-link-copy {
+  position: absolute;
+  top: calc(100% - 28px);
+  inset-inline: clamp(24px, 2.4vw, 35px);
+  transform: translateY(-100%);
+  transition: top .28s ease, transform .28s ease;
 }
-.stage-link-card:is(:hover, :focus-visible) .stage-link-icon { border-color: transparent; }
-.stage-link-card:is(:hover, :focus-visible) .stage-link-icon svg { rotate: 45deg; }
+.stage-link-icon { z-index: 1; transition: border-color .28s ease; }
+.stage-link-icon svg { transition: rotate .28s ease; }
+.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
+  top: clamp(24px, 2.4vw, 35px);
+  transform: translateY(0);
+  padding-right: 42px;
+}
+.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-icon { border-color: transparent; }
+.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-icon svg { rotate: 45deg; }
 @media (prefers-reduced-motion: reduce) {
   .stage-link-copy, .stage-link-icon, .stage-link-icon svg { transition: none; }
 }
@@ -752,5 +770,5 @@ textarea.ws-field {
 [data-theme="dark"] [data-stage="stage-3"] { --stage-ink: #ffd46a; }
 [data-theme="dark"] [data-stage="stage-4"] { --stage-ink: #ffae7c; }
 [data-theme="dark"] [data-stage="stage-5"], [data-theme="dark"] [data-stage="stage-6"] { --stage-ink: #ff9298; }
-.stage-ink, .group:is(:hover, :focus-visible) .directory-row-title { color: var(--stage-ink); }
-.group:is(:hover, :focus-visible) .directory-row-arrow { background: var(--stage-arrow); color: var(--stage-arrow-text, white); }
+.stage-ink, .group:is(:hover, :active, :focus-visible, [data-touch-pressed]) .directory-row-title { color: var(--stage-ink); }
+.group:is(:hover, :active, :focus-visible, [data-touch-pressed]) .directory-row-arrow { background: var(--stage-arrow); color: var(--stage-arrow-text, white); }
