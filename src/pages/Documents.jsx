@@ -1,3 +1,4 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
@@ -6,7 +7,7 @@ import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import DocumentCard from "../components/DocumentCard";
 import AiSummary from "../components/AiSummary";
-import { nav, site } from "../config/site";
+import { nav } from "../config/site";
 import { documentById, documents } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
 import { fillableIds, percent, worksheetStatus } from "../worksheets/api";
@@ -38,7 +39,7 @@ export default function Documents() {
   },[progress]);
   const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress) === filter)})).filter(group => group.items.length),[filter,progress]);
   return <div className="figma-stage-page bg-page-bg bg-constellations">
-    <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={site.heroImages.documents} subtitle="Everything you filled in, in one place."/>
+    <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Everything you filled in, in one place."/>
     <section className="stage-content pb-10 pt-14 md:pb-20 md:pt-20 lg:pt-[112px]">
       <Reveal as="h2" className="max-w-[870px] font-display text-[clamp(29px,4.2vw,62px)] font-medium leading-[1.09] tracking-[-.035em] text-ink">
         You've started <span className="text-stage-5">{stats.started} of {stats.totalCount} worksheets.</span> Keep going — every answer makes your summary sharper.

@@ -1,3 +1,4 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
@@ -5,7 +6,7 @@ import Checklist from "../components/Checklist";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import PageDownloads from "../components/PageDownloads";
-import { nav, site } from "../config/site";
+import { nav } from "../config/site";
 import { documentsByPage } from "../data/documents";
 import { getStartedChecklist } from "../data/checklists";
 
@@ -16,7 +17,7 @@ const phases = [
 ];
 export default function GetStarted() {
   return <div className="figma-stage-page bg-page-bg bg-constellations">
-    <PageHero lines={["Let's get", "started."]} accentIndex={1} color="stage-1" image={site.heroImages.getStarted} subtitle={"Six stages. One plan. Start here."} />
+    <PageHero lines={["Let's get", "started."]} accentIndex={1} color="stage-1" image={stageMetaByKey.getStarted.eventPhoto} subtitle={"Six stages. One plan. Start here."} />
     <section className="stage-content pb-14 pt-16 md:pb-20 md:pt-20 lg:pt-[112px]">
       <Reveal as="p" className="max-w-[923px] font-display text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink">This guide is built around <span className="text-stage-1">six stages</span>. You don't need to finish them in one sitting, and it's fine to come back as your thinking changes.</Reveal>
       <Reveal as="div" className="mt-16 lg:mt-[115px]" id="how-it-works"><h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">How this works</h2><p className="mt-2 text-sm text-slate lg:text-[16.56px]">Revisiting an earlier stage is normal, not a sign you're behind.</p>

@@ -17,7 +17,7 @@ export default function SupportersGrid() {
   if (site.supporters.length === 0) return null;
 
   return (
-    <section className="home-content py-14 lg:py-24">
+    <section id="supported-by" className="home-content scroll-mt-24 py-14 lg:py-24">
       <Reveal as="h2" className="mb-8 font-display text-[26px] font-bold tracking-tight text-ink lg:mb-10 lg:text-[44px]">
         Supported by
       </Reveal>

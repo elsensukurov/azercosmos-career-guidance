@@ -1,3 +1,4 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -38,7 +39,7 @@ const questions = [
 export default function Training() {
   return (
     <div data-stage="stage-4" className="figma-stage-page bg-page-bg bg-constellations">
-      <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={site.heroImages.training} subtitle={"Pick your route into work."} />
+      <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={stageMetaByKey.training.eventPhoto} subtitle={"Pick your route into work."} />
 
       <section className="stage-content py-14 md:py-16 lg:py-[115px]">
         <div>

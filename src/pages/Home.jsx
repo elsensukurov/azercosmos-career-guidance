@@ -176,24 +176,20 @@ export default function Home() {
             const c = stageClasses[s.color];
             const st = stageStats[s.key];
             const inkCls = s.darkInk ? "text-[#022d51]" : "text-white";
-            const hero = stageMetaByKey[s.key].hero;
-            const photoSrc = typeof hero === "string" ? hero : hero?.src;
+            const { src } = stageMetaByKey[s.key].eventPhoto;
             return (
               <Reveal key={s.key} delay={i * 50}>
                 <Link
                   to={s.to}
                   className={`group relative flex h-44 flex-col justify-between overflow-hidden rounded-[20px] p-4 shadow-lg transition-transform hover:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
                 >
-                  {photoSrc && (
-                    <img
-                      src={photoSrc}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      style={{ objectPosition: hero?.position }}
-                      className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
-                    />
-                  )}
+                  <img
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-[65%] object-cover opacity-30 mix-blend-luminosity transition-[opacity,scale] duration-300 group-hover:opacity-65 group-hover:mix-blend-normal group-focus-visible:opacity-65 group-focus-visible:mix-blend-normal motion-safe:group-hover:scale-105"
+                  />
                   <div className="relative z-10 flex justify-end">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/15 backdrop-blur-sm">
                       <ArrowUpRight size={16} aria-hidden="true" className="motion-safe:transition-transform group-hover:-rotate-45 group-focus-visible:-rotate-45" />

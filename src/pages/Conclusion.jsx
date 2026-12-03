@@ -1,10 +1,10 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, CloudOff, Loader2, RefreshCw, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
-import { site } from "../config/site";
 import PageDownloads from "../components/PageDownloads";
 import { documentsByPage } from "../data/documents";
 import { NoBackend, fetchPlan, savePlan } from "../worksheets/api";
@@ -262,7 +262,7 @@ export default function Conclusion() {
 
   return (
     <div className="figma-stage-page bg-page-bg bg-space-grid">
-      <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Turn it all into one plan." image={site.heroImages.conclusion} />
+      <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Turn it all into one plan." image={stageMetaByKey.conclusion.eventPhoto} />
 
       <section>
         <div className="stage-content py-12 md:py-16 lg:py-[112px]">

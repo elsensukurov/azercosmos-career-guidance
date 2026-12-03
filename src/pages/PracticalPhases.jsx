@@ -1,9 +1,10 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import { useState } from "react";
 import Checklist from "../components/Checklist";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
-import { nav, site } from "../config/site";
+import { nav } from "../config/site";
 import PageDownloads from "../components/PageDownloads";
 import { documentsByPage } from "../data/documents";
 
@@ -39,7 +40,7 @@ export default function PracticalPhases() {
   const [selectedPhase, setSelectedPhase] = useState(0);
   return (
     <div data-stage="stage-3" className="figma-stage-page bg-page-bg bg-constellations">
-      <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={site.heroImages.practicalPhases} subtitle={"Try real work for a day."} />
+      <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={stageMetaByKey.practicalPhases.eventPhoto} subtitle={"Try real work for a day."} />
 
       <section className="stage-content py-14 md:py-16 lg:py-[115px]">
         <div>

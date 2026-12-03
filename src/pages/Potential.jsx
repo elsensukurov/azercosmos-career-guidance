@@ -1,3 +1,4 @@
+import { stageMetaByKey } from "../config/stageMeta";
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -38,7 +39,7 @@ const exerciseCards = [
 export default function Potential() {
   return (
     <div className="figma-stage-page bg-page-bg">
-      <PageHero lines={["Discover your", "strengths."]} accentIndex={1} color="stage-2" image={site.heroImages.potential} subtitle={"Find what you're good at."} />
+      <PageHero lines={["Discover your", "strengths."]} accentIndex={1} color="stage-2" image={stageMetaByKey.potential.eventPhoto} subtitle={"Find what you're good at."} />
 
       <section className="figma-stage-page bg-page-bg bg-space-grid">
         <div className="mx-auto max-w-5xl px-5 pb-4 pt-14 md:px-8 md:pb-6 md:pt-16">
