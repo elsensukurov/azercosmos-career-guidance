@@ -37,12 +37,12 @@ export const site = {
   // carries about the same visual weight. `href` is optional — leave it
   // out and the logo shows without a link.
   supporters: [
-    { name: "Lab of Future", src: "/logo/supporters/lab-of-future.png", height: 42 },
-    { name: "GUHEM – Gökmen Space & Aviation Training Center", src: "/logo/supporters/guhem.png", height: 43, href: "https://www.guhem.org.tr" },
-    { name: "Mohammed Bin Rashid Space Centre", src: "/logo/supporters/mbrsc.png", height: 55, href: "https://www.mbrsc.ae" },
-    { name: "Leonardo", src: "/logo/supporters/leonardo.png", height: 36, href: "https://www.leonardo.com" },
-    { name: "JAXA", src: "/logo/supporters/jaxa.png", height: 62, href: "https://global.jaxa.jp" },
-    { name: "Israel Space Agency", src: "/logo/supporters/isa.png", height: 66, href: "https://www.gov.il/en/departments/units/most_isa1" },
+    { name: "Lab of Future", src: "/logo/supporters/lab-of-future.png", height: 50 },
+    { name: "GUHEM – Gökmen Space & Aviation Training Center", src: "/logo/supporters/guhem.png", height: 51, href: "https://www.guhem.org.tr" },
+    { name: "Mohammed Bin Rashid Space Centre", src: "/logo/supporters/mbrsc.png", height: 64, href: "https://www.mbrsc.ae" },
+    { name: "Leonardo", src: "/logo/supporters/leonardo.png", height: 42, href: "https://www.leonardo.com" },
+    { name: "JAXA", src: "/logo/supporters/jaxa.png", height: 72, href: "https://global.jaxa.jp" },
+    { name: "Israel Space Agency", src: "/logo/supporters/isa.png", height: 76, href: "https://www.gov.il/en/departments/units/most_isa1" },
   ],
 
   copyrightHolder: "Space Academy",
