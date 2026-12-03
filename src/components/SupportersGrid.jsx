@@ -9,7 +9,8 @@ function SupporterLogo({ supporter, label }) {
     <img
       src={supporter.src}
       alt={label}
-      loading="lazy"
+      fetchPriority="low"
+      decoding="async"
       className="supporter-logo w-auto max-w-full object-contain opacity-60 grayscale transition-[filter,opacity] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
       style={{ height: supporter.height }}
     />
