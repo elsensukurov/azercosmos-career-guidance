@@ -21,8 +21,14 @@ export function AuthProvider({ children }) {
   const [state, setState] = useState({ status: "loading", user: null });
 
   const load = useCallback(async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
     try {
-      const res = await fetch("/api/auth/me", { credentials: "same-origin", headers: { Accept: "application/json" } });
+      const res = await fetch("/api/auth/me", {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
       const isJson = (res.headers.get("content-type") || "").includes("application/json");
       if (!isJson && import.meta.env.DEV) return setState({ status: "ready", user: DEV_USER });
       if (res.status === 401) return goToLogin();
@@ -32,6 +38,8 @@ export function AuthProvider({ children }) {
     } catch {
       if (import.meta.env.DEV) return setState({ status: "ready", user: DEV_USER });
       setState({ status: "error", user: null });
+    } finally {
+      clearTimeout(timeout);
     }
   }, []);
 
@@ -47,7 +55,9 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  if (state.status === "loading") return <div className="min-h-screen bg-paper" aria-busy="true" />;
+  if (state.status === "loading") {
+    return <div className="grid min-h-screen place-items-center bg-paper text-sm text-slate" role="status">Checking your session…</div>;
+  }
 
   if (state.status === "error") {
     return (

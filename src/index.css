@@ -474,18 +474,32 @@ textarea.ws-field {
   .home-career-tile figcaption { font-size: clamp(8px, 1.1vw, 12px); padding: 3px 5px; }
 }
 @media (max-width: 767px) {
+  .home-hero-inner { min-height: calc(50vw + 140px); }
   .home-hero-copy { top: 16%; }
   .home-hero-headline { font-size: clamp(25px, 7.45vw, 56px); }
   .home-hero-actions { gap: 6px; margin-top: 14px; }
   .home-hero-continue, .home-hero-see-all { min-height: 44px; width: auto; max-width: 100%; padding: 5px 9px; font-size: clamp(10px, 2.8vw, 14px); }
   .home-hero-continue span { flex: none; width: 26px; height: 26px; }
   .home-hero-continue svg { width: 14px; }
-  .home-hero-art { top: 10%; width: 49%; }
+  .home-hero-art { top: 9%; width: 52%; }
   .home-globe { filter: none; }
   .home-satellite-model { filter: drop-shadow(0 4px 6px #010e22b3); }
   .home-career-tile { border-radius: 8px; }
-  .home-career-tile figure { box-shadow: none; }
-  .home-career-tile figcaption { bottom: 3px; left: 3px; max-width: calc(100% - 6px); }
+  .home-career-tile figure { overflow: visible; box-shadow: none; }
+  .home-career-tile img, .home-career-tile figure::after { border-radius: inherit; }
+  .home-career-tile figcaption {
+    inset: calc(100% + 2px) auto auto 50%;
+    translate: -50% 0;
+    max-width: none;
+    padding: 2px 4px;
+    font-size: clamp(10px, 2.55vw, 12px);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .home-career-engineer { left: 18%; top: 20%; width: 38%; height: 51%; }
+  .home-career-lab { left: 64%; top: 38%; width: 32%; height: 26%; }
+  .home-career-lawyer { left: 65%; top: 79%; width: 29%; height: 22%; }
+  .home-career-data { left: 4%; top: max(80%, calc(71% + 25px)); width: 26%; height: 20%; }
   .home-career-light { width: 4px; height: 4px; top: -2px; right: 5px; }
   .home-orbit-desktop { display: none; }
   .home-orbit-mobile { display: block; bottom: 0; height: 72px; }
