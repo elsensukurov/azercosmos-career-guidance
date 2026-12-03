@@ -15,4 +15,3 @@ export function loadChecklist(key) {
     return {};
   }
 }
-
