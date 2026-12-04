@@ -215,7 +215,7 @@ export default function HomeHero({ nextItem, stageStats }) {
         <div className="home-hero-copy">
           <RotatingHeadline active={visible} />
           <div className="home-hero-actions">
-            <Link to={next} className="home-hero-continue">
+            <Link to={next} {...touchFeedback} className="home-hero-continue touch-manipulation">
               {nextItem ? "Continue journey" : "View documents"}
               <span className="grid size-11 place-items-center rounded-full bg-stage-1 text-white">
                 <ArrowRight size={18} aria-hidden="true" />

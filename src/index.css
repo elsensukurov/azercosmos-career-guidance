@@ -335,10 +335,18 @@ textarea.ws-field {
   justify-content: center;
   min-height: 60px;
   border-radius: 999px;
-  transition: background-color .2s, translate .2s;
+  transition: background-color .2s, color .2s, translate .2s;
 }
 .home-hero-continue { justify-content: space-between; width: 236px; gap: 8px; padding: 7px 7px 7px 28px; background: white; color: #071a32; font-weight: 700; }
-.home-hero-continue:hover { background: #ebf6ff; translate: 0 -2px; }
+.home-hero-continue > span { transition: background-color .2s, color .2s; }
+.home-hero-continue {
+  @variant engaged {
+    background: var(--color-stage-1);
+    color: white;
+    > span { background: white; color: var(--color-stage-1); }
+    @media (prefers-reduced-motion: no-preference) { translate: 0 -2px; }
+  }
+}
 .home-hero-see-all { width: 171px; border: 1px solid #ffffff50; background: #ffffff12; color: white; }
 .home-hero-see-all:hover { background: #ffffff29; translate: 0 -2px; }
 .home-hero-art { position: absolute; top: 0; right: calc(4.4% - 20px); width: 628px; height: 580px; }
