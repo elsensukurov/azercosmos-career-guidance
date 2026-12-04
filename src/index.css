@@ -751,6 +751,12 @@ textarea.ws-field {
   transform: translateY(-100%);
   transition: top .28s ease, transform .28s ease;
 }
+.stage-link-card-photo .stage-link-copy {
+  top: clamp(24px, 2.4vw, 35px);
+  transform: none;
+  padding-right: 48px;
+}
+.stage-link-card-photo .stage-link-copy p { opacity: 1; }
 .stage-link-icon { z-index: 1; transition: border-color .28s ease; }
 .stage-link-icon svg { transition: rotate .28s ease; }
 .stage-link-card:not(.stage-link-card-photo):is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
