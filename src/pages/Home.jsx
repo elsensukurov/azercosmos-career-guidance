@@ -96,11 +96,12 @@ export default function Home() {
             <div>
               <Link
                 to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/documents"}
-                className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-5 font-display text-xs font-bold text-[#06213a] transition-transform hover:-translate-y-0.5"
+                {...touchFeedback}
+                className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white pr-1.5 pl-[18px] text-sm font-medium tracking-[-.01em] text-[#022d51] touch-manipulation ring-1 ring-inset ring-transparent engaged:bg-stage-1 engaged:text-white engaged:ring-white motion-safe:transition-[background-color,color,box-shadow,transform] motion-safe:engaged:-translate-y-0.5 sm:min-h-[52px] sm:pr-2 sm:pl-6 sm:text-[15px]"
               >
                 {nextItem ? "Continue worksheet" : "View documents"}
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#06213a] text-white">
-                  <ArrowRight size={14} aria-hidden="true" />
+                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#022d51] text-white group-engaged:bg-white group-engaged:text-stage-1 motion-safe:transition-colors sm:size-[38px]">
+                  <ArrowRight size={18} aria-hidden="true" />
                 </span>
               </Link>
             </div>
@@ -134,7 +135,7 @@ export default function Home() {
           {/* Workshop photo + started count */}
           <Reveal as={Link} to="/documents" delay={140} className="relative min-h-[200px] min-w-0 overflow-hidden rounded-[22px] sm:min-h-[260px] sm:rounded-[30px] border border-line bg-card shadow-lg">
             <img
-              src="/photos/potential-hero.jpg"
+              src={stageMetaByKey.training.eventPhoto.src}
               alt=""
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"

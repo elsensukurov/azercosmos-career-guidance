@@ -335,10 +335,18 @@ textarea.ws-field {
   justify-content: center;
   min-height: 60px;
   border-radius: 999px;
-  transition: background-color .2s, translate .2s;
+  transition: background-color .2s, color .2s, translate .2s;
 }
 .home-hero-continue { justify-content: space-between; width: 236px; gap: 8px; padding: 7px 7px 7px 28px; background: white; color: #071a32; font-weight: 700; }
-.home-hero-continue:hover { background: #ebf6ff; translate: 0 -2px; }
+.home-hero-continue > span { transition: background-color .2s, color .2s; }
+.home-hero-continue {
+  @variant engaged {
+    background: var(--color-stage-1);
+    color: white;
+    > span { background: white; color: var(--color-stage-1); }
+    @media (prefers-reduced-motion: no-preference) { translate: 0 -2px; }
+  }
+}
 .home-hero-see-all { width: 171px; border: 1px solid #ffffff50; background: #ffffff12; color: white; }
 .home-hero-see-all:hover { background: #ffffff29; translate: 0 -2px; }
 .home-hero-art { position: absolute; top: 0; right: calc(4.4% - 20px); width: 628px; height: 580px; }
@@ -682,24 +690,8 @@ textarea.ws-field {
 @media (min-width: 768px) {
   .figma-admin-hero { border-radius: 36px; }
   .figma-worksheet-hero-image { border-radius: 30px; }
-  .figma-worksheet-photo { min-height: 260px; }
 }
 @media (max-width: 767px) {
-  /* Figma R6 Worksheet 390: 838px hero at a 390px viewport.
-     Keep the real field editor below the hero, never scale inputs or change save logic. */
-  .figma-worksheet-hero { min-height: 838px; }
-  .figma-worksheet-hero-inner {
-    display: flex; flex-direction: column; justify-content: flex-start;
-    align-items: stretch; width: 100%; min-height: 838px;
-    gap: 22px; padding: 26px 22px 34px;
-  }
-  .figma-worksheet-hero-inner > div:first-child { width: 100%; max-width: none; }
-  .figma-worksheet-hero-image {
-    display: block; width: 100%; margin-top: auto;
-    height: 320px; min-height: 320px; flex-shrink: 0;
-    border-radius: 22px;
-  }
-  .figma-worksheet-photo { width:100%; height:100%; object-fit:cover; }
   .figma-worksheet-hero h1 { overflow-wrap: anywhere; }
   .figma-admin-layout { padding-inline: 17px; }
   .figma-admin-hero { min-height: 235px; border-radius: 28px; }
@@ -708,7 +700,6 @@ textarea.ws-field {
 }
 @media (max-width: 360px) {
   .figma-worksheet-hero-inner { padding-inline: 17px; }
-  .figma-worksheet-hero h1 { font-size: clamp(26px, 8vw, 36px); }
 }
 
 /* Stage cards keep their outer frame in place during the Figma hover state. */
@@ -762,7 +753,7 @@ textarea.ws-field {
 }
 .stage-link-icon { z-index: 1; transition: border-color .28s ease; }
 .stage-link-icon svg { transition: rotate .28s ease; }
-.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
+.stage-link-card:not(.stage-link-card-photo):is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
   top: clamp(24px, 2.4vw, 35px);
   transform: translateY(0);
   padding-right: 42px;
