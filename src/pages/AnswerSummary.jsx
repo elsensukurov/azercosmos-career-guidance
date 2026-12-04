@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -209,7 +210,7 @@ export default function AnswerSummary() {
             </h1>
             <p className="mt-6 max-w-[427px] text-[clamp(16px,1.35vw,20px)] leading-[1.5] text-white/85 xl:mt-[29px]">{subtitle} {date}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3 xl:mt-[58px]">
-              <Link to={next ? `/worksheets/${next.doc.id}` : "/documents"} className="inline-flex min-h-[50px] items-center gap-3 rounded-full bg-white py-1.5 pl-4 pr-1.5 font-display text-sm font-semibold text-[#06213a] hover:bg-white/90 xl:min-h-[60px] xl:pl-7">
+              <Link to={next ? `/worksheets/${next.doc.id}` : "/documents"} {...touchFeedback} className="continue-action inline-flex min-h-[50px] items-center gap-3 rounded-full bg-white py-1.5 pl-4 pr-1.5 font-display text-sm font-semibold text-[#06213a] xl:min-h-[60px] xl:pl-7">
                 {next ? "Continue worksheet" : "View documents"}
                 <span className="grid size-9 place-items-center rounded-full bg-stage-1 text-white xl:size-11"><ArrowRight size={17} aria-hidden="true" /></span>
               </Link>
