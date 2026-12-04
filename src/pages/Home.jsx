@@ -134,7 +134,7 @@ export default function Home() {
           {/* Workshop photo + started count */}
           <Reveal as={Link} to="/documents" delay={140} className="relative min-h-[200px] min-w-0 overflow-hidden rounded-[22px] sm:min-h-[260px] sm:rounded-[30px] border border-line bg-card shadow-lg">
             <img
-              src="/photos/potential-hero.jpg"
+              src={stageMetaByKey.training.eventPhoto.src}
               alt=""
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"

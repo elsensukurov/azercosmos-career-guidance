@@ -770,7 +770,7 @@ textarea.ws-field {
 }
 .stage-link-icon { z-index: 1; transition: border-color .28s ease; }
 .stage-link-icon svg { transition: rotate .28s ease; }
-.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
+.stage-link-card:not(.stage-link-card-photo):is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
   top: clamp(24px, 2.4vw, 35px);
   transform: translateY(0);
   padding-right: 42px;
