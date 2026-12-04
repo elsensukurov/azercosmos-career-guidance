@@ -96,11 +96,11 @@ export default function Home() {
             <div>
               <Link
                 to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/documents"}
-                className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-5 font-display text-xs font-bold text-[#06213a] transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white pr-1.5 pl-[18px] text-sm font-medium tracking-[-.01em] text-[#022d51] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 sm:min-h-[52px] sm:pr-2 sm:pl-6 sm:text-[15px]"
               >
                 {nextItem ? "Continue worksheet" : "View documents"}
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#06213a] text-white">
-                  <ArrowRight size={14} aria-hidden="true" />
+                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#022d51] text-white sm:size-[38px]">
+                  <ArrowRight size={18} aria-hidden="true" />
                 </span>
               </Link>
             </div>
