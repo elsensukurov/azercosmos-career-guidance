@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, CloudOff, Loader2 } from "lucide-react";
@@ -262,7 +263,7 @@ export default function Worksheet() {
                   </div>
                 </div>
                 {!readOnly && (
-                  <a href="#worksheet-pages" className="mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 font-display text-sm font-semibold text-ink shadow-sm hover:bg-white/90">
+                  <a href="#worksheet-pages" {...touchFeedback} className="continue-action mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 font-display text-sm font-semibold text-ink shadow-sm">
                     Continue answering
                     <span className="grid size-8 place-items-center rounded-full bg-stage-1 text-white"><ArrowRight size={16} aria-hidden="true" /></span>
                   </a>
