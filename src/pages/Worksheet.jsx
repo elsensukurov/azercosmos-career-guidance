@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Check, CloudOff, Eye, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CloudOff, Eye, Loader2 } from "lucide-react";
 import AiSummary from "../components/AiSummary";
 import { documentById } from "../data/documents";
 import { stageClasses } from "../config/colors";
@@ -18,7 +18,6 @@ import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers,
 // answers (read-only).
 // ─────────────────────────────────────────────────────────────────────────
 
-const ZOOMS = [1, 1.25, 1.5, 2];
 const SAVE_DELAY = 800;
 const RETRY_DELAY = 5000;
 
@@ -77,7 +76,7 @@ function SaveStatus({ status, error }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-        status === "error" || status === "failed" ? "text-[#9b1c1d]" : "text-slate"
+        status === "error" || status === "failed" ? "text-[#9b1c1d]" : status === "saved" ? "rounded-full bg-[#e1f4e8] px-3 py-1.5 text-[#21633e]" : "text-slate"
       }`}
       role="status"
       aria-live="polite"
@@ -101,7 +100,6 @@ export default function Worksheet() {
   const [status, setStatus] = useState(fillable ? "loading" : "read");
   const [error, setError] = useState("");
   const [student, setStudent] = useState(null);
-  const [zoom, setZoom] = useState(1);
   const [edits, setEdits] = useState(0);
   const [panelMode, setPanelMode] = useState("list");
   const [activeId, setActiveId] = useState(null);
@@ -231,36 +229,44 @@ export default function Worksheet() {
   const stageMeta = getStageMetaFromPath(doc.stagePath);
   const stageTone = stageClasses[stageMeta.color] ?? stageClasses["stage-2"];
 
+  const lightHero = ["stage-3", "stage-4"].includes(stageMeta.color);
+  const heroText = lightHero ? "text-ink" : "text-white";
+  const heroMuted = lightHero ? "text-ink/85" : "text-white/90";
+  const titleParts = docId === "03-self-perception-worksheet" ? doc.title.split(" & ") : [];
+
   return (
     <div className="figma-worksheet-page bg-page-bg bg-space-grid">
       {/* Stage-colored worksheet hero */}
-      <section className={`figma-worksheet-hero ${stageTone.bg} text-white`}>
-        <div className="figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[minmax(0,1fr)_380px] md:items-center md:px-8 md:py-10">
-          <div className="max-w-2xl">
-            <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-display text-xs font-semibold text-white hover:bg-white/25">
+      <section className={`figma-worksheet-hero ${stageTone.bg} ${heroText}`}>
+        <div className={`figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:items-center md:px-8 lg:gap-14 ${fillable ? "md:grid-cols-[minmax(0,1fr)_43%]" : "md:grid-cols-[minmax(0,1fr)_29%]"}`}>
+          <div className={fillable ? "max-w-3xl" : "max-w-xl"}>
+            <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 font-display text-xs font-semibold hover:bg-white/30">
               <ArrowLeft size={14} aria-hidden="true" />
               {back.label}
             </Link>
-            <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-              {doc.title}
+            <h1 className={`mt-3 font-display font-bold leading-[1.03] tracking-tight ${fillable ? "text-3xl lg:text-[clamp(2.5rem,4vw,4.5rem)]" : "text-3xl lg:text-4xl"}`}>
+              {titleParts.length === 2 ? <>{titleParts[0]} &amp;<span className="block font-normal">{titleParts[1]}</span></> : doc.title}
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-white/85 md:text-base">{doc.description}</p>
+            <p className={`mt-3 max-w-xl text-sm md:text-base ${heroMuted}`}>{doc.description}</p>
             {fillable && (
               <>
-                <div className="mt-4 flex flex-wrap items-center gap-4">
-                  <span className="font-display text-sm font-bold">
-                    {filled} of {sheet.fieldCount} <span className="font-normal text-white/80">answers filled in</span>
-                  </span>
-                  <div className="h-2 w-40 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Blanks filled in">
-                    <div className="h-full rounded-full bg-white transition-all duration-300" style={{ width: `${pct}%` }} />
+                <div className="mt-6 max-w-lg">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span className="font-display text-xl font-bold">
+                      {filled} of {sheet.fieldCount} <span className={`ml-1 text-sm font-normal ${heroMuted}`}>answers filled in</span>
+                    </span>
+                    <span className="font-display text-sm font-bold">{pct}%</span>
                   </div>
-                  <span className="font-display text-xs font-bold">{pct}%</span>
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/35" aria-hidden="true">
+                    <div className={`h-full rounded-full motion-safe:transition-[width] ${lightHero ? "bg-ink" : "bg-white"}`} style={{ width: `${pct}%` }} />
+                  </div>
                 </div>
-                <div className="mt-5">
-                  <a href="#worksheet-pages" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-display text-sm font-semibold text-ink shadow-sm hover:bg-white/90">
+                {!readOnly && (
+                  <a href="#worksheet-pages" className="mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 font-display text-sm font-semibold text-ink shadow-sm hover:bg-white/90">
                     Continue answering
+                    <span className="grid size-8 place-items-center rounded-full bg-stage-1 text-white"><ArrowRight size={16} aria-hidden="true" /></span>
                   </a>
-                </div>
+                )}
               </>
             )}
           </div>
@@ -269,7 +275,7 @@ export default function Worksheet() {
             <img
               src={stageMeta.hero?.src}
               alt={stageMeta.hero?.alt || ""}
-              className="figma-worksheet-photo h-[260px] w-full object-cover"
+              className={`figma-worksheet-photo w-full object-cover ${fillable ? "aspect-[1.3] md:aspect-[1.08]" : "aspect-[1.45]"}`}
               style={{ objectPosition: stageMeta.hero?.position || "center" }}
             />
           </div>
@@ -282,27 +288,21 @@ export default function Worksheet() {
           <div className="flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold text-ink">{doc.title}</span>
             {fillable && (
-              <span className="hidden text-xs font-medium text-slate sm:inline">
+              <span className="shrink-0 text-xs font-medium text-slate">
                 {filled}/{sheet.fieldCount} filled
               </span>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <SaveStatus status={status} error={error} />
-            <div className="flex items-center rounded-full border border-line bg-page-bg p-0.5" role="group" aria-label="Zoom">
-              {ZOOMS.map((z) => (
-                <button
-                  key={z}
-                  type="button"
-                  onClick={() => setZoom(z)}
-                  className={`rounded-full px-2.5 py-1 font-mono text-xs font-medium transition-colors ${
-                    zoom === z ? "bg-ink text-paper" : "text-slate hover:text-ink"
-                  }`}
-                >
-                  {Math.round(z * 100)}%
-                </button>
-              ))}
-            </div>
+            {fillable && (
+              <div className="flex items-center gap-2">
+                <div className="h-1.5 w-16 overflow-hidden rounded-full bg-page-bg sm:w-24" role="progressbar" aria-label="Answers filled in" aria-valuenow={pct} aria-valuetext={`${filled} of ${sheet.fieldCount} answers filled in (${pct}%)`}>
+                  <div className={`h-full rounded-full motion-safe:transition-[width] ${stageTone.bg}`} style={{ width: `${pct}%` }} />
+                </div>
+                <span className="text-xs font-bold tabular-nums text-ink" aria-hidden="true">{pct}%</span>
+              </div>
+            )}
           </div>
         </div>
         {student && (
@@ -317,10 +317,10 @@ export default function Worksheet() {
 
       {/* pages + Your answers side panel */}
       <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
-      <div id="worksheet-pages" className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
+      <div id="worksheet-pages" className="mx-auto max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
         <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="ws-pages min-w-0 overflow-x-auto">
-            <div className="mx-auto space-y-6" style={{ width: `calc(min(880px, 100%) * ${zoom})` }}>
+            <div className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}>
               {sheet.pages.map((page, pi) => (
                 <div
                   key={pi}
@@ -456,9 +456,7 @@ export default function Worksheet() {
               userId={student ? studentId : undefined}
               edits={edits}
               busy={["pending", "saving", "error"].includes(status)}
-              surface={`${stageTone.bg} shadow-sm`}
               color={stageMeta.color}
-              variant="band"
             />
           </div>
         )}
