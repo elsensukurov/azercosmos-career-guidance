@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, CloudOff, Eye, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CloudOff, Loader2 } from "lucide-react";
 import AiSummary from "../components/AiSummary";
 import { documentById } from "../data/documents";
 import { stageClasses } from "../config/colors";
@@ -68,8 +68,8 @@ function SaveStatus({ status, error }) {
     ready: [<Check key="i" size={14} />, "Answers save automatically"],
     error: [<CloudOff key="i" size={14} />, "Not saved yet — retrying"],
     local: [<CloudOff key="i" size={14} />, "Local preview — answers aren't saved"],
-    readonly: [<Eye key="i" size={14} />, "Read-only"],
-    read: [<Eye key="i" size={14} />, "Reading only — nothing to fill in"],
+    readonly: [null, "Read-only"],
+    read: [null, "Reading only — nothing to fill in"],
     failed: [<CloudOff key="i" size={14} />, error || "Couldn't load your answers"],
   };
   const [icon, text] = map[status] || map.ready;
@@ -283,7 +283,7 @@ export default function Worksheet() {
       </section>
 
       {/* sticky toolbar */}
-      <div className="figma-worksheet-toolbar sticky top-[62px] z-20 border-b border-line bg-paper/95 backdrop-blur">
+      <div className="figma-worksheet-toolbar sticky top-[65px] md:top-[89px] z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2.5 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold text-ink">{doc.title}</span>
@@ -295,6 +295,26 @@ export default function Worksheet() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <SaveStatus status={status} error={error} />
+            {fillable && (
+              <div className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium" role="group" aria-label="Answer view">
+                <button
+                  type="button"
+                  onClick={() => setPanelMode("list")}
+                  aria-pressed={panelMode === "list"}
+                  className={`rounded-full px-3 py-1 transition-colors ${panelMode === "list" ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}
+                >
+                  List
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPanelMode("page")}
+                  aria-pressed={panelMode === "page"}
+                  className={`rounded-full px-3 py-1 transition-colors ${panelMode === "page" ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}
+                >
+                  Page
+                </button>
+              </div>
+            )}
             {fillable && (
               <div className="flex items-center gap-2">
                 <div className="h-1.5 w-16 overflow-hidden rounded-full bg-page-bg sm:w-24" role="progressbar" aria-label="Answers filled in" aria-valuenow={pct} aria-valuetext={`${filled} of ${sheet.fieldCount} answers filled in (${pct}%)`}>
@@ -317,7 +337,7 @@ export default function Worksheet() {
 
       {/* pages + Your answers side panel */}
       <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
-      <div id="worksheet-pages" className="mx-auto max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
+      <div id="worksheet-pages" className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
         <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="ws-pages min-w-0 overflow-x-auto">
             <div className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}>
@@ -355,31 +375,13 @@ export default function Worksheet() {
             </div>
           </div>
 
-          {fillable && (
+          {fillable && panelMode === "list" && (
             <aside
               aria-label="Your answers"
-              className={`rounded-3xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-[126px] ${
-                panelMode === "page" ? "hidden" : ""
-              }`}
+              className="rounded-3xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-40"
             >
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-line">
                 <h2 className="font-display text-base font-bold text-ink">Your answers</h2>
-                <div className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium" role="group" aria-label="Answer view">
-                  <button
-                    type="button"
-                    onClick={() => setPanelMode("list")}
-                    className={`rounded-full px-3 py-1 transition-colors ${panelMode === "list" ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}
-                  >
-                    List
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPanelMode("page")}
-                    className={`rounded-full px-3 py-1 transition-colors ${panelMode === "page" ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}
-                  >
-                    Page
-                  </button>
-                </div>
               </div>
 
               <div className="mt-4 max-h-[62vh] space-y-3 overflow-y-auto pr-1">
@@ -436,18 +438,6 @@ export default function Worksheet() {
             </aside>
           )}
         </div>
-
-        {fillable && panelMode === "page" && (
-          <div className="mt-4 flex justify-end">
-            <button
-              type="button"
-              onClick={() => setPanelMode("list")}
-              className="rounded-full border border-line bg-paper px-4 py-1.5 font-display text-xs font-semibold text-ink hover:bg-card"
-            >
-              Show “Your answers” list
-            </button>
-          </div>
-        )}
 
         {["ready", "pending", "saving", "saved", "error", "readonly"].includes(status) && (
           <div className="mx-auto mt-8 max-w-4xl">
