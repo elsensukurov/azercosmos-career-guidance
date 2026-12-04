@@ -276,7 +276,7 @@ export default function Conclusion() {
           </p>
 
           <Reveal className="mt-6 overflow-hidden rounded-[32px] border border-line bg-paper shadow-lg">
-            <div className="flex flex-wrap items-end justify-between gap-4 bg-stage-6 px-7 py-6 text-white lg:px-[43px] lg:py-[38px]">
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-stage-6 px-7 py-6 text-white lg:px-[43px] lg:py-[38px]">
               <div>
                 <h3 className="font-display text-2xl font-bold leading-tight tracking-tight lg:text-[46px]">My one-page plan</h3>
                 <p className="mt-0.5 text-sm text-white/80">{studentName}</p>
@@ -286,10 +286,10 @@ export default function Conclusion() {
                   type="button"
                   onClick={downloadPlan}
                   disabled={exporting || status === "loading" || (!editable && status === "error")}
-                  className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-4 font-display text-sm font-medium text-navy shadow-sm hover:bg-white/90 disabled:opacity-65"
+                  className="inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-[18px] font-display text-sm font-medium text-navy shadow-sm hover:bg-white/90 disabled:opacity-65 sm:min-h-12 sm:gap-4 sm:pl-5 sm:text-base"
                 >
                   {exporting ? "Creating PDF…" : "Download PDF"}
-                  <span className="grid size-8 place-items-center rounded-full bg-navy text-white">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy text-white sm:size-9">
                     <ArrowRight size={16} aria-hidden="true" />
                   </span>
                 </button>

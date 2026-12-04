@@ -1,3 +1,4 @@
+import { touchFeedback } from "../interactions/touchFeedback";
 import { stageMetaByKey } from "../config/stageMeta";
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
@@ -62,7 +63,8 @@ export default function Training() {
                     <Reveal
                       key={item.title}
                       delay={i * 90}
-                      className="relative flex min-h-[240px] overflow-hidden rounded-[30px] lg:min-h-[374px]"
+                      {...touchFeedback}
+                      className="relative stage-info-card flex min-h-[240px] overflow-hidden rounded-[30px] lg:min-h-[374px]"
                     >
                       <img src={src} alt={alt || ""} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#021428]/85 to-transparent to-65%" />
@@ -78,7 +80,8 @@ export default function Training() {
                   <Reveal
                     key={item.title}
                     delay={i * 90}
-                    className={`flex min-h-[240px] rounded-[30px] border p-6 lg:min-h-[374px] lg:p-[34.56px] ${
+                    {...touchFeedback}
+                    className={`stage-info-card flex min-h-[240px] rounded-[30px] border p-6 lg:min-h-[374px] lg:p-[34.56px] ${
                       item.style === "solid"
                         ? "border-stage-4 bg-stage-4 text-[#022d51]"
                         : "border-line bg-paper text-ink"
