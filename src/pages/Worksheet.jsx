@@ -247,9 +247,15 @@ export default function Worksheet() {
       <section className={`figma-worksheet-hero ${stageTone.bg} ${heroText}`}>
         <div className={`figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:items-center md:px-8 lg:gap-14 ${fillable ? "md:grid-cols-[minmax(0,1fr)_43%]" : "md:grid-cols-[minmax(0,1fr)_29%]"}`}>
           <div className={fillable ? "max-w-3xl" : "max-w-xl"}>
-            <Link to={back.to} className="inline-flex min-h-11 items-center gap-2 text-[13px] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
-              <ArrowLeft size={14} aria-hidden="true" />
-              Back to {back.label}
+            <Link to={back.to} {...touchFeedback} className="group inline-flex min-h-11 items-center rounded-full touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2">
+              <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-semibold motion-safe:transition-colors ${
+                lightHero
+                  ? "border-ink/20 bg-white/25 group-engaged:bg-white/50"
+                  : "border-white/40 bg-navy/25 group-engaged:bg-navy/45"
+              }`}>
+                <ArrowLeft size={14} aria-hidden="true" />
+                Back to {back.label}
+              </span>
             </Link>
             <h1 className={`mt-3 font-display font-bold leading-[1.03] tracking-tight ${fillable ? "text-3xl lg:text-[clamp(2.5rem,4vw,4.5rem)]" : "text-3xl lg:text-4xl"}`}>
               {titleParts.length === 2 ? <>{titleParts[0]} &amp;<span className="block font-normal">{titleParts[1]}</span></> : doc.title}
