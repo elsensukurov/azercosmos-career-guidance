@@ -1,6 +1,6 @@
 import { touchFeedback } from "../interactions/touchFeedback";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, CloudOff, Loader2 } from "lucide-react";
 import AiSummary from "../components/AiSummary";
 import { documentById } from "../data/documents";
@@ -91,6 +91,7 @@ function SaveStatus({ status, error }) {
 
 export default function Worksheet() {
   const { docId } = useParams();
+  const { state } = useLocation();
   const [params] = useSearchParams();
   const studentId = params.get("student");
   const doc = documentById[docId];
@@ -226,7 +227,12 @@ export default function Worksheet() {
   const readOnly = !["ready", "pending", "saving", "saved", "error", "local"].includes(status);
   const filled = countFilled(answers);
   const pct = percent(filled, sheet.fieldCount);
-  const back = student ? { to: "/admin/progress", label: "Progress" } : { to: doc.stagePath, label: doc.stage };
+  let back = { to: doc.stagePath, label: doc.stage };
+  if (student) {
+    back = { to: "/admin/progress", label: "Progress" };
+  } else if (state?.fromDirectory) {
+    back = { to: "/documents", label: "Documents" };
+  }
   const stageMeta = getStageMetaFromPath(doc.stagePath);
   const stageTone = stageClasses[stageMeta.color] ?? stageClasses["stage-2"];
 
@@ -241,9 +247,9 @@ export default function Worksheet() {
       <section className={`figma-worksheet-hero ${stageTone.bg} ${heroText}`}>
         <div className={`figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:items-center md:px-8 lg:gap-14 ${fillable ? "md:grid-cols-[minmax(0,1fr)_43%]" : "md:grid-cols-[minmax(0,1fr)_29%]"}`}>
           <div className={fillable ? "max-w-3xl" : "max-w-xl"}>
-            <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 font-display text-xs font-semibold hover:bg-white/30">
+            <Link to={back.to} className="inline-flex min-h-11 items-center gap-2 text-[13px] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
               <ArrowLeft size={14} aria-hidden="true" />
-              {back.label}
+              Back to {back.label}
             </Link>
             <h1 className={`mt-3 font-display font-bold leading-[1.03] tracking-tight ${fillable ? "text-3xl lg:text-[clamp(2.5rem,4vw,4.5rem)]" : "text-3xl lg:text-4xl"}`}>
               {titleParts.length === 2 ? <>{titleParts[0]} &amp;<span className="block font-normal">{titleParts[1]}</span></> : doc.title}

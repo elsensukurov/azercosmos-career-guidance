@@ -21,6 +21,7 @@ function DirectoryRow({ doc, color, status, pct, delay }) {
     <Reveal
       as={Link}
       to={`/worksheets/${doc.id}`}
+      state={{ fromDirectory: true }}
       delay={delay}
       {...touchFeedback}
       className="group flex touch-manipulation items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-5 lg:gap-7 lg:py-4"
