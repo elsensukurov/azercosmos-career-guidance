@@ -1,6 +1,6 @@
 import { stageMetaByKey } from "../config/stageMeta";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, CloudOff, Loader2, RefreshCw, X } from "lucide-react";
+import { Check, CloudOff, Download, Loader2, RefreshCw, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -290,7 +290,7 @@ export default function Conclusion() {
                 >
                   {exporting ? "Creating PDF…" : "Download PDF"}
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy text-white sm:size-9">
-                    <ArrowRight size={16} aria-hidden="true" />
+                    <Download size={16} aria-hidden="true" />
                   </span>
                 </button>
                 <div className={status === "ready" || status === "saved" ? "sr-only" : ""}>
