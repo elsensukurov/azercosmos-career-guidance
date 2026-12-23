@@ -37,12 +37,18 @@ export const site = {
   // carries about the same visual weight. `href` is optional — leave it
   // out and the logo shows without a link.
   supporters: [
-    { name: "Lab of Future", src: "/logo/supporters/lab-of-future.png", height: 50 },
-    { name: "GUHEM – Gökmen Space & Aviation Training Center", src: "/logo/supporters/guhem.png", height: 51, href: "https://www.guhem.org.tr" },
+    { name: "Lab of Future", src: "/logo/supporters/lab-of-future.png", height: 50, href: "https://laboffuture.com/" },
+    { name: "GUHEM – Gökmen Space & Aviation Training Center", src: "/logo/supporters/guhem.png", height: 51, href: "https://guhem.org.tr/" },
     { name: "Mohammed Bin Rashid Space Centre", src: "/logo/supporters/mbrsc.png", height: 64, href: "https://www.mbrsc.ae" },
     { name: "Leonardo", src: "/logo/supporters/leonardo.png", height: 42, href: "https://www.leonardo.com" },
     { name: "JAXA", src: "/logo/supporters/jaxa.png", height: 72, href: "https://global.jaxa.jp" },
     { name: "Israel Space Agency", src: "/logo/supporters/isa.png", height: 76, href: "https://www.gov.il/en/departments/units/most_isa1" },
+    { name: "IdeiaSpace", src: "/logo/supporters/ideia.png", height: 80, href: "https://www.ideiaspace.com.br/en" },
+    { name: "NASA", src: "/logo/supporters/nasa.png", height: 74, href: "https://www.nasa.gov/" },
+    { name: "Kennedy Space Center Visitor Complex", src: "/logo/supporters/kennedy.svg", height: 60, href: "https://www.kennedyspacecenter.com/" },
+    { name: "SpaceX", src: "/logo/supporters/spacex.svg", height: 34, href: "https://www.spacex.com/" },
+    { name: "Space Camp Turkey", src: "/logo/supporters/camp.png", height: 74, href: "https://www.spacecampturkey.com/" },
+    { name: "ESBAŞ", src: "/logo/supporters/esbas.png", height: 38, href: "https://www.esbas.com.tr/" },
   ],
 
   copyrightHolder: "Space Academy",
