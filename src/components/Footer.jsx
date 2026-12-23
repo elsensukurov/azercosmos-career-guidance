@@ -1,7 +1,19 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { nav, site } from "../config/site";
 
 export default function Footer() {
+  const [copyStatus, setCopyStatus] = useState("");
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(site.contactEmail);
+      setCopyStatus("Copied!");
+    } catch {
+      setCopyStatus("Select the address above to copy it.");
+    }
+  }
+
   return (
     <footer className="relative overflow-hidden rounded-t-[30px] bg-[#011b33] text-white lg:rounded-t-[44px]">
       {/* 6-color stage accent bar */}
@@ -63,6 +75,17 @@ export default function Footer() {
                 <a href={`mailto:${site.contactEmail}`} className="hover:text-white transition-colors break-all">
                   {site.contactEmail}
                 </a>
+                <div className="mt-1 flex flex-wrap gap-x-4 text-xs">
+                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.contactEmail)}`}
+                    target="_blank" rel="noreferrer" className="py-2 underline hover:text-white">
+                    Open in Gmail
+                  </a>
+                  <button type="button" onClick={copyEmail} onBlur={() => setCopyStatus("")}
+                    className="py-2 underline hover:text-white">
+                    Copy email
+                  </button>
+                  <span className="self-center" role="status">{copyStatus}</span>
+                </div>
               </li>
               {site.legalLinks.map((l) => (
                 <li key={l.label}>
