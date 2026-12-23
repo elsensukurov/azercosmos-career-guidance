@@ -126,6 +126,7 @@ body {
 .footer-square:nth-of-type(5) { left: 93%; top: 50%; }
 .footer-square:nth-of-type(6) { left: 14%; top: 75%; }
 .supporter-viewport { overflow: clip; }
+.supporter-logo[src="/logo/supporters/ideia.png"] { background: #011b33; border-radius: 8px; }
 .supporter-track { display: flex; width: max-content; }
 .supporter-row {
   --supporter-gap: clamp(16px, 3.4vw, 64px);
