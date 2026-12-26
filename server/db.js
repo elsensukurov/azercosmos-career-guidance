@@ -34,6 +34,11 @@ const SCHEMA = `
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     last_login_at   TIMESTAMPTZ
   );
+  CREATE TABLE IF NOT EXISTS app_programme (
+    id INTEGER PRIMARY KEY CHECK(id=1),
+    revision INTEGER NOT NULL,
+    stages JSONB NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS app_profiles (
     user_id BIGINT PRIMARY KEY REFERENCES app_users(id) ON DELETE CASCADE,
     display_name TEXT NOT NULL DEFAULT '',

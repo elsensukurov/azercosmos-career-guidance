@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { nav, site } from "../config/site";
+import { nav, site, contactUrl } from "../config/site";
 
 export default function Footer() {
   return (
@@ -64,7 +64,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.contactEmail)}`}
+                  href={contactUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-white transition-colors break-all"

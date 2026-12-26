@@ -109,6 +109,8 @@ export const site = {
   },
 };
 
+export const contactUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.contactEmail)}`;
+
 // Main navigation — one entry per stage, each with its own accent color
 // token (defined in src/index.css under @theme). Reorder, rename, recolor,
 // or trim these and the navbar + homepage will follow.

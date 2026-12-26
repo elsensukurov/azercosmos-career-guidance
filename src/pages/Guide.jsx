@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import ProgrammeEditor from "../components/ProgrammeEditor";
+import { useAuth } from "../auth/AuthContext";
+import { request } from "../worksheets/api";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { nav } from "../config/site";
@@ -36,16 +40,6 @@ const iconGroups = [
   },
 ];
 
-// Add the academy's confirmed dates and duration for each stage here.
-const schedule = {
-  "/get-started": "",
-  "/potential": "",
-  "/practical-phases": "",
-  "/training": "",
-  "/documents": "",
-  "/conclusion": "",
-};
-
 const instructions = [
   ["Study the examples", "Open the Student Book in each stage. After reading a section, return to the list and select “Mark as read”. You can clear the tick if you need to revisit it."],
   ["Work through the activities", "Open the Workbook. Start with Level A where available, then continue to Level B. Use Next and Previous to move between pages of the same task."],
@@ -62,6 +56,17 @@ const title = "font-display text-3xl font-bold tracking-tight text-ink md:text-5
 const photo = stageMetaByKey.documents.eventPhoto;
 
 export default function Guide() {
+  const { user } = useAuth();
+  const [programme, setProgramme] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (user.dev) return;
+    let active = true;
+    request("/api/programme")
+      .then(data => { if (active) setProgramme(data); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [user.dev]);
   return (
     <div className="bg-page-bg bg-constellations">
       <section className="bg-space-hero text-white">
@@ -86,6 +91,8 @@ export default function Guide() {
         <section id="stages" className="scroll-mt-28">
           <h2 className={title}>Six stages of career planning</h2>
           <p className="mt-4 text-slate">Select a stage to begin. Your teacher will confirm activity dates and deadlines.</p>
+          {failed && <p role="alert">The programme could not be loaded. Refresh to try again.</p>}
+          {user.role === "admin" && programme && <ProgrammeEditor programme={programme} publish={setProgramme} />}
           <ol className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {nav.map(({ to, label, color }, index) => (
               <li key={to}>
@@ -98,7 +105,8 @@ export default function Guide() {
                     <ArrowUpRight aria-hidden="true" size={20} />
                   </div>
                   <p className="mt-4 leading-relaxed text-slate">{outcomes[to]}</p>
-                  {schedule[to] && <p className="mt-2 font-semibold">{schedule[to]}</p>}
+                  {programme?.stages?.[to]?.timing && <p className="mt-4 font-semibold [overflow-wrap:anywhere]">{programme.stages[to].timing}</p>}
+                  {programme?.stages?.[to]?.plan && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed [overflow-wrap:anywhere]">{programme.stages[to].plan}</p>}
                 </Link>
               </li>
             ))}

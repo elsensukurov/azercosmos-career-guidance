@@ -63,6 +63,8 @@ api/auth/login.js    POST  sign in, sets the session cookie
 api/auth/logout.js   POST  sign out
 api/auth/me.js       GET   who am I (checks the account is still active)
 api/admin/users.js   GET/POST/PATCH/DELETE  account management (admins only)
+api/programme.js     GET/PUT  signed-in programme view and admin publication
+api/profile.js       GET/PUT/POST  profile, reading, access history and certificates
 api/worksheets.js    GET/PUT  load and save worksheet answers, progress
 api/admin/progress.js GET   every student's progress (admins only)
 api/summary.js       GET/POST  AI summary of a student's answers (Groq)
@@ -73,9 +75,9 @@ src/pages/Admin.jsx  the admin panel
 src/auth/            checks the session in the browser, Log out
 ```
 
-The database tables (`app_users`, `app_login_failures`,
-`app_worksheet_answers`) are created automatically the first time the API
-runs. Deleting an account also deletes that student's answers.
+Database tables are created automatically at API initialisation. The programme
+is shared across accounts. Each student's personal records are linked to their
+account and removed when the account is deleted.
 
 ### Setting it up on Vercel (once)
 
@@ -117,24 +119,25 @@ npm run serve:local
 Then open http://localhost:3000. `scripts/local-server.mjs` serves the
 built site the way Vercel does (middleware, API functions, clean URLs).
 
-## Worksheets (fill in online)
+## Programme and student records
 
-The worksheets open inside the site at `/worksheets/<id>` instead of being
-downloaded. Each page is shown as an image with typing boxes and tick boxes
-placed over its blanks; answers save to the student's account as they type.
-There is no download or print button, and the PDFs themselves aren't
-published (they live in `worksheets/source/`, outside `public/`).
-
-- **Students** see "x/y filled" on every worksheet and their overall
-  progress on the Documents page.
-- **Admins** get a **Progress** tab next to Accounts (`/admin/progress`):
-  every student × every worksheet as a percentage, downloadable as CSV.
-  Clicking a percentage opens that student's worksheet read-only.
-- Documents with nothing to fill in (overviews, "at a glance" pages) open
-  read-only.
-
-Blocking downloads is a deterrent, not a lock: anyone who can view a page
-can still take a screenshot of it.
+- **Guide → Edit programme** lets administrators publish confirmed dates,
+  durations and lesson plans for the six stages. Empty fields stay hidden.
+  Every publication is visible to all students. If another admin publishes
+  first, copy your changes and refresh before editing the latest version.
+- **Student Book** contains reading material. **Workbook** groups foundation
+  worksheets and Career Choice Pass activities. Legacy page images use field
+  overlays, while the new activities use native inputs in shared/course/.
+  Saved responses count towards worksheet progress. Reading and placement
+  ticks count towards the stage activity total.
+- **My Profile → My portfolio → View** shows saved answers, including partial
+  work. Download PDF and Print produce a response sheet. Students edit their
+  answers in the Workbook. Source PDFs remain outside public/.
+- **Admin → Progress** offers a CSV and read-only worksheet review. Choose
+  **Portfolio, history & certificate** to review sign-ins, explicit sign-outs,
+  and work. After academy approval, publish a PDF of up to 2 MB for that
+  student. Withdrawal removes future access through the site. It cannot
+  recall downloaded copies.
 
 **Adding or changing a worksheet**
 
