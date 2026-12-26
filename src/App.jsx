@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+import Guide from "./pages/Guide";
 
 // Keep student navigation available even if a deployment replaces the
 // previous build's chunks while a lesson is open.
@@ -23,6 +24,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/guide" element={<Guide />} />
         <Route path="/get-started" element={<GetStarted />} />
         <Route path="/potential" element={<Potential />} />
         <Route path="/practical-phases" element={<PracticalPhases />} />
