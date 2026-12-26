@@ -9,7 +9,7 @@
 // exact input, so the model is only asked again when the answers change.
 
 import { createHash } from "node:crypto";
-import worksheets from "../shared/worksheet-fields.js";
+import worksheets from "../shared/catalogue.js";
 import context from "./worksheet-context.js";
 import { nav } from "../src/config/site.js";
 import { documentById } from "../src/data/documents.js";
@@ -47,9 +47,9 @@ export function worksheetInput(docId, answers, { withPages = false } = {}) {
   for (const f of fieldsOf(docId)) {
     const value = answers?.[f.id];
     if (f.type === "checkbox") {
-      if (value === true) items.push({ page: f.page, prompt: clip(labels[f.id] || "", 160), answer: "[ticked]" });
+      if (value === true) items.push({ page: f.page, prompt: clip(f.label || labels[f.id] || "", 160), answer: "[ticked]" });
     } else if (typeof value === "string" && value.trim()) {
-      items.push({ page: f.page, prompt: clip(labels[f.id] || "", 160), answer: clip(value, MAX_ANSWER_CHARS) });
+      items.push({ page: f.page, prompt: clip(f.label || labels[f.id] || "", 160), answer: clip(value, MAX_ANSWER_CHARS) });
     }
   }
   const out = {

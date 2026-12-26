@@ -1,8 +1,8 @@
 import { goToLogin } from "../auth/AuthContext";
 import { documentById, documents } from "../data/documents";
-import worksheets from "../../shared/worksheet-fields.js";
+import worksheets from "../../shared/catalogue.js";
 
-// ── Worksheet catalogue (generated from the PDFs) ─────────────────────────
+// ── Worksheet catalogue (existing and native) ─────────────────────────
 export { worksheets };
 export const isFillable = (id) => (worksheets[id]?.fieldCount ?? 0) > 0;
 export const fillableIds = Object.keys(worksheets).filter(isFillable);
@@ -12,7 +12,7 @@ export const fillableIds = Object.keys(worksheets).filter(isFillable);
 // works without saving.
 export class NoBackend extends Error {}
 
-async function request(path, options = {}) {
+export async function request(path, options = {}) {
   const res = await fetch(path, { credentials: "same-origin", ...options });
   const isJson = (res.headers.get("content-type") || "").includes("application/json");
   if (!isJson) throw new NoBackend("No backend available.");
@@ -92,7 +92,7 @@ export const sendChat = (messages) =>
 export const countFilled = (answers) =>
   Object.values(answers).filter((v) => v === true || (typeof v === "string" && v.trim() !== "")).length;
 
-export const percent = (filled, total) => (total ? Math.round((filled / total) * 100) : 0);
+export const percent = (filled, total) => (total ? (filled >= total ? 100 : Math.min(99, Math.round((filled / total) * 100))) : 0);
 
 export function worksheetStatus(id, progress) {
   if (!isFillable(id)) return "read";

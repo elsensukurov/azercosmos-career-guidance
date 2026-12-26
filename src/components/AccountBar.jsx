@@ -28,6 +28,7 @@ export default function AccountBar() {
           </button>
           {open && <div role="menu" className="absolute right-0 top-full mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-paper p-2 text-ink shadow-2xl">
             <div className="border-b border-line px-3 py-2"><p className="truncate font-display text-sm font-semibold">{user.name || "My account"}</p><p className="truncate text-xs text-slate">{user.email}</p></div>
+            <NavLink role="menuitem" to="/profile" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-card"><UserRound size={16}/> My Profile</NavLink>
             {user.role === "admin" && <NavLink role="menuitem" to="/admin" onClick={() => setOpen(false)} className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-card"><ShieldCheck size={16}/> Admin</NavLink>}
             <div className="mt-1 flex items-center justify-between gap-2 border-t border-line px-3 py-2"><span className="text-xs font-semibold text-slate">Appearance</span><button type="button" role="menuitem" onClick={toggle} className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs hover:bg-card">{theme === "dark" ? <Sun size={14}/> : <Moon size={14}/>} {theme === "dark" ? "Light" : "Dark"}</button></div>
             {!user.dev && <button type="button" role="menuitem" onClick={() => { setOpen(false); logout(); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-card"><LogOut size={16}/> Log out</button>}

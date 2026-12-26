@@ -210,6 +210,7 @@ export default function AdminProgress() {
                     <td className="sticky left-0 z-10 bg-paper px-4 py-3">
                       <div className="font-medium text-ink">{s.name || s.email}</div>
                       {s.name && <div className="text-xs text-slate">{s.email}</div>}
+                      <Link className="block text-xs text-stage-2 underline" to={`/profile?student=${s.id}`}>Portfolio, history &amp; certificate</Link>
                       {!s.active && <div className="text-xs text-[#9b1c1d]">Disabled</div>}
                       {sum.filled > 0 && (
                         <button
