@@ -11,10 +11,10 @@ import { NoBackend, fetchPlan, savePlan } from "../worksheets/api";
 import { downloadPlanPdf, planPdfName } from "../worksheets/planPdf";
 
 const PLAN_PROMPTS = [
-  { key: "direction", label: "What direction feels most worth exploring right now, and why?" },
-  { key: "practical", label: "What did the practical phase confirm or change about that direction?" },
-  { key: "route", label: "Which training route fits that direction and your situation best?" },
-  { key: "action", label: "What is the one concrete thing you'll do in the next month?" },
+  { key: "direction", label: "Which career path would you like to investigate further, and why?" },
+  { key: "practical", label: "How did your practical experience influence your choice?" },
+  { key: "route", label: "Which education or training route best suits your goals and circumstances?" },
+  { key: "action", label: "What specific action will you take in the next month?" },
 ];
 
 const EMPTY_PLAN = { direction: "", practical: "", route: "", action: "" };
@@ -49,7 +49,7 @@ function PlanSaveStatus({ status, error, onRetry }) {
   if (status === "local") {
     return (
       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/85" role="status">
-        <CloudOff size={14} aria-hidden="true" /> Local preview — stored in browser only
+        <CloudOff size={14} aria-hidden="true" /> Local preview (saved in this browser only)
       </span>
     );
   }
@@ -100,7 +100,7 @@ export default function Conclusion() {
       setStatus(dirty.current ? "pending" : "saved");
     } catch (err) {
       dirty.current = true;
-      setError(err.message || "Couldn't save your plan.");
+      setError(err.message || "Unable to save your plan.");
       setStatus("error");
     } finally {
       inflight.current = false;
@@ -160,7 +160,7 @@ export default function Conclusion() {
           } catch (err) {
             if (!alive) return;
             dirty.current = true;
-            setError(err.message || "Couldn't migrate your local plan.");
+            setError(err.message || "Unable to migrate your local plan.");
             setStatus("error");
           }
           if (alive) setEditable(true);
@@ -190,7 +190,7 @@ export default function Conclusion() {
           setEditable(true);
           setStatus("local");
         } else {
-          setError(err.message || "Couldn't load your plan.");
+          setError(err.message || "Unable to load your plan.");
           setStatus("error");
         }
       });
@@ -235,7 +235,7 @@ export default function Conclusion() {
       await downloadPlanPdf(studentName, PLAN_PROMPTS, snapshot);
       setPreview(snapshot);
     } catch {
-      setExportError("Couldn't create the PDF. Please try again.");
+      setExportError("Unable to create the PDF. Please try again.");
     } finally {
       setExporting(false);
     }
@@ -262,17 +262,17 @@ export default function Conclusion() {
 
   return (
     <div className="figma-stage-page bg-page-bg bg-space-grid">
-      <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Turn it all into one plan." image={stageMetaByKey.conclusion.eventPhoto} />
+      <PageHero lines={["Bring it all", "together."]} accentIndex={1} color="stage-6" subtitle="Develop a career plan based on your findings." image={stageMetaByKey.conclusion.eventPhoto} />
 
       <section>
         <div className="stage-content py-12 md:py-16 lg:py-[112px]">
           <Reveal as="p" className="max-w-[910px] font-display text-3xl font-medium leading-[1.08] tracking-tight text-ink lg:text-[62px]">
-            You don't need certainty — <span className="text-stage-6">you need a next step.</span>
+            Use your findings to identify <span className="text-stage-6">your next step.</span>
           </Reveal>
 
           <h2 className="mt-14 font-display text-2xl font-bold tracking-tight text-ink lg:mt-[106px] lg:text-[56px]">Write your one-page plan</h2>
           <p className="mt-2 text-sm text-slate">
-            Use what you collected in the earlier stages to answer these in a few sentences each.
+            Draw on your earlier work to answer each question in a few sentences.
           </p>
 
           <Reveal className="mt-6 overflow-hidden rounded-[32px] border border-line bg-paper shadow-lg">
@@ -326,16 +326,17 @@ export default function Conclusion() {
         </div>
       </section>
 
+      <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
+
       {/* Full-width stage quote band */}
       <section className="bg-stage-6 py-14 text-white md:py-16 lg:py-[112px]">
         <div className="stage-content">
           <Reveal as="blockquote" className="max-w-[920px] font-display text-2xl font-medium leading-tight tracking-tight lg:text-[53px]">
-            “Plans change, and that's expected — you can come back to any stage as new information comes in.”
+            “Review your plan as you gain experience. Revisit earlier stages when new information affects your decisions.”
           </Reveal>
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
       <StageNav next={{ to: "/", label: "Back to your overview" }} />
 
       <dialog

@@ -1,3 +1,4 @@
+import Profile from "./pages/Profile";
 import { lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/summary" element={<AnswerSummary />} />
         <Route path="/conclusion" element={<Conclusion />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/progress" element={<AdminProgress />} />
         <Route path="/worksheets/:docId" element={<Worksheet />} />

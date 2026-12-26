@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>Sign in — Career Guidance</title>
+    <title>Sign in | Career Guidance</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -592,7 +592,7 @@
           </form>
 
           <p class="help">
-            Forgot your password or don't have an account?<br />
+            Need help signing in or requesting an account?<br />
             Contact <a href="mailto:Info.SpaceAcademy@azercosmos.az">Info.SpaceAcademy@azercosmos.az</a>
           </p>
         </div>
@@ -670,14 +670,14 @@
                   location.replace(next);
                   return;
                 }
-                showError(data.error || "Couldn't sign in. Please try again.");
+                showError(data.error || "Unable to sign in. Please try again.");
                 if (r.status === 401) { password.value = ""; password.focus(); }
                 submit.disabled = false;
                 submitLabel.textContent = "Sign in";
               });
             })
             .catch(function () {
-              showError("Couldn't reach the server. Check your connection and try again.");
+              showError("Unable to reach the server. Check your connection and try again.");
               submit.disabled = false;
               submitLabel.textContent = "Sign in";
             });

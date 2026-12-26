@@ -1,3 +1,4 @@
+import CoursePages from "../components/CoursePages";
 import { touchFeedback } from "../interactions/touchFeedback";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
@@ -12,8 +13,7 @@ import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers,
 // ─────────────────────────────────────────────────────────────────────────
 // A worksheet inside the site: each page is an image of the PDF page with
 // fill-in fields placed over its blanks (positions from
-// shared/worksheet-fields.js). Answers save automatically. There is no
-// download or print — the PDFs themselves aren't published.
+// shared/worksheet-fields.js). Saved responses can be printed from the portfolio.
 //
 // Admins can open /worksheets/<id>?student=<userId> to read a student's
 // answers (read-only).
@@ -67,11 +67,11 @@ function SaveStatus({ status, error }) {
     saving: [<Loader2 key="i" size={14} className="animate-spin" />, "Saving…"],
     saved: [<Check key="i" size={14} />, "All changes saved"],
     ready: [<Check key="i" size={14} />, "Answers save automatically"],
-    error: [<CloudOff key="i" size={14} />, "Not saved yet — retrying"],
-    local: [<CloudOff key="i" size={14} />, "Local preview — answers aren't saved"],
+    error: [<CloudOff key="i" size={14} />, "Retrying save…"],
+    local: [<CloudOff key="i" size={14} />, "Local preview (responses are not saved)"],
     readonly: [null, "Read-only"],
-    read: [null, "Reading only — nothing to fill in"],
-    failed: [<CloudOff key="i" size={14} />, error || "Couldn't load your answers"],
+    read: [null, "Reading material"],
+    failed: [<CloudOff key="i" size={14} />, error || "Unable to load your answers"],
   };
   const [icon, text] = map[status] || map.ready;
   return (
@@ -228,6 +228,9 @@ export default function Worksheet() {
   const filled = countFilled(answers);
   const pct = percent(filled, sheet.fieldCount);
   let back = { to: doc.stagePath, label: doc.stage };
+  if (state?.fromBooks) {
+    back = { to: doc.stagePath + (fillable ? "?book=workbook#books" : "?book=student#books"), label: fillable ? "Workbook" : "Student Book" };
+  }
   if (student) {
     back = { to: "/admin/progress", label: "Progress" };
   } else if (state?.fromDirectory) {
@@ -308,7 +311,7 @@ export default function Worksheet() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <SaveStatus status={status} error={error} />
-            {fillable && (
+            {fillable && !sheet.course && (
               <div className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium" role="group" aria-label="Answer view">
                 <button
                   type="button"
@@ -341,16 +344,19 @@ export default function Worksheet() {
         {student && (
           <div className="bg-navy text-white">
             <p className="mx-auto max-w-7xl px-5 py-2 text-xs md:px-8">
-              Viewing the answers of <b>{student.name || student.email}</b>
-              {student.name ? ` (${student.email})` : ""} — read-only.
+              Viewing responses from <b>{student.name || student.email}</b>
+              {student.name ? ` (${student.email})` : ""} (read-only).
             </p>
           </div>
         )}
       </div>
 
       {/* pages + Your answers side panel */}
-      <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
+      <p className="ws-print-note hidden p-10 text-center">To print saved responses, open My Profile and select View in your portfolio.</p>
       <div id="worksheet-pages" className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
+        {sheet.course ? (
+          <CoursePages key={docId} sheet={sheet} answers={answers} readOnly={readOnly} update={update} />
+        ) : (
         <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="ws-pages min-w-0 overflow-x-auto">
             <div className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}>
@@ -367,7 +373,7 @@ export default function Worksheet() {
                 >
                   <img
                     src={`/worksheet-pages/${docId}/${pi + 1}.webp`}
-                    alt={`${doc.title} — page ${pi + 1} of ${sheet.pages.length}`}
+                    alt={`${doc.title}, page ${pi + 1} of ${sheet.pages.length}`}
                     draggable={false}
                     loading={pi === 0 ? "eager" : "lazy"}
                     className="pointer-events-none absolute inset-0 h-full w-full"
@@ -451,6 +457,7 @@ export default function Worksheet() {
             </aside>
           )}
         </div>
+        )}
 
         {["ready", "pending", "saving", "saved", "error", "readonly"].includes(status) && (
           <div className="mx-auto mt-8 max-w-4xl">

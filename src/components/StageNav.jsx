@@ -4,12 +4,12 @@ import { ArrowRight } from "lucide-react";
 import { stageClasses } from "../config/colors";
 
 const STAGE_META = {
-  "/potential": { color: "stage-2", img: "/images/figma/stage-2.png", desc: "Find what you're good at, what you love and how you like to work." },
-  "/practical-phases": { color: "stage-3", img: "/images/figma/stage-3.png", desc: "Try real workplaces: shadow, test and reflect." },
-  "/training": { color: "stage-4", img: "/images/figma/stage-4.png", desc: "Compare apprenticeships, studies and dual programmes." },
-  "/documents": { color: "stage-5", img: "/images/figma/stage-5.png", desc: "Track every worksheet and get an AI summary of your answers." },
-  "/conclusion": { color: "stage-6", img: "/images/figma/stage-6.png", desc: "Turn everything into a one-page plan you can act on." },
-  "/": { color: "stage-1", img: "/images/figma/hero-center.png", desc: "Come back to any stage whenever something changes." },
+  "/potential": { color: "stage-2", img: "/images/figma/stage-2.png", desc: "Identify your strengths, interests and preferred working conditions." },
+  "/practical-phases": { color: "stage-3", img: "/images/figma/stage-3.png", desc: "Explore work placements and reflect on your experience." },
+  "/training": { color: "stage-4", img: "/images/figma/stage-4.png", desc: "Compare apprenticeships, further education and dual study programmes." },
+  "/documents": { color: "stage-5", img: "/images/figma/stage-5.png", desc: "Review your progress and request an AI summary of your responses." },
+  "/conclusion": { color: "stage-6", img: "/images/figma/stage-6.png", desc: "Prepare a one-page career plan." },
+  "/": { color: "stage-1", img: "/images/figma/hero-center.png", desc: "Review your progress across all six stages." },
 };
 
 export default function StageNav({ next }) {

@@ -181,7 +181,7 @@ export default function CareerChat() {
                   Hi{firstName ? ` ${firstName}` : ""}.
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-slate">
-                  Ask about jobs, studies or any worksheet. I never see your name or email.
+                  Ask about careers, education or a worksheet. Avoid sharing personal details.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
@@ -263,7 +263,7 @@ export default function CareerChat() {
               </button>
             </div>
             <p className="mt-2 text-center text-[11px] leading-snug text-slate">
-              AI can make mistakes. Messages aren't saved on the server.
+              AI responses may contain errors. The server does not store messages.
             </p>
           </form>
           </> : (

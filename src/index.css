@@ -763,32 +763,6 @@ textarea.ws-field {
   background-size: 720px 385px;
 }
 
-.stage-link-copy {
-  position: absolute;
-  top: calc(100% - 28px);
-  inset-inline: clamp(24px, 2.4vw, 35px);
-  transform: translateY(-100%);
-  transition: top .28s ease, transform .28s ease;
-}
-.stage-link-card-photo .stage-link-copy {
-  top: clamp(24px, 2.4vw, 35px);
-  transform: none;
-  padding-right: 48px;
-}
-.stage-link-card-photo .stage-link-copy p { opacity: 1; }
-.stage-link-icon { z-index: 1; transition: border-color .28s ease; }
-.stage-link-icon svg { transition: rotate .28s ease; }
-.stage-link-card:not(.stage-link-card-photo):is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-copy {
-  top: clamp(24px, 2.4vw, 35px);
-  transform: translateY(0);
-  padding-right: 42px;
-}
-.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-icon { border-color: transparent; }
-.stage-link-card:is(:hover, :active, :focus-visible, [data-touch-pressed]) .stage-link-icon svg { rotate: 45deg; }
-@media (prefers-reduced-motion: reduce) {
-  .stage-link-copy, .stage-link-icon, .stage-link-icon svg { transition: none; }
-}
-
 [data-stage="stage-1"] { --stage-ink: #2a5aa8; --stage-arrow: #2a5aa8; }
 [data-stage="stage-2"] { --stage-ink: #006a9e; --stage-arrow: #0080c2; }
 [data-stage="stage-3"] { --stage-ink: #8a6200; --stage-arrow: #f8b500; --stage-arrow-text: #022d51; }

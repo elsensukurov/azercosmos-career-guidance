@@ -112,7 +112,7 @@ export default function Navbar() {
               );
             })}
             <div className="flex items-center justify-between gap-3 pt-4 text-xs text-slate">
-              <span className="truncate">{user?.name || user?.email || "Career Guidance"}</span>
+              <Link to="/profile" onClick={() => setOpen(false)} className="font-semibold text-ink underline">My Profile</Link>
               {!user?.dev && <button type="button" onClick={() => { setOpen(false); logout(); }} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-2 hover:bg-card"><LogOut size={16}/>Log out</button>}
             </div>
           </div>

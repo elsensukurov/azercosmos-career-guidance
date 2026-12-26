@@ -31,7 +31,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     const raw = new pg.Client({ connectionString: DB_URL });
     await raw.connect();
     await raw.query(
-      "DROP TABLE IF EXISTS app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
+      "DROP TABLE IF EXISTS app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
     );
     await raw.end();
 
@@ -140,6 +140,41 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     );
     alice = await cookieFor("alice@example.com", "alice-pass-1");
     bob = await cookieFor("bob@example.com", "bob-pass-12");
+  });
+
+  test("profile, reading, history and approved files are account-scoped", async () => {
+    const {GET,PUT,POST} = await import("../api/profile.js");
+    const path = "/api/profile";
+    const id = (await call(api.me.GET, "GET", "/api/auth/me", alice)).body.user.id;
+    const review = path + "?student=" + id;
+    assert.equal((await call(GET, "GET", path, null)).status, 401);
+    assert.equal((await call(GET, "GET", review, bob)).status, 403);
+    const data = {displayName:"Test", bio:"Əla",photo:""};
+    assert.equal((await call(PUT,"PUT",path,alice,{...data,photo:"data:image/svg+xml,test"})).status,400);
+    assert.equal((await call(PUT,"PUT",path,alice,data)).status,200);
+    for(const key of ["placement","pass-orientation","placement"]){
+      assert.equal((await call(PUT,"PUT",path,alice,{action:"mark",id:key,done:true})).status,200);
+    }
+    assert.equal((await call(PUT,"PUT",path,alice,{action:"mark",id:"pass-compare",done:true})).status,400);
+    const record = (await call(GET,"GET",review,admin)).body;
+    assert.equal(record.bio,"Əla");
+    assert.equal(record.history[0].event,"login");
+    assert.deepEqual(record.completed.sort(),["pass-orientation","placement"]);
+    assert.equal((await call(GET,"GET",path,bob)).body.bio,"");
+    const file = "%PDF-1.4 fake test file %%EOF";
+    const issue = {student:id,action:"approve",pdf:Buffer.from(file).toString("base64")};
+    assert.equal((await call(POST,"POST",path,alice,issue)).status,403);
+    assert.equal((await call(POST,"POST",path,admin,{...issue,pdf:"xxx"})).status,400);
+    assert.equal((await call(POST,"POST",path,admin,issue)).status,200);
+    const url = path+"?certificate=1";
+    assert.equal(await (await GET(req("GET",url,alice))).text(),file);
+    assert.equal((await GET(req("GET",url,bob))).status,404);
+    assert.equal((await call(POST,"POST",path,admin,{action:"revoke",student:id})).status,200);
+    assert.equal((await GET(req("GET",url,alice))).status,404);
+    const logout = await import("../api/auth/logout.js");
+    await logout.POST(req("POST","/api/auth/logout",alice));
+    assert.equal((await call(GET,"GET",review,admin)).body.history[0].event,"logout");
+    alice=await cookieFor("alice@example.com","alice-pass-1");
   });
 
   test("students cannot reach admin endpoints; signed-out requests get 401", async () => {
@@ -307,6 +342,24 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal(r.body.students.length, 2);
     const a = r.body.students.find((s) => s.email === "alice@example.com");
     assert.equal(a.progress[DOC].filled, 2);
+  });
+
+  test("multi-page workbook answers persist for the owner and are read-only for an administrator", async () => {
+    const doc = "pass-compare";
+    const answers = { "p12-self0": "Agree", "p13-best": "Building models" };
+    const id = (await call(api.me.GET, "GET", "/api/auth/me", bob)).body.user.id;
+    const saved = await call(api.worksheets.PUT, "PUT", "/api/worksheets", bob, { doc, answers });
+    assert.equal(saved.body.filled, 2);
+    const path = "/api/worksheets?doc=" + doc;
+    assert.deepEqual((await call(api.worksheets.GET, "GET", path, bob)).body.answers, answers);
+    const adminView = await call(api.worksheets.GET, "GET", path + "&user=" + id, admin);
+    assert.equal(adminView.body.readOnly, true);
+    assert.deepEqual(adminView.body.answers, answers);
+    const other = await call(api.worksheets.GET, "GET", path + "&user=" + id, alice);
+    assert.equal(other.status, 403);
+    const { progress } = (await call(api.worksheets.GET, "GET", "/api/worksheets", bob)).body;
+    assert.equal(progress[doc].filled, 2);
+    assert.equal(progress[doc].total, saved.body.total);
   });
 
   test("deleting a student also deletes their summaries", async () => {

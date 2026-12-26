@@ -10,37 +10,37 @@ import { documentsByPage } from "../data/documents";
 
 const routes = [
   {
-    title: "Apprenticeship / vocational training",
+    title: "Vocational training",
     description:
-      "Learn on the job while earning a wage, with part-time classroom study. Best if you learn by doing.",
+      "An apprenticeship combines paid work with structured study. You develop practical skills under supervision.",
     style: "solid",
   },
   {
     title: "Further or higher education",
     description:
-      "Full-time study toward a qualification. Best if your field needs a degree or you want more time to explore.",
+      "Study towards a qualification at a college or university. Check whether your chosen profession requires a specific degree.",
     style: "image",
     image: site.heroImages.documents,
   },
   {
     title: "Dual study programmes",
     description:
-      "Study and on-the-job training in parallel with one employer. A degree without stepping away from paid work.",
+      "Combine degree studies with periods of practical training at a partner organisation.",
     style: "plain",
   },
 ];
 
 const questions = [
   "What entry requirements does this route have, and do you meet them?",
-  "How long until you're earning a full wage, and does that work for you?",
-  "Is the qualification recognised by the employers you're interested in?",
-  "What does someone two years into this route wish they'd known?",
+  "When could you expect to earn a full salary? How would you cover your costs until then?",
+  "Do employers in your chosen field recognise this qualification?",
+  "What advice would a current participant give to a new applicant?",
 ];
 
 export default function Training() {
   return (
     <div data-stage="stage-4" className="figma-stage-page bg-page-bg bg-constellations">
-      <PageHero lines={["Find your", "route in."]} accentIndex={1} color="stage-4" image={stageMetaByKey.training.eventPhoto} subtitle={"Pick your route into work."} />
+      <PageHero lines={["Education", "and training."]} accentIndex={1} color="stage-4" image={stageMetaByKey.training.eventPhoto} subtitle={"Compare the qualifications and experience each option offers."} />
 
       <section className="stage-content py-14 md:py-16 lg:py-[115px]">
         <div>
@@ -48,7 +48,7 @@ export default function Training() {
             as="p"
             className="max-w-[923px] text-[clamp(28px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
           >
-            There's usually <span className="stage-ink">more than one route in</span>. Compare how people actually got into the field you like.
+            Many professions offer <span className="stage-ink">several entry routes</span>. Explore how professionals in your chosen field began their careers.
           </Reveal>
 
           <Reveal as="div" id="routes" className="mt-16 lg:mt-[115px]">
@@ -106,15 +106,16 @@ export default function Training() {
         </div>
       </section>
 
+      <PageDownloads items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
+
       <section className="stage-quote bg-stage-4 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
-            “Reach out to one person who's already on a route you're considering. A 15-minute conversation usually tells you more than an hour of reading.”
+            “Ask a student or apprentice about the demands of their programme and how they balance study with practical experience.”
           </Reveal>
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
       <StageNav next={{ to: nav[4].to, label: nav[4].label }} />
     </div>
   );

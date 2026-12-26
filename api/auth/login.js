@@ -51,5 +51,6 @@ export const POST = handle(async (request) => {
   );
 
   const token = await signSession(updated);
+  await db.query("INSERT INTO app_access_events(user_id,event) VALUES ($1,'login')", [user.id]);
   return json({ user: publicUser(updated) }, 200, { "Set-Cookie": sessionCookie(token, request) });
 });
