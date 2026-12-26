@@ -42,13 +42,17 @@ export const GET = handle(async (request) => {
 export const PUT = handle(async (request) => {
   const { user: me } = await requireUser(request);
   const body = await readJson(request, 32 * 1024);
-  const plan = cleanPlan(body.plan);
+  if (body?.patch !== undefined && body.owner !== Number(me.id)) throw new HttpError(403, "Wrong account.");
+  const plan = cleanPlan(body?.patch ?? body?.plan);
+  if (body?.patch) {
+    for (const key of Object.keys(plan)) if (!Object.hasOwn(body.patch,key)) delete plan[key];
+  }
   const db = await getDb();
   const { rows: [row] } = await db.query(
     `INSERT INTO app_career_plans (user_id, plan, updated_at)
      VALUES ($1, $2, now())
      ON CONFLICT (user_id) DO UPDATE
-       SET plan = EXCLUDED.plan, updated_at = now()
+       SET plan = app_career_plans.plan || EXCLUDED.plan, updated_at = now()
      RETURNING plan, updated_at`,
     [me.id, JSON.stringify(plan)],
   );

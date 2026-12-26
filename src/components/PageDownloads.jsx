@@ -31,7 +31,7 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
         <Reveal className="mt-12 grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:mt-[106px]">
           <div className="flex flex-col justify-between rounded-[30px] border border-line bg-paper p-6 shadow-sm lg:min-h-[340px] lg:p-[34px]">
             <div>
-              <h2 className="font-display text-base font-semibold text-ink">Your progress</h2>
+              <h2 className="font-display text-base font-semibold text-ink">{overallProgress?"All worksheet fields":"Worksheet fields in this stage"}</h2>
               <p className="mt-2 font-display text-5xl font-bold tracking-tight text-ink lg:text-[80px]">
                 {progress || !ids.length ? <>{pct}<span className="text-[.42em]">%</span></> : "—"}
               </p>

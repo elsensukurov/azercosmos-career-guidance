@@ -1,27 +1,13 @@
-import { useEffect, useState } from "react";
+import useNotes from "../worksheets/useNotes";
 import { Check } from "lucide-react";
-import { useAuth } from "../auth/AuthContext";
-import { checklistKey, loadChecklist } from "../data/checklists";
 
 export default function Checklist({ items, stage = "get-started", color = "stage-1" }) {
-  const { user } = useAuth();
-  const key = checklistKey(user?.id, stage);
-  const [checked, setChecked] = useState(() => loadChecklist(key));
-
-  useEffect(() => {
-    setChecked(loadChecklist(key));
-  }, [key]);
-
-  const toggle = (index) => {
-    const next = { ...checked, [index]: !checked[index] };
-    setChecked(next);
-    try { window.localStorage.setItem(key, JSON.stringify(next)); } catch { /* Private browsing */ }
-  };
-
+  const [checked,update,message]=useNotes(stage);
+  const toggle=index=>update(index,!checked[index]);
   const selectedClass = color === "stage-3" ? "peer-checked:border-stage-3 peer-checked:bg-stage-3 peer-checked:text-[#022d51]" : "peer-checked:border-stage-1 peer-checked:bg-stage-1 peer-checked:text-white";
 
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <><ul className="divide-y divide-line border-y border-line">
       {items.map((item, i) => (
         <li key={`${i}-${item}`}>
           <label className="flex min-h-[76px] cursor-pointer items-center justify-between gap-4 py-4 lg:min-h-[117px] lg:py-[26px]">
@@ -38,6 +24,6 @@ export default function Checklist({ items, stage = "get-started", color = "stage
           </label>
         </li>
       ))}
-    </ul>
+    </ul><p role="status" className="text-xs text-slate mt-2">{message}</p></>
   );
 }

@@ -31,7 +31,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     const raw = new pg.Client({ connectionString: DB_URL });
     await raw.connect();
     await raw.query(
-      "DROP TABLE IF EXISTS app_programme, app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
+      "DROP TABLE IF EXISTS app_reviews, app_classes, app_learning, app_programme, app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
     );
     await raw.end();
 
@@ -161,6 +161,43 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     stages["/potential"] = { timing: "", plan: "" };
     assert.equal((await call(PUT, "PUT", path, admin, body)).body.revision, 2);
     assert.equal((await call(PUT, "PUT", path, admin, body)).status, 409);
+  });
+
+  test("private notes, field patches and mentor approvals respect ownership and revisions",async()=>{
+    const a=await import("../api/worksheets.js");
+    const path="/api/worksheets?learning=1";
+    const owner=(await call(api.me.GET,"GET","/api/auth/me",alice)).body.user.id;
+    const note={owner,topic:"potential",patch:{0:"Private note"}};
+    assert.equal((await call(a.PUT,"PUT",path,bob,note)).status,403);
+    assert.equal((await call(a.PUT,"PUT",path,alice,note)).status,200);
+    assert.equal((await call(a.GET,"GET",path,alice)).body.potential[0],"Private note");
+    assert.equal((await call(a.GET,"GET",path,bob)).body.potential,undefined);
+    assert.equal((await call(a.PUT,"PUT",path,alice,{owner,topic:"page:pass-roadmap",patch:{index:10}})).status,200);
+    const doc="pass-personal-record";
+    const put=(cookie,patch)=>call(api.worksheets.PUT,"PUT","/api/worksheets",cookie,{owner,doc,patch});
+    const read=async()=> (await call(api.worksheets.GET,"GET","/api/worksheets?doc="+doc,alice)).body;
+    const action=(data,cookie=admin)=>call(a.POST,"POST",path,cookie,{student:owner,doc,...data});
+    assert.equal((await put(bob,{"p5-school":"Other"})).status,403);
+    assert.equal((await put(alice,{"p5-school":"Test"})).status,200);
+    await put(alice,{"p5-goal":"Career"});
+    const first=await read();
+    assert.equal(first.filled,2);
+    const review={action:"review",version:first.updatedAt,decision:"revise",feedback:"Add evidence"};
+    assert.equal((await action(review,bob)).status,403);
+    assert.equal((await action({action:"class",value:"Group A"})).status,200);
+    assert.equal((await action({action:"deadline",value:"2020-02-30"})).status,400);
+    assert.equal((await action({action:"deadline",value:"2020-02-20"})).body.review.overdue,true);
+    assert.equal((await action(review)).body.review.decision,"revise");
+    assert.equal((await read()).review.feedback,"Add evidence");
+    await put(alice,{"p5-goal":"Changed"});
+    const changed=await read();
+    assert.equal(changed.review.decision,"updated");
+    assert.equal((await action(review)).status,409);
+    assert.equal((await action({...review,decision:"approved",version:changed.updatedAt})).body.review.decision,"approved");
+    assert.equal((await read()).review.overdue,false);
+    const dbPool=await db.getDb();
+    await dbPool.query("DELETE FROM app_worksheet_answers WHERE user_id=$1 AND doc_id=$2",[owner,doc]);
+    await dbPool.query("DELETE FROM app_reviews WHERE user_id=$1",[owner]);
   });
 
   test("profile, reading, history and approved files are account-scoped", async () => {
@@ -523,6 +560,12 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal(adminRead.status, 200);
     assert.equal(adminRead.body.readOnly, true);
     assert.equal(adminRead.body.plan.direction, "Satellite systems");
+
+    const patch = { action: "Apply in July" };
+    assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", carol, {owner:bobId,patch})).status,403);
+    const merged = await call(api.plan.PUT, "PUT", "/api/plan", bob, {owner:bobId,patch});
+    assert.equal(merged.body.plan.direction, "Satellite systems");
+    assert.equal(merged.body.plan.action, patch.action);
 
     // Invalid plan payload rejected with 400
     assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", bob, { plan: "bad" })).status, 400);

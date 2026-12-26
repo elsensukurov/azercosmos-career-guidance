@@ -1,5 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
-import { Suspense, useLayoutEffect } from "react";
+import { startSync } from "../worksheets/sync";
+import { useAuth } from "../auth/AuthContext";
+import { Suspense, useEffect, useLayoutEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import AccountBar from "./AccountBar";
@@ -19,6 +21,8 @@ function RouteContent() {
 }
 
 export default function Layout() {
+  const {user}=useAuth();
+  useEffect(()=>user.dev ? undefined : startSync(user.id),[user.id,user.dev]);
   const { pathname } = useLocation();
 
   return (

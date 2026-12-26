@@ -1,5 +1,6 @@
+import { pending, stageEdit, flush, keep, local } from "../worksheets/sync";
 import { stageMetaByKey } from "../config/stageMeta";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, CloudOff, Download, Loader2, RefreshCw, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import PageHero from "../components/PageHero";
@@ -7,7 +8,7 @@ import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import PageDownloads from "../components/PageDownloads";
 import { documentsByPage } from "../data/documents";
-import { NoBackend, fetchPlan, savePlan } from "../worksheets/api";
+import { NoBackend, fetchPlan } from "../worksheets/api";
 import { downloadPlanPdf, planPdfName } from "../worksheets/planPdf";
 
 const PLAN_PROMPTS = [
@@ -18,7 +19,7 @@ const PLAN_PROMPTS = [
 ];
 
 const EMPTY_PLAN = { direction: "", practical: "", route: "", action: "" };
-const SAVE_DELAY = 800;
+
 
 function hasContent(plan) {
   return PLAN_PROMPTS.some((p) => typeof plan?.[p.key] === "string" && plan[p.key].trim() !== "");
@@ -79,147 +80,53 @@ export default function Conclusion() {
   const previewDialog = useRef(null);
 
   const planRef = useRef(EMPTY_PLAN);
-  const dirty = useRef(false);
-  const inflight = useRef(false);
-  const queued = useRef(false);
-  const timer = useRef(null);
-  const canSave = useRef(false);
-
-  const flush = useCallback(async () => {
-    if (!dirty.current || !canSave.current) return;
-    if (inflight.current) {
-      queued.current = true;
-      return;
-    }
-    inflight.current = true;
-    dirty.current = false;
-    setStatus("saving");
-    setError("");
-    try {
-      await savePlan(planRef.current);
-      setStatus(dirty.current ? "pending" : "saved");
-    } catch (err) {
-      dirty.current = true;
-      setError(err.message || "Unable to save your plan.");
-      setStatus("error");
-    } finally {
-      inflight.current = false;
-      if (queued.current) {
-        queued.current = false;
-        flush();
-      }
-    }
-  }, []);
-
   useEffect(() => {
     let alive = true;
-    clearTimeout(timer.current);
-    dirty.current = false;
-    canSave.current = false;
-    setEditable(false);
-    setStatus("loading");
-    setError("");
-
-    let localDraft = null;
-    try {
-      const raw = localStorage.getItem(storeKey);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object" && hasContent(parsed)) {
-          localDraft = {
-            direction: String(parsed.direction || ""),
-            practical: String(parsed.practical || ""),
-            route: String(parsed.route || ""),
-            action: String(parsed.action || ""),
-          };
-        }
-      }
-    } catch {
-      // ignore invalid localStorage
+    const owner = user.id;
+    const draft = pending(owner, "plan");
+    const legacy = local(storeKey);
+    const leave = () => flush(owner, "plan");
+    function onSync({detail}) {
+      if (!alive || detail.owner !== owner || detail.topic !== "plan") return;
+      setStatus(detail.status);
+      if (detail.status === "saved") keep(storeKey, null);
+      setError(detail.status === "volatile" ? "Keep this page open until saved." :
+        detail.status === "error" ? "Waiting to sync. Changes are on this device." : "");
     }
-
-    fetchPlan()
-      .then(async (data) => {
-        if (!alive) return;
-        const serverPlan = { ...EMPTY_PLAN, ...(data.plan || {}) };
-        canSave.current = !data.readOnly;
-
-        // Safe one-time migration: only migrate localStorage if server has no saved plan yet.
-        if (!data.updatedAt && !hasContent(serverPlan) && localDraft && canSave.current) {
-          planRef.current = localDraft;
-          setPlan(localDraft);
-          try {
-            await savePlan(localDraft);
-            if (!alive) return;
-            try {
-              localStorage.removeItem(storeKey);
-            } catch {
-              // ignore
-            }
-            setStatus("saved");
-          } catch (err) {
-            if (!alive) return;
-            dirty.current = true;
-            setError(err.message || "Unable to migrate your local plan.");
-            setStatus("error");
-          }
-          if (alive) setEditable(true);
-          return;
-        }
-
-        // Server already has authoritative data (or no local draft): clear legacy key.
-        if (localDraft && (data.updatedAt || hasContent(serverPlan))) {
-          try {
-            localStorage.removeItem(storeKey);
-          } catch {
-            // ignore
-          }
-        }
-
-        planRef.current = serverPlan;
-        setPlan(serverPlan);
-        setEditable(!data.readOnly);
-        setStatus("ready");
-      })
-      .catch((err) => {
-        if (!alive) return;
-        if (err instanceof NoBackend) {
-          const fallback = localDraft || EMPTY_PLAN;
-          planRef.current = fallback;
-          setPlan(fallback);
-          setEditable(true);
-          setStatus("local");
-        } else {
-          setError(err.message || "Unable to load your plan.");
-          setStatus("error");
-        }
-      });
-
+    setStatus("loading");
+    setEditable(false);
+    setError("");
+    fetchPlan().then(data => {
+      if (!alive) return;
+      const migrate = !data.readOnly && !data.updatedAt && !draft && hasContent(legacy);
+      const next = {...EMPTY_PLAN, ...(migrate ? legacy : data.plan), ...draft?.patch, ...pending(owner,"plan")?.patch};
+      planRef.current = next;
+      setPlan(next);
+      setEditable(!data.readOnly);
+      setStatus(pending(owner,"plan") ? "pending" : "ready");
+      if (migrate) stageEdit(owner, "plan", next);
+      else if (data.updatedAt) keep(storeKey, null);
+    }).catch(err => {
+      if (!alive) return;
+      if (err instanceof NoBackend && user.dev) {
+        planRef.current = {...EMPTY_PLAN, ...legacy};
+        setPlan(planRef.current);
+        setEditable(true);
+        setStatus("local");
+      } else {
+        setError(err.message);
+        setStatus("failed");
+      }
+    });
+    window.addEventListener("learning-sync",onSync);
+    window.addEventListener("pagehide",leave);
     return () => {
       alive = false;
-    };
-  }, [storeKey, loadAttempt]);
-
-  useEffect(() => {
-    const leave = () => {
-      if (dirty.current && canSave.current && !inflight.current) {
-        dirty.current = false;
-        savePlan(planRef.current, { keepalive: true }).catch(() => {});
-      } else if (dirty.current && inflight.current) {
-        queued.current = true;
-      }
-    };
-    const onVisibility = () => document.visibilityState === "hidden" && leave();
-    window.addEventListener("pagehide", leave);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      clearTimeout(timer.current);
+      window.removeEventListener("learning-sync",onSync);
+      window.removeEventListener("pagehide",leave);
       leave();
-      window.removeEventListener("pagehide", leave);
-      document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
-
+  }, [storeKey, user.id, user.dev, loadAttempt]);
 
   const studentName = user?.name || user?.email || "Student";
 
@@ -253,11 +160,7 @@ export default function Conclusion() {
       }
       return;
     }
-    if (!canSave.current) return;
-    dirty.current = true;
-    setStatus("pending");
-    clearTimeout(timer.current);
-    timer.current = setTimeout(flush, SAVE_DELAY);
+    if (editable) stageEdit(user.id, "plan", {[key]:value});
   };
 
   return (
@@ -285,7 +188,7 @@ export default function Conclusion() {
                 <button
                   type="button"
                   onClick={downloadPlan}
-                  disabled={exporting || status === "loading" || (!editable && status === "error")}
+                  disabled={exporting || !editable}
                   className="inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-[18px] font-display text-sm font-medium text-navy shadow-sm hover:bg-white/90 disabled:opacity-65 sm:min-h-12 sm:gap-4 sm:pl-5 sm:text-base"
                 >
                   {exporting ? "Creating PDF…" : "Download PDF"}
@@ -297,7 +200,7 @@ export default function Conclusion() {
                   <PlanSaveStatus
                     status={status}
                     error={error}
-                    onRetry={() => editable ? flush() : setLoadAttempt((attempt) => attempt + 1)}
+                    onRetry={() => editable ? flush(user.id, "plan") : setLoadAttempt((attempt) => attempt + 1)}
                   />
                 </div>
                 {exportError && <p role="alert" className="text-sm">{exportError}</p>}

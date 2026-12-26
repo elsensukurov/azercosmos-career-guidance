@@ -1,14 +1,30 @@
 import CoursePages from "../components/CoursePages";
 import { touchFeedback } from "../interactions/touchFeedback";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
+import { request } from "../worksheets/api";
+import { stageEdit, pending, flush, local, keep } from "../worksheets/sync";
+import { Review } from "../components/Review";
+import { useEffect, useRef, useState } from "react";
+import {
+  Link,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, CloudOff, Loader2 } from "lucide-react";
 import AiSummary from "../components/AiSummary";
 import { documentById } from "../data/documents";
 import { stageClasses } from "../config/colors";
 import { getStageMetaFromPath } from "../config/stageMeta";
 import worksheetLabels from "../../shared/worksheet-labels.js";
-import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers, worksheets } from "../worksheets/api";
+import {
+  NoBackend,
+  countFilled,
+  fetchAnswers,
+  isFillable,
+  percent,
+  worksheets,
+} from "../worksheets/api";
 
 // ─────────────────────────────────────────────────────────────────────────
 // A worksheet inside the site: each page is an image of the PDF page with
@@ -18,9 +34,6 @@ import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers,
 // Admins can open /worksheets/<id>?student=<userId> to read a student's
 // answers (read-only).
 // ─────────────────────────────────────────────────────────────────────────
-
-const SAVE_DELAY = 800;
-const RETRY_DELAY = 5000;
 
 function Field({ field, value, onChange, readOnly, label }) {
   const style = {
@@ -43,7 +56,13 @@ function Field({ field, value, onChange, readOnly, label }) {
         className={`ws-field ws-check absolute flex items-center justify-center ${checked ? "is-filled" : ""}`}
         style={style}
       >
-        {checked && <Check strokeWidth={3} className="h-[85%] w-[85%]" aria-hidden="true" />}
+        {checked && (
+          <Check
+            strokeWidth={3}
+            className="h-[85%] w-[85%]"
+            aria-hidden="true"
+          />
+        )}
       </button>
     );
   }
@@ -57,27 +76,54 @@ function Field({ field, value, onChange, readOnly, label }) {
     className: `ws-field absolute ${value ? "is-filled" : ""}`,
     style,
   };
-  return field.type === "textarea" ? <textarea {...props} /> : <input type="text" autoComplete="off" {...props} />;
+  return field.type === "textarea" ? (
+    <textarea {...props} />
+  ) : (
+    <input type="text" autoComplete="off" {...props} />
+  );
 }
 
 function SaveStatus({ status, error }) {
   const map = {
-    loading: [<Loader2 key="i" size={14} className="animate-spin" />, "Loading…"],
-    pending: [<Loader2 key="i" size={14} className="animate-spin" />, "Saving…"],
+    loading: [
+      <Loader2 key="i" size={14} className="animate-spin" />,
+      "Loading…",
+    ],
+    pending: [
+      <Loader2 key="i" size={14} className="animate-spin" />,
+      "Saving…",
+    ],
     saving: [<Loader2 key="i" size={14} className="animate-spin" />, "Saving…"],
     saved: [<Check key="i" size={14} />, "All changes saved"],
     ready: [<Check key="i" size={14} />, "Answers save automatically"],
-    error: [<CloudOff key="i" size={14} />, "Retrying save…"],
-    local: [<CloudOff key="i" size={14} />, "Local preview (responses are not saved)"],
+    error: [
+      <CloudOff key="i" size={14} />,
+      "Saved on device · waiting to sync",
+    ],
+    volatile: [
+      <CloudOff key="i" size={14} />,
+      "Keep this page open until saved",
+    ],
+    local: [
+      <CloudOff key="i" size={14} />,
+      "Local preview (responses are not saved)",
+    ],
     readonly: [null, "Read-only"],
     read: [null, "Reading material"],
-    failed: [<CloudOff key="i" size={14} />, error || "Unable to load your answers"],
+    failed: [
+      <CloudOff key="i" size={14} />,
+      error || "Unable to load your answers",
+    ],
   };
   const [icon, text] = map[status] || map.ready;
   return (
     <span
       className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-        status === "error" || status === "failed" ? "text-[#9b1c1d]" : status === "saved" ? "rounded-full bg-[#e1f4e8] px-3 py-1.5 text-[#21633e]" : "text-slate"
+        status === "error" || status === "failed"
+          ? "text-[#9b1c1d]"
+          : status === "saved"
+            ? "rounded-full bg-[#e1f4e8] px-3 py-1.5 text-[#21633e]"
+            : "text-slate"
       }`}
       role="status"
       aria-live="polite"
@@ -107,180 +153,260 @@ export default function Worksheet() {
   const [activeId, setActiveId] = useState(null);
 
   const answersRef = useRef({});
-  const dirty = useRef(false);
-  const inflight = useRef(false);
-  const queued = useRef(false);
-  const timer = useRef(null);
-  const canSave = useRef(false);
-
-  // ── load ───────────────────────────────────────────────────────────────
+  const { user } = useAuth();
+  const owner = user.id;
+  const topic = "doc:" + docId;
+  const [record, setRecord] = useState(null);
+  const positionKey =
+    "azc-page:" + owner + ":" + docId + (studentId ? ":" + studentId : "");
+  const [page, setPage] = useState(() => local(positionKey, 0));
+  const moved = useRef(false);
+  function remember(index) {
+    moved.current = true;
+    keep(positionKey, index);
+    setPage(index);
+    if (!studentId && !user.dev) stageEdit(owner, "page:" + docId, { index });
+  }
   useEffect(() => {
     let alive = true;
-    clearTimeout(timer.current);
-    dirty.current = false;
-    canSave.current = false;
-    answersRef.current = {};
-    setAnswers({});
-    setStudent(null);
-    setEdits(0);
+    if (!doc || !sheet) return;
+    if (!studentId && !user.dev) {
+      if (!pending(owner, "page:" + docId))
+        request("/api/worksheets?learning=1")
+          .then((data) => {
+            const index = data["page:" + docId]?.index;
+            if (alive && index != null && !moved.current) {
+              keep(positionKey, index);
+              setPage(index);
+            }
+          })
+          .catch(() => {});
+    }
     if (!fillable) {
       setStatus("read");
-      return;
+      return () => {
+        alive = false;
+      };
     }
+    let loaded = false;
+    const onSync = ({ detail: d }) => {
+      if (
+        !alive ||
+        !loaded ||
+        studentId ||
+        d.owner !== owner ||
+        d.topic !== topic
+      )
+        return;
+      setStatus(d.status);
+      if (d.status === "error") setError(d.detail);
+      if (d.status === "saved")
+        setRecord((old) => ({
+          ...old,
+          updatedAt: d.detail.updatedAt,
+          review:
+            old?.review?.decision && old.updatedAt !== d.detail.updatedAt
+              ? { ...old.review, decision: "updated" }
+              : old?.review,
+        }));
+    };
+    window.addEventListener("learning-sync", onSync);
+    const leave = () => {
+      if (!studentId) flush(owner, topic);
+    };
+    window.addEventListener("pagehide", leave);
+    const draft = studentId ? null : pending(owner, topic);
     setStatus("loading");
     fetchAnswers(docId, studentId)
       .then((data) => {
         if (!alive) return;
-        answersRef.current = data.answers;
-        setAnswers(data.answers);
+        const next = {
+          ...data.answers,
+          ...draft?.patch,
+          ...(!studentId && pending(owner, topic)?.patch),
+        };
+        answersRef.current = next;
+        setAnswers(next);
+        loaded = true;
         setStudent(data.student);
-        canSave.current = !data.readOnly;
-        setStatus(data.readOnly ? "readonly" : "ready");
+        setRecord(data);
+        setStatus(
+          data.readOnly
+            ? "readonly"
+            : pending(owner, topic)
+              ? "pending"
+              : "ready",
+        );
       })
       .catch((err) => {
         if (!alive) return;
-        if (err instanceof NoBackend) {
-          setStatus("local");
-        } else {
+        if (err instanceof NoBackend && user.dev) setStatus("local");
+        else {
           setError(err.message);
           setStatus("failed");
         }
       });
     return () => {
       alive = false;
-    };
-  }, [docId, studentId, fillable]);
-
-  // ── save ───────────────────────────────────────────────────────────────
-  const flush = useCallback(async () => {
-    if (!dirty.current || !canSave.current) return;
-    if (inflight.current) {
-      queued.current = true;
-      return;
-    }
-    inflight.current = true;
-    dirty.current = false;
-    setStatus("saving");
-    try {
-      await saveAnswers(docId, answersRef.current);
-      setStatus(dirty.current ? "pending" : "saved");
-    } catch (err) {
-      dirty.current = true;
-      setError(err.message);
-      setStatus("error");
-      clearTimeout(timer.current);
-      timer.current = setTimeout(flush, RETRY_DELAY);
-    } finally {
-      inflight.current = false;
-      if (queued.current) {
-        queued.current = false;
-        flush();
-      }
-    }
-  }, [docId]);
-
-  const update = useCallback(
-    (id, value) => {
-      const next = { ...answersRef.current, [id]: value };
-      answersRef.current = next;
-      setAnswers(next);
-      if (!canSave.current) return;
-      setEdits((n) => n + 1);
-      dirty.current = true;
-      setStatus("pending");
-      clearTimeout(timer.current);
-      timer.current = setTimeout(flush, SAVE_DELAY);
-    },
-    [flush],
-  );
-
-  // Save straight away when leaving the page or switching tabs.
-  useEffect(() => {
-    const leave = () => {
-      if (dirty.current && canSave.current) {
-        dirty.current = false;
-        saveAnswers(docId, answersRef.current, { keepalive: true }).catch(() => {});
-      }
-    };
-    const onVisibility = () => document.visibilityState === "hidden" && leave();
-    window.addEventListener("pagehide", leave);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      clearTimeout(timer.current);
-      leave();
+      window.removeEventListener("learning-sync", onSync);
       window.removeEventListener("pagehide", leave);
-      document.removeEventListener("visibilitychange", onVisibility);
+      leave();
     };
-  }, [docId]);
-
+  }, [
+    docId,
+    studentId,
+    owner,
+    topic,
+    fillable,
+    user.dev,
+    positionKey,
+    doc,
+    sheet,
+  ]);
+  function update(id, value) {
+    if (studentId) return;
+    const next = { ...answersRef.current, [id]: value };
+    answersRef.current = next;
+    setAnswers(next);
+    setEdits((n) => n + 1);
+    if (!user.dev) stageEdit(owner, topic, { [id]: value });
+  }
+  const loading = status === "loading";
+  useEffect(() => {
+    if (!sheet || sheet.course || !page || loading || moved.current) return;
+    const node = document.getElementById("legacy-" + page);
+    if (node) node.scrollIntoView({ block: "start" });
+  }, [sheet, page, loading]);
   if (!doc || !sheet) {
     return (
       <section className="mx-auto max-w-3xl px-5 py-20 text-center md:px-8">
-        <h1 className="font-display text-2xl font-bold text-ink">Worksheet not found</h1>
-        <Link to="/documents" className="mt-4 inline-block text-stage-2 underline">
+        <h1 className="font-display text-2xl font-bold text-ink">
+          Worksheet not found
+        </h1>
+        <Link
+          to="/documents"
+          className="mt-4 inline-block text-stage-2 underline"
+        >
           See all documents
         </Link>
       </section>
     );
   }
 
-  const readOnly = !["ready", "pending", "saving", "saved", "error", "local"].includes(status);
+  const readOnly = ![
+    "ready",
+    "pending",
+    "saving",
+    "saved",
+    "error",
+    "volatile",
+    "local",
+  ].includes(status);
   const filled = countFilled(answers);
   const pct = percent(filled, sheet.fieldCount);
   let back = { to: doc.stagePath, label: doc.stage };
-  if (state?.fromBooks) {
-    back = { to: doc.stagePath + (fillable ? "?book=workbook#books" : "?book=student#books"), label: fillable ? "Workbook" : "Student Book" };
+  if (state?.fromBooks || (fillable && !studentId)) {
+    back = {
+      to:
+        doc.stagePath +
+        (fillable ? "?book=workbook#books" : "?book=student#books"),
+      label: fillable ? "Workbook" : "Student Book",
+    };
   }
   if (student) {
     back = { to: "/admin/progress", label: "Progress" };
   } else if (state?.fromDirectory) {
-    back = { to: "/documents", label: "Documents" };
+    back = { to: state.directory || "/documents", label: "Documents" };
   }
+  if (state?.portfolio && studentId)
+    back = {
+      to: "/profile?student=" + encodeURIComponent(studentId),
+      label: "portfolio",
+    };
+  if (state?.portfolio && !studentId)
+    back = { to: "/profile", label: "portfolio" };
   const stageMeta = getStageMetaFromPath(doc.stagePath);
   const stageTone = stageClasses[stageMeta.color] ?? stageClasses["stage-2"];
 
   const lightHero = ["stage-3", "stage-4"].includes(stageMeta.color);
   const heroText = lightHero ? "text-ink" : "text-white";
   const heroMuted = lightHero ? "text-ink/85" : "text-white/90";
-  const titleParts = docId === "03-self-perception-worksheet" ? doc.title.split(" & ") : [];
+  const titleParts =
+    docId === "03-self-perception-worksheet" ? doc.title.split(" & ") : [];
 
   return (
     <div className="figma-worksheet-page bg-page-bg bg-space-grid">
       {/* Stage-colored worksheet hero */}
       <section className={`figma-worksheet-hero ${stageTone.bg} ${heroText}`}>
-        <div className={`figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:items-center md:px-8 lg:gap-14 ${fillable ? "md:grid-cols-[minmax(0,1fr)_43%]" : "md:grid-cols-[minmax(0,1fr)_29%]"}`}>
+        <div
+          className={`figma-worksheet-hero-inner mx-auto grid max-w-7xl gap-6 px-5 py-8 md:items-center md:px-8 lg:gap-14 ${fillable ? "md:grid-cols-[minmax(0,1fr)_43%]" : "md:grid-cols-[minmax(0,1fr)_29%]"}`}
+        >
           <div className={fillable ? "max-w-3xl" : "max-w-xl"}>
-            <Link to={back.to} {...touchFeedback} className="group inline-flex min-h-11 items-center rounded-full touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2">
-              <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-semibold motion-safe:transition-colors ${
-                lightHero
-                  ? "border-ink/20 bg-white/25 group-engaged:bg-white/50"
-                  : "border-white/40 bg-navy/25 group-engaged:bg-navy/45"
-              }`}>
+            <Link
+              to={back.to}
+              {...touchFeedback}
+              className="group inline-flex min-h-11 items-center rounded-full touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-semibold motion-safe:transition-colors ${
+                  lightHero
+                    ? "border-ink/20 bg-white/25 group-engaged:bg-white/50"
+                    : "border-white/40 bg-navy/25 group-engaged:bg-navy/45"
+                }`}
+              >
                 <ArrowLeft size={14} aria-hidden="true" />
                 Back to {back.label}
               </span>
             </Link>
-            <h1 className={`mt-3 font-display font-bold leading-[1.03] tracking-tight ${fillable ? "text-3xl lg:text-[clamp(2.5rem,4vw,4.5rem)]" : "text-3xl lg:text-4xl"}`}>
-              {titleParts.length === 2 ? <>{titleParts[0]} &amp;<span className="block font-normal">{titleParts[1]}</span></> : doc.title}
+            <h1
+              className={`mt-3 font-display font-bold leading-[1.03] tracking-tight ${fillable ? "text-3xl lg:text-[clamp(2.5rem,4vw,4.5rem)]" : "text-3xl lg:text-4xl"}`}
+            >
+              {titleParts.length === 2 ? (
+                <>
+                  {titleParts[0]} &amp;
+                  <span className="block font-normal">{titleParts[1]}</span>
+                </>
+              ) : (
+                doc.title
+              )}
             </h1>
-            <p className={`mt-3 max-w-xl text-sm md:text-base ${heroMuted}`}>{doc.description}</p>
+            <p className={`mt-3 max-w-xl text-sm md:text-base ${heroMuted}`}>
+              {doc.description}
+            </p>
             {fillable && (
               <>
                 <div className="mt-6 max-w-lg">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="font-display text-xl font-bold">
-                      {filled} of {sheet.fieldCount} <span className={`ml-1 text-sm font-normal ${heroMuted}`}>answers filled in</span>
+                      {filled} of {sheet.fieldCount}{" "}
+                      <span className={`ml-1 text-sm font-normal ${heroMuted}`}>
+                        answers filled in
+                      </span>
                     </span>
-                    <span className="font-display text-sm font-bold">{pct}%</span>
+                    <span className="font-display text-sm font-bold">
+                      {pct}%
+                    </span>
                   </div>
-                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/35" aria-hidden="true">
-                    <div className={`h-full rounded-full motion-safe:transition-[width] ${lightHero ? "bg-ink" : "bg-white"}`} style={{ width: `${pct}%` }} />
+                  <div
+                    className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/35"
+                    aria-hidden="true"
+                  >
+                    <div
+                      className={`h-full rounded-full motion-safe:transition-[width] ${lightHero ? "bg-ink" : "bg-white"}`}
+                      style={{ width: `${pct}%` }}
+                    />
                   </div>
                 </div>
                 {!readOnly && (
-                  <a href="#worksheet-pages" {...touchFeedback} className="continue-action mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 font-display text-sm font-semibold text-ink shadow-sm">
+                  <a
+                    href="#worksheet-pages"
+                    {...touchFeedback}
+                    className="continue-action mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 font-display text-sm font-semibold text-ink shadow-sm"
+                  >
                     Continue answering
-                    <span className="grid size-8 place-items-center rounded-full bg-stage-1 text-white"><ArrowRight size={16} aria-hidden="true" /></span>
+                    <span className="grid size-8 place-items-center rounded-full bg-stage-1 text-white">
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
                   </a>
                 )}
               </>
@@ -302,7 +428,9 @@ export default function Worksheet() {
       <div className="figma-worksheet-toolbar sticky top-[65px] md:top-[89px] z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2.5 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="truncate font-display text-sm font-bold text-ink">{doc.title}</span>
+            <span className="truncate font-display text-sm font-bold text-ink">
+              {doc.title}
+            </span>
             {fillable && (
               <span className="shrink-0 text-xs font-medium text-slate">
                 {filled}/{sheet.fieldCount} filled
@@ -312,7 +440,11 @@ export default function Worksheet() {
           <div className="flex flex-wrap items-center gap-3">
             <SaveStatus status={status} error={error} />
             {fillable && !sheet.course && (
-              <div className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium" role="group" aria-label="Answer view">
+              <div
+                className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium"
+                role="group"
+                aria-label="Answer view"
+              >
                 <button
                   type="button"
                   onClick={() => setPanelMode("list")}
@@ -333,10 +465,24 @@ export default function Worksheet() {
             )}
             {fillable && (
               <div className="flex items-center gap-2">
-                <div className="h-1.5 w-16 overflow-hidden rounded-full bg-page-bg sm:w-24" role="progressbar" aria-label="Answers filled in" aria-valuenow={pct} aria-valuetext={`${filled} of ${sheet.fieldCount} answers filled in (${pct}%)`}>
-                  <div className={`h-full rounded-full motion-safe:transition-[width] ${stageTone.bg}`} style={{ width: `${pct}%` }} />
+                <div
+                  className="h-1.5 w-16 overflow-hidden rounded-full bg-page-bg sm:w-24"
+                  role="progressbar"
+                  aria-label="Answers filled in"
+                  aria-valuenow={pct}
+                  aria-valuetext={`${filled} of ${sheet.fieldCount} answers filled in (${pct}%)`}
+                >
+                  <div
+                    className={`h-full rounded-full motion-safe:transition-[width] ${stageTone.bg}`}
+                    style={{ width: `${pct}%` }}
+                  />
                 </div>
-                <span className="text-xs font-bold tabular-nums text-ink" aria-hidden="true">{pct}%</span>
+                <span
+                  className="text-xs font-bold tabular-nums text-ink"
+                  aria-hidden="true"
+                >
+                  {pct}%
+                </span>
               </div>
             )}
           </div>
@@ -351,115 +497,171 @@ export default function Worksheet() {
         )}
       </div>
 
-      {/* pages + Your answers side panel */}
-      <p className="ws-print-note hidden p-10 text-center">To print saved responses, open My Profile and select View in your portfolio.</p>
-      <div id="worksheet-pages" className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
+      {record && (
+        <div className="mx-auto max-w-5xl px-5">
+          <Review student={student?.id} doc={docId} record={record} />
+        </div>
+      )}
+      {status === "failed" && (
+        <button
+          className="block mx-auto p-3 underline"
+          onClick={() => window.location.reload()}
+        >
+          Retry loading responses
+        </button>
+      )}
+      <p className="ws-print-note hidden p-10 text-center">
+        To print saved responses, open My Profile and select View in your
+        portfolio.
+      </p>
+      <div
+        id="worksheet-pages"
+        className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10"
+      >
         {sheet.course ? (
-          <CoursePages key={docId} sheet={sheet} answers={answers} readOnly={readOnly} update={update} />
+          <CoursePages
+            key={docId}
+            pageIndex={page}
+            remember={remember}
+            sheet={sheet}
+            answers={answers}
+            readOnly={readOnly}
+            update={update}
+          />
         ) : (
-        <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
-          <div className="ws-pages min-w-0 overflow-x-auto">
-            <div className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}>
-              {sheet.pages.map((page, pi) => (
-                <div
-                  key={pi}
-                  className={`ws-page relative select-none overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/10 ${
-                    readOnly ? "ws-readonly" : ""
-                  }`}
-                  style={{ aspectRatio: `1 / ${page.aspect}` }}
-                  onContextMenu={(e) => {
-                    if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
-                  }}
-                >
-                  <img
-                    src={`/worksheet-pages/${docId}/${pi + 1}.webp`}
-                    alt={`${doc.title}, page ${pi + 1} of ${sheet.pages.length}`}
-                    draggable={false}
-                    loading={pi === 0 ? "eager" : "lazy"}
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                  />
-                  {page.fields.map((f, fi) => (
-                    <div key={f.id} onFocus={() => setActiveId(f.id)}>
-                      <Field
-                        field={f}
-                        value={answers[f.id]}
-                        onChange={update}
-                        readOnly={readOnly}
-                        label={`Page ${pi + 1}, ${f.type === "checkbox" ? "tick box" : "answer"} ${fi + 1} of ${page.fields.length}`}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {fillable && panelMode === "list" && (
-            <aside
-              aria-label="Your answers"
-              className="rounded-3xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-40"
-            >
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-line">
-                <h2 className="font-display text-base font-bold text-ink">Your answers</h2>
+          <div
+            className={
+              fillable && panelMode === "list"
+                ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"
+                : ""
+            }
+          >
+            <div className="ws-pages min-w-0 overflow-x-auto">
+              <div
+                className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}
+              >
+                {sheet.pages.map((page, pi) => (
+                  <div
+                    key={pi}
+                    id={"legacy-" + pi}
+                    onFocusCapture={() => remember(pi)}
+                    className={`scroll-mt-48 ws-page relative select-none overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/10 ${
+                      readOnly ? "ws-readonly" : ""
+                    }`}
+                    style={{ aspectRatio: `1 / ${page.aspect}` }}
+                    onContextMenu={(e) => {
+                      if (!(
+                        e.target instanceof HTMLInputElement ||
+                        e.target instanceof HTMLTextAreaElement
+                      ))
+                        e.preventDefault();
+                    }}
+                  >
+                    <img
+                      src={`/worksheet-pages/${docId}/${pi + 1}.webp`}
+                      alt={`${doc.title}, page ${pi + 1} of ${sheet.pages.length}`}
+                      draggable={false}
+                      loading={pi === 0 ? "eager" : "lazy"}
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    />
+                    {page.fields.map((f, fi) => (
+                      <div key={f.id} onFocus={() => setActiveId(f.id)}>
+                        <Field
+                          field={f}
+                          value={answers[f.id]}
+                          onChange={update}
+                          readOnly={readOnly}
+                          label={`Page ${pi + 1}, ${f.type === "checkbox" ? "tick box" : "answer"} ${fi + 1} of ${page.fields.length}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
+            </div>
 
-              <div className="mt-4 max-h-[62vh] space-y-3 overflow-y-auto pr-1">
-                {sheet.pages
-                  .flatMap((p, pi) => p.fields.map((f) => ({ ...f, page: pi + 1 })))
-                  .map((f, idx) => {
-                    const prompt = worksheetLabels[docId]?.[f.id];
-                    const label = prompt && prompt.length > 2 ? prompt : `Page ${f.page} · Question ${idx + 1}`;
-                    const val = answers[f.id];
-                    const isActive = activeId === f.id;
-                    return (
-                      <div
-                        key={f.id}
-                        className={`rounded-2xl border p-3 transition-colors ${
-                          isActive ? "border-stage-2 bg-stage-2/5 ring-2 ring-stage-2/15" : "border-line bg-page-bg"
-                        }`}
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stage-2/15 font-display text-[11px] font-bold text-stage-2">
-                            {idx + 1}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-xs font-medium leading-snug text-ink">{label}</p>
-                            {f.type === "checkbox" ? (
-                              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-slate">
-                                <input
-                                  type="checkbox"
-                                  checked={val === true}
-                                  disabled={readOnly}
+            {fillable && panelMode === "list" && (
+              <aside
+                aria-label="Your answers"
+                className="rounded-3xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-40"
+              >
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-line">
+                  <h2 className="font-display text-base font-bold text-ink">
+                    Your answers
+                  </h2>
+                </div>
+
+                <div className="mt-4 max-h-[62vh] space-y-3 overflow-y-auto pr-1">
+                  {sheet.pages
+                    .flatMap((p, pi) =>
+                      p.fields.map((f) => ({ ...f, page: pi + 1 })),
+                    )
+                    .map((f, idx) => {
+                      const prompt = worksheetLabels[docId]?.[f.id];
+                      const label =
+                        prompt && prompt.length > 2
+                          ? prompt
+                          : `Page ${f.page} · Question ${idx + 1}`;
+                      const val = answers[f.id];
+                      const isActive = activeId === f.id;
+                      return (
+                        <div
+                          key={f.id}
+                          onFocusCapture={() => remember(f.page - 1)}
+                          className={`rounded-2xl border p-3 transition-colors ${
+                            isActive
+                              ? "border-stage-2 bg-stage-2/5 ring-2 ring-stage-2/15"
+                              : "border-line bg-page-bg"
+                          }`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stage-2/15 font-display text-[11px] font-bold text-stage-2">
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-medium leading-snug text-ink">
+                                {label}
+                              </p>
+                              {f.type === "checkbox" ? (
+                                <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-slate">
+                                  <input
+                                    type="checkbox"
+                                    checked={val === true}
+                                    disabled={readOnly}
+                                    onFocus={() => setActiveId(f.id)}
+                                    onChange={(e) =>
+                                      update(f.id, e.target.checked)
+                                    }
+                                    className="h-4 w-4 rounded border-line text-stage-2 focus:ring-stage-2"
+                                  />
+                                  {val === true ? "Checked" : "Unchecked"}
+                                </label>
+                              ) : (
+                                <textarea
+                                  value={val ?? ""}
+                                  readOnly={readOnly}
+                                  rows={3}
+                                  maxLength={2000}
+                                  placeholder="Tap to answer"
                                   onFocus={() => setActiveId(f.id)}
-                                  onChange={(e) => update(f.id, e.target.checked)}
-                                  className="h-4 w-4 rounded border-line text-stage-2 focus:ring-stage-2"
+                                  onChange={(e) => update(f.id, e.target.value)}
+                                  className="mt-2 w-full resize-y rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none"
                                 />
-                                {val === true ? "Checked" : "Unchecked"}
-                              </label>
-                            ) : (
-                              <textarea
-                                value={val ?? ""}
-                                readOnly={readOnly}
-                                rows={3}
-                                maxLength={2000}
-                                placeholder="Tap to answer"
-                                onFocus={() => setActiveId(f.id)}
-                                onChange={(e) => update(f.id, e.target.value)}
-                                className="mt-2 w-full resize-y rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none"
-                              />
-                            )}
+                              )}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-              </div>
-            </aside>
-          )}
-        </div>
+                      );
+                    })}
+                </div>
+              </aside>
+            )}
+          </div>
         )}
 
-        {["ready", "pending", "saving", "saved", "error", "readonly"].includes(status) && (
+        {["ready", "pending", "saving", "saved", "error", "readonly"].includes(
+          status,
+        ) && (
           <div className="mx-auto mt-8 max-w-4xl">
             <AiSummary
               docId={docId}

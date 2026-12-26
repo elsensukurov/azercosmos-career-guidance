@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { activityPages } from "../../shared/pages.js";
+import { useRef } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, PencilLine } from "lucide-react";
 
 function Response({ field, value, readOnly, update }) {
@@ -24,26 +25,27 @@ function Response({ field, value, readOnly, update }) {
   );
 }
 
-export default function CoursePages({ sheet, answers, readOnly, update }) {
-  const [index, setIndex] = useState(0);
+export default function CoursePages({ sheet, answers, readOnly, update, pageIndex, remember }) {
+  const pages=activityPages(sheet);
+  const index=Math.max(0,Math.min(pageIndex,pages.length-1));
   const heading = useRef(null);
-  const current = sheet.pages[index];
+  const current = pages[index];
   const Icon = sheet.fieldCount ? PencilLine : BookOpen;
   function turn(next) {
-    setIndex(next);
+    remember(next);
     heading.current.focus({ preventScroll: true });
     heading.current.scrollIntoView({ block: "start" });
   }
   return (
     <article className="mx-auto max-w-5xl rounded-[28px] border border-line bg-paper p-5 shadow-sm sm:p-10 lg:p-14">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-slate">
-        <span className="flex items-center gap-2"><Icon size={20} aria-hidden="true" />{sheet.fieldCount ? "Workbook · Level B" : "Student Book"}</span>
+        <span className="flex items-center gap-2"><Icon size={20} aria-hidden="true" />{sheet.fieldCount ? "Workbook" : "Student Book"}</span>
         <span>Career Choice Pass · p. {current.number}</span>
       </div>
-      {sheet.pages.length > 1 && (
+      {pages.length > 1 && (
         <nav aria-label="Activity pages" className="mt-6 flex flex-wrap gap-2">
-          {sheet.pages.map((part, i) => (
-            <button type="button" key={part.number} onClick={() => turn(i)} aria-label={`Page ${i + 1}, ${part.title}`}
+          {pages.map((part, i) => (
+            <button type="button" key={i} onClick={() => turn(i)} aria-label={`Page ${i + 1}, ${part.title}`}
               aria-current={i === index ? "page" : undefined} className="size-11 rounded-full bg-card font-semibold aria-[current=page]:bg-stage-1 aria-[current=page]:text-white">
               {i + 1}
             </button>
@@ -61,11 +63,11 @@ export default function CoursePages({ sheet, answers, readOnly, update }) {
           ))}
         </div>
       )}
-      {sheet.pages.length > 1 && (
+      {pages.length > 1 && (
         <div className="mt-10 flex items-center justify-between gap-2 border-t border-line pt-6 text-sm font-semibold">
           <button type="button" disabled={!index} onClick={() => turn(index - 1)} className="flex min-h-11 items-center gap-1 disabled:opacity-40"><ArrowLeft size={16} />Previous</button>
-          <span>{index + 1} / {sheet.pages.length}</span>
-          <button type="button" disabled={index === sheet.pages.length - 1} onClick={() => turn(index + 1)} className="flex min-h-11 items-center gap-1 rounded-full bg-stage-1 px-4 text-white disabled:opacity-40">Next<ArrowRight size={16} /></button>
+          <span>{index + 1} / {pages.length}</span>
+          <button type="button" disabled={index === pages.length - 1} onClick={() => turn(index + 1)} className="flex min-h-11 items-center gap-1 rounded-full bg-stage-1 px-4 text-white disabled:opacity-40">Next<ArrowRight size={16} /></button>
         </div>
       )}
     </article>

@@ -2,12 +2,11 @@ import { touchFeedback } from "../interactions/touchFeedback";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useAuth } from "../auth/AuthContext";
+
 import { stageClasses } from "../config/colors";
 import { nav, site } from "../config/site";
-import { checklistKey, getStartedChecklist, loadChecklist } from "../data/checklists";
 import { documentById } from "../data/documents";
-import { countFilled, createSummary, fetchPlan, fetchSummary, fillableIds, findNextWorksheet, percent } from "../worksheets/api";
+import { activityStats, createSummary, fetchSummary, fillableIds, findNextWorksheet } from "../worksheets/api";
 import useProgress from "../worksheets/useProgress";
 
 const careerPhotos = ["practicalPhases", "potential", "getStarted", "training"].map((key) => site.heroImages[key]);
@@ -98,38 +97,13 @@ function SummaryDetails({ summary }) {
 }
 
 function StageProgress({ progress }) {
-  const { user } = useAuth();
-  const [plan, setPlan] = useState(null);
-  const checks = loadChecklist(checklistKey(user?.id, "get-started"));
-  const stageEntries = {
-    "/get-started": [{
-      filled: getStartedChecklist.filter((_, index) => checks[index] === true).length,
-      total: getStartedChecklist.length,
-    }],
-    "/conclusion": plan ? [{ filled: countFilled(plan), total: Object.keys(plan).length }] : [],
-  };
-
-  useEffect(() => {
-    let active = true;
-    fetchPlan()
-      .then(({ plan }) => { if (active) setPlan(plan); })
-      .catch(() => {});
-    return () => { active = false; };
-  }, []);
-
   return (
     <section className={sectionSpacing} aria-labelledby="summary-stages-heading">
       <h2 id="summary-stages-heading" className={sectionHeading}>Stage by stage.</h2>
       <ul className={`divide-y divide-line border-y border-line ${sectionGrid}`}>
         {nav.map(({ to, label, color }) => {
-          const entries = stageEntries[to] ?? fillableIds
-            .filter((id) => documentById[id].stagePath === to)
-            .map((id) => progress?.[id]);
-          const filled = entries.reduce((sum, entry) => sum + (entry?.filled ?? 0), 0);
-          const total = entries.reduce((sum, entry) => sum + (entry?.total ?? 0), 0);
-          const complete = total > 0 && filled >= total;
-          const pct = complete ? 100 : Math.min(99, percent(filled, total));
-          const status = !total ? "Unavailable" : complete ? "Complete" : filled ? `${pct}%` : "Not started";
+          const {completed,total,pct}=activityStats(Object.values(documentById).filter(doc=>doc.stagePath===to),progress);
+          const status=progress ? completed+" of "+total+" activities" : "Loading…";
           const accent = stageClasses[color].bg;
           return (
             <li key={to}>

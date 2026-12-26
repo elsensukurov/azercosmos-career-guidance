@@ -75,7 +75,10 @@ export default function PrivacyPolicy() {
                   account so you can continue later. You and the
                   administrators of {site.organization} can see your answers
                   and how much of each worksheet you have completed, so they
-                  can support your career orientation. Nobody else can.
+                  can support your career orientation. Administrators can assign your group, set deadlines and review your work.
+                  Your account also saves your reading position, checklists and personal reflections.
+                  Your browser keeps a local copy of notes and pending changes so it can retry after a connection failure.
+                  On a shared device, wait for changes to sync before signing out and clearing site data.
                 </p>
               </div>
               <div className="rounded-xl bg-card p-5">

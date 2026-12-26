@@ -106,7 +106,17 @@ export function progressLabel(p) {
   return `${percent(p.filled, p.total)}% filled in`;
 }
 
+export function activityStats(items,progress,done=progress?.completed??[]){
+ const practical=items.some(d=>d.id==="05-practical-research-worksheet");
+ const total=items.length+Number(practical);
+ const completed=items.filter(({id})=>isFillable(id)?progress?.[id]?.filled>0&&progress[id].filled===progress[id].total:done.includes(id)).length+Number(practical&&done.includes("placement"));
+ return {practical,completed,total,pct:percent(completed,total)};
+}
+
 export function findNextWorksheet(progress) {
+  const active=fillableIds.filter(id=>progress?.[id]?.filled>0&&progress[id].filled<progress[id].total)
+    .sort((a,b)=>Date.parse(progress[b].updatedAt)-Date.parse(progress[a].updatedAt))[0];
+  if(active)return {doc:documentById[active],...progress[active]};
   for (const { items } of documents) {
     for (const doc of items) {
       if (!isFillable(doc.id)) continue;

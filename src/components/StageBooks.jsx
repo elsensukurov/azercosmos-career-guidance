@@ -1,8 +1,9 @@
+import {activityPages} from "../../shared/pages.js";
 import { useState } from "react";
 import { writeProfile } from "../worksheets/portfolio";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, BookOpen, CheckCircle2, PencilLine } from "lucide-react";
-import { isFillable, progressLabel } from "../worksheets/api";
+import { activityStats, isFillable, progressLabel } from "../worksheets/api";
 
 function Contents({ items, progress, title, workbook, mark }) {
   if (!items.length) return null;
@@ -45,10 +46,12 @@ function Contents({ items, progress, title, workbook, mark }) {
                         />
                       )}
                       {progress ? progressLabel(entry) : "Fill in online"}
+                      {entry?.review?.due && <span className={entry.review.overdue?"text-red-600":""}>{entry.review.overdue?"Overdue":"Due"} · {entry.review.due}</span>}
+                      {entry?.review?.decision && <span>{entry.review.decision==="revise"?"Changes requested":entry.review.decision==="approved"?"Approved":"Mentor feedback"}</span>}
                       {doc.course && (
                         <span className="rounded-full bg-card px-3 py-1">
-                          {doc.pages.length}{" "}
-                          {doc.pages.length === 1 ? "page" : "pages"}
+                          {activityPages(doc).length}{" "}
+                          {doc.id==="pass-roadmap"?"short steps":doc.pages.length === 1 ? "page" : "pages"}
                         </span>
                       )}
                     </div>
@@ -134,17 +137,7 @@ export default function StageBooks({ items, progress, onSaved }) {
   const workbook = params.get("book") === "workbook";
   const reading = items.filter((doc) => !isFillable(doc.id));
   const tasks = items.filter((doc) => isFillable(doc.id));
-  const practical = items.some(
-    (d) => d.id === "05-practical-research-worksheet",
-  );
-  const total = items.length + Number(practical);
-  const completed =
-    items.filter(({ id }) =>
-      isFillable(id)
-        ? progress?.[id]?.filled > 0 &&
-          progress[id].filled === progress[id].total
-        : done.includes(id),
-    ).length + Number(practical && done.includes("placement"));
+  const {practical,total,completed}=activityStats(items,progress,done);
   return (
     <section id="books" className="scroll-mt-28" aria-label="Stage materials">
       <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-5xl">
@@ -164,7 +157,7 @@ export default function StageBooks({ items, progress, onSaved }) {
         ].map(([practice, Icon, label, count]) => (
           <Link
             key={label}
-            to={practice ? "?book=workbook#books" : "?book=student#books"}
+            to={"?"+new URLSearchParams({...Object.fromEntries(params),book:practice?"workbook":"student"})+"#books"}
             replace
             aria-current={practice === workbook ? "page" : undefined}
             className="flex flex-wrap items-center justify-center gap-2 rounded-2xl px-2 py-4 text-sm font-semibold text-ink aria-[current=page]:bg-stage-1 aria-[current=page]:text-white sm:text-base"
@@ -183,7 +176,7 @@ export default function StageBooks({ items, progress, onSaved }) {
             workbook
           />
           <Contents
-            title="Level B · Career Choice Pass"
+            title={tasks.some(doc=>!doc.course)?"Level B · Career Choice Pass":"Career Choice Pass activities"}
             items={tasks.filter((doc) => doc.course)}
             progress={progress}
             workbook
