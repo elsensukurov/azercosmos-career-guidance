@@ -3,17 +3,20 @@ import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 
-const GetStarted = lazy(() => import("./pages/GetStarted"));
-const Potential = lazy(() => import("./pages/Potential"));
-const PracticalPhases = lazy(() => import("./pages/PracticalPhases"));
-const Training = lazy(() => import("./pages/Training"));
-const Documents = lazy(() => import("./pages/Documents"));
-const AnswerSummary = lazy(() => import("./pages/AnswerSummary"));
-const Conclusion = lazy(() => import("./pages/Conclusion"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+// Keep student navigation available even if a deployment replaces the
+// previous build's chunks while a lesson is open.
+import GetStarted from "./pages/GetStarted";
+import Potential from "./pages/Potential";
+import PracticalPhases from "./pages/PracticalPhases";
+import Training from "./pages/Training";
+import Documents from "./pages/Documents";
+import Conclusion from "./pages/Conclusion";
+import AnswerSummary from "./pages/AnswerSummary";
+import Worksheet from "./pages/Worksheet";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminProgress = lazy(() => import("./pages/AdminProgress"));
-const Worksheet = lazy(() => import("./pages/Worksheet"));
 
 export default function App() {
   return (

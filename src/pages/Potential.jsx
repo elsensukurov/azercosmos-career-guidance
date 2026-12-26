@@ -74,7 +74,7 @@ export default function Potential() {
                       {...touchFeedback}
                       className="relative stage-info-card flex min-h-[225px] flex-col overflow-hidden rounded-[30px] border border-line shadow-sm lg:min-h-[374px]"
                     >
-                      <img src={src} alt={alt || ""} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
+                      <img src={src} alt={alt || ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#021b33]/82 via-[#021b33]/35 to-transparent" />
                       <div className="relative mt-auto p-6 text-white lg:p-[34px]">
                         <h3 className="font-display text-[17px] font-bold leading-tight">{item.title}</h3>
