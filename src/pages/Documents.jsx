@@ -39,14 +39,14 @@ export default function Documents() {
   },[progress]);
   const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress) === filter)})).filter(group => group.items.length),[filter,progress]);
   return <div className="figma-stage-page bg-page-bg bg-constellations">
-    <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Everything you filled in, in one place."/>
+    <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Review your worksheets and saved responses."/>
     <section className="stage-content pb-10 pt-14 md:pb-20 md:pt-20 lg:pt-[112px]">
       <Reveal as="h2" className="max-w-[870px] font-display text-[clamp(29px,4.2vw,62px)] font-medium leading-[1.09] tracking-[-.035em] text-ink">
-        You've started <span className="text-stage-5">{stats.started} of {stats.totalCount} worksheets.</span> Keep going — every answer makes your summary sharper.
+        You have started <span className="text-stage-5">{stats.started} of {stats.totalCount} worksheets.</span> Complete the remaining fields to include more detail in your summary.
       </Reveal>
       <Reveal className="mt-12 grid items-stretch gap-3.5 md:grid-cols-[5fr_4fr] lg:mt-[110px]">
         <div className="flex min-h-[255px] flex-col justify-between rounded-[30px] border border-line bg-paper p-7 shadow-sm md:p-9 lg:min-h-[340px]">
-          <div><h3 className="font-display text-base font-semibold text-ink">Your progress</h3><div className="mt-3 font-display text-6xl font-semibold tracking-tight text-ink">{stats.pct}<span className="ml-0.5 text-2xl">%</span></div><p className="mt-2 text-xs text-slate">of all fill-in boxes · {stats.started} of {stats.totalCount} worksheets started · {stats.done} complete</p></div>
+          <div><h3 className="font-display text-base font-semibold text-ink">Your progress</h3><div className="mt-3 font-display text-6xl font-semibold tracking-tight text-ink">{stats.pct}<span className="ml-0.5 text-2xl">%</span></div><p className="mt-2 text-xs text-slate">of worksheet fields completed · {stats.started} of {stats.totalCount} worksheets started · {stats.done} complete</p></div>
           <div className="mt-8 flex h-2.5 gap-1.5" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Overall worksheet progress">
             {Array.from({length:stats.totalCount},(_,i) => <span key={i} className="h-full flex-1 overflow-hidden rounded-full bg-card-icon"><span className="block h-full rounded-full bg-stage-5 transition-all" style={{width:`${Math.max(0,Math.min(100,(stats.pct*stats.totalCount)-i*100))}%`}}/></span>)}
           </div>
@@ -93,7 +93,7 @@ export default function Documents() {
         })}
       </div>
     </section>
-    <section className="stage-quote bg-stage-5 text-white"><div className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24"><Reveal as="blockquote" className="max-w-4xl font-display text-2xl font-medium leading-[1.35] md:text-[38px]">“Start collecting certificates now — internship letters, club memberships and course results are easier to find today than in two years.”</Reveal></div></section>
+    <section className="stage-quote bg-stage-5 text-white"><div className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24"><Reveal as="blockquote" className="max-w-4xl font-display text-2xl font-medium leading-[1.35] md:text-[38px]">“Keep your certificates, internship letters and course results together so you can document your experience when applying for a position.”</Reveal></div></section>
     <StageNav next={{to:nav[5].to,label:nav[5].label}}/>
   </div>;
 }

@@ -11,36 +11,36 @@ import { documentsByPage } from "../data/documents";
 const phases = [
   {
     title: "Job shadowing",
-    length: "Half a day to a day",
+    length: "Half a day to one day",
     description:
-      "Follow someone through a normal working day without taking on tasks yourself. Low commitment, high information.",
+      "Observe a professional during a typical working day. Note their responsibilities and the skills they use.",
   },
   {
-    title: "Short work experience",
+    title: "Short placement",
     length: "1–2 weeks",
     description:
-      "Take on light real tasks under supervision. Good for testing whether an industry feels right before committing further.",
+      "Complete supervised tasks to assess whether the work suits your interests and abilities.",
   },
   {
     title: "Extended internship",
     length: "Several weeks or more",
     description:
-      "Work close to a real role with real responsibility. Best once you've already narrowed down a direction.",
+      "Take responsibility for assigned tasks over several weeks and apply your skills in a professional setting.",
   },
 ];
 
 const checklist = [
-  "Write down two or three questions you want answered by the end",
-  "Confirm dress code, start time, and what to bring the day before",
-  "Bring a notebook — small details fade fast once you're back home",
-  "Ask if a supervisor would fill in feedback afterwards",
+  "Prepare two or three questions to explore during your placement.",
+  "Confirm the start time, dress code and required materials in advance.",
+  "Bring a notebook to record your observations.",
+  "Ask your supervisor to provide feedback after the placement.",
 ];
 
 export default function PracticalPhases() {
   const [selectedPhase, setSelectedPhase] = useState(0);
   return (
     <div data-stage="stage-3" className="figma-stage-page bg-page-bg bg-constellations">
-      <PageHero lines={["Time to get", "practical."]} accentIndex={1} color="stage-3" image={stageMetaByKey.practicalPhases.eventPhoto} subtitle={"Try real work for a day."} />
+      <PageHero lines={["Workplace", "experience."]} accentIndex={1} color="stage-3" image={stageMetaByKey.practicalPhases.eventPhoto} subtitle={"Explore careers through observation and supervised practice."} />
 
       <section className="stage-content py-14 md:py-16 lg:py-[115px]">
         <div>
@@ -48,11 +48,11 @@ export default function PracticalPhases() {
             as="p"
             className="max-w-[923px] text-[clamp(28px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
           >
-            Reading about a job and doing it for a day are <span className="stage-ink">completely different experiences</span>. Get real information from real workplaces.
+            A placement helps you compare <span className="stage-ink">your expectations</span> with the daily responsibilities of a role.
           </Reveal>
 
           <Reveal as="div" id="phases" className="mt-16 lg:mt-[115px]">
-            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Ways to get hands-on experience</h2>
+            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Types of work experience</h2>
             {/* Mobile: Figma tabs with stacked cards. Desktop keeps original 3 columns. */}
             <div className="mt-7 md:hidden">
               <div className="grid grid-cols-3 gap-1 border-b border-line" role="tablist" aria-label="Experience types">
@@ -93,15 +93,15 @@ export default function PracticalPhases() {
           </Reveal>
 
           <Reveal as="div" className="mt-16 lg:mt-[115px]">
-            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Before you go in</h2>
+            <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Before your placement</h2>
             <div className="mt-7 lg:mt-[43px]"><Checklist items={checklist} stage="practical-phases" color="stage-3" /></div>
           </Reveal>
 
           <Reveal as="div" className="mt-14 lg:mt-[115px]">
             <div className="rounded-[32px] bg-[#fef2d3] p-6 text-[#06213a] md:grid md:grid-cols-[5fr_7fr] md:gap-8 md:p-8 lg:min-h-[277px] lg:gap-[57.6px] lg:p-[57.6px]">
-              <h2 className="text-3xl font-bold leading-none tracking-[-.045em] lg:text-[46.08px]">After it's over</h2>
+              <h2 className="text-3xl font-bold leading-none tracking-[-.045em] lg:text-[46.08px]">After your placement</h2>
               <p className="mt-4 text-base leading-[1.5] md:mt-0 lg:text-[21.6px]">
-                The placement itself is only half the value — what you write down afterwards is what informs your next decision. Use the reflection log on the Documents page to capture what surprised you, what you'd want more of, and what you'd want to avoid.
+                Record what surprised you, which tasks you enjoyed and which you would prefer to avoid. Explain how these observations affect your career plans.
               </p>
             </div>
           </Reveal>
@@ -111,7 +111,7 @@ export default function PracticalPhases() {
       <section className="stage-quote bg-stage-3 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
-            “A placement that confirms a job isn't for you is just as useful as one that confirms it is. Both are progress.”
+            “Discovering that a role does not suit you can help you identify what to look for in your next placement.”
           </Reveal>
         </div>
       </section>

@@ -63,7 +63,7 @@ export function AuthProvider({ children }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-card px-4">
         <div className="max-w-sm rounded-xl bg-paper p-8 text-center shadow-sm">
-          <p className="font-display text-lg font-semibold text-ink">Couldn't load the site</p>
+          <p className="font-display text-lg font-semibold text-ink">Unable to load the site</p>
           <p className="mt-2 text-sm text-slate">Check your connection and try again.</p>
           <button
             type="button"

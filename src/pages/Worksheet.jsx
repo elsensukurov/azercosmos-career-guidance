@@ -67,11 +67,11 @@ function SaveStatus({ status, error }) {
     saving: [<Loader2 key="i" size={14} className="animate-spin" />, "Saving…"],
     saved: [<Check key="i" size={14} />, "All changes saved"],
     ready: [<Check key="i" size={14} />, "Answers save automatically"],
-    error: [<CloudOff key="i" size={14} />, "Not saved yet — retrying"],
-    local: [<CloudOff key="i" size={14} />, "Local preview — answers aren't saved"],
+    error: [<CloudOff key="i" size={14} />, "Retrying save…"],
+    local: [<CloudOff key="i" size={14} />, "Local preview (responses are not saved)"],
     readonly: [null, "Read-only"],
-    read: [null, "Reading only — nothing to fill in"],
-    failed: [<CloudOff key="i" size={14} />, error || "Couldn't load your answers"],
+    read: [null, "Reading material"],
+    failed: [<CloudOff key="i" size={14} />, error || "Unable to load your answers"],
   };
   const [icon, text] = map[status] || map.ready;
   return (
@@ -341,8 +341,8 @@ export default function Worksheet() {
         {student && (
           <div className="bg-navy text-white">
             <p className="mx-auto max-w-7xl px-5 py-2 text-xs md:px-8">
-              Viewing the answers of <b>{student.name || student.email}</b>
-              {student.name ? ` (${student.email})` : ""} — read-only.
+              Viewing responses from <b>{student.name || student.email}</b>
+              {student.name ? ` (${student.email})` : ""} (read-only).
             </p>
           </div>
         )}
@@ -367,7 +367,7 @@ export default function Worksheet() {
                 >
                   <img
                     src={`/worksheet-pages/${docId}/${pi + 1}.webp`}
-                    alt={`${doc.title} — page ${pi + 1} of ${sheet.pages.length}`}
+                    alt={`${doc.title}, page ${pi + 1} of ${sheet.pages.length}`}
                     draggable={false}
                     loading={pi === 0 ? "eager" : "lazy"}
                     className="pointer-events-none absolute inset-0 h-full w-full"

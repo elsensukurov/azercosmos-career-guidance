@@ -16,14 +16,14 @@ export const documentsByPage = {
 
   getStarted: [
     {
-      title: "Icons & orientation guide",
-      description: "The four career-orientation process icons and the four working-method icons explained — your key to reading every worksheet in this program.",
+      title: "Guide to worksheet icons",
+      description: "Learn how the four career guidance icons and four activity icons help you follow the worksheet instructions.",
       id: "01-intro-icons-guide",
       pages: "pp. 1–2",
     },
     {
-      title: "Welcome to your career orientation",
-      description: "An overview of how the program works, what the Career Choice Pass folder contains, and your path into the professional future.",
+      title: "Introduction to career planning",
+      description: "Explore the programme and learn how to organise your Career Choice Pass folder.",
       id: "02-welcome-career-orientation",
       pages: "pp. 3–4",
     },
@@ -32,19 +32,19 @@ export const documentsByPage = {
   potential: [
     {
       title: "Self-perception & perception by others",
-      description: "Worksheet for the positive-traits exercise: collect traits alphabetically, answer role-based prompts, choose your top 5, and give compliments to classmates.",
+      description: "List positive traits in alphabetical order, consider different roles and select your five strongest qualities. Share constructive feedback with classmates.",
       id: "03-self-perception-worksheet",
       pages: "pp. 5–6",
     },
     {
-      title: "Potential analysis — paper airplane task",
-      description: "The group practical task used in the potential analysis, with an observer sheet, reflection prompts, and a self-assessment fill-in.",
+      title: "Paper aeroplane activity",
+      description: "Work in a group, record observations and assess your contribution to the task.",
       id: "04-potential-analysis-task",
       pages: "pp. 7–9",
     },
     {
-      title: "My potential — at a glance",
-      description: "A quick-reference overview of the My Potential stage: what the workshops cover, when they happen, and what goes into your career choice folder.",
+      title: "Overview of personal strengths",
+      description: "Review the workshop topics, schedule and materials to keep in your folder.",
       id: "12-my-potential-at-a-glance",
       pages: "p. 81",
     },
@@ -52,14 +52,14 @@ export const documentsByPage = {
 
   practicalPhases: [
     {
-      title: "My researches — career field worksheet",
-      description: "Guided research worksheet for exploring career fields: where to look, what to find out, and the 'Wanted' poster-style career field info template.",
+      title: "Career research worksheet",
+      description: "Identify reliable sources, investigate a career field and present your findings in a poster.",
       id: "05-practical-research-worksheet",
       pages: "pp. 21–24",
     },
     {
-      title: "My practice elements — at a glance",
-      description: "Overview of the practical elements stage: what internships and taster days involve, when they happen, and what to file in your folder.",
+      title: "Work experience overview",
+      description: "Explore internships and taster days. Review the schedule and identify which records to keep.",
       id: "13-practice-elements-at-a-glance",
       pages: "p. 83",
     },
@@ -67,26 +67,26 @@ export const documentsByPage = {
 
   training: [
     {
-      title: "Planning my internship — steps 1–6",
-      description: "Full checklist and step-by-step guide for planning, researching, applying for, and documenting an internship, including application tips and CV guidance.",
+      title: "Six steps to plan an internship",
+      description: "Research placements, prepare your CV, submit applications and document your experience.",
       id: "06-planning-my-internship",
       pages: "pp. 43–48",
     },
     {
-      title: "My application for an apprenticeship",
-      description: "Research overview and profile worksheet for investigating apprenticeship programs and preparing an application.",
+      title: "Applying for an apprenticeship",
+      description: "Compare apprenticeship programmes and prepare a profile for your application.",
       id: "07-apprenticeship-application",
       pages: "p. 67",
     },
     {
       title: "Job interview preparation",
-      description: "12 typical job-interview questions with space to prepare your own answers, plus a documentation table for recording your application efforts.",
+      description: "Prepare responses to 12 common interview questions and keep a record of your applications.",
       id: "08-job-interview-preparation",
       pages: "pp. 68–71",
     },
     {
-      title: "My studies — at a glance",
-      description: "Overview of the study-orientation stage: what university exploration involves, who can help, and what to keep in your career choice folder.",
+      title: "Higher education overview",
+      description: "Explore university options, identify sources of advice and organise your records.",
       id: "14-my-studies-at-a-glance",
       pages: "p. 85",
     },
@@ -94,14 +94,14 @@ export const documentsByPage = {
 
   documents: [
     {
-      title: "Checklist — my documents",
-      description: "A structured checklist of every certificate and document to collect: potential analysis certificate, career exploration certificates, internship certificates, and further evidence.",
+      title: "Document checklist",
+      description: "Check that you have collected your assessment results, career exploration records and internship certificates.",
       id: "09-documents-checklist",
       pages: "p. 75",
     },
     {
-      title: "Further evidence log",
-      description: "A table to record all additional activities and qualifications — sports, clubs, volunteer work, competitions, courses — that strengthen your application.",
+      title: "Additional activities and qualifications",
+      description: "Record relevant courses, competitions, voluntary work and participation in clubs or sports.",
       id: "10-further-evidence-log",
       pages: "p. 76",
     },
@@ -109,8 +109,8 @@ export const documentsByPage = {
 
   conclusion: [
     {
-      title: "Upper secondary — at a glance",
-      description: "Overview of the career guidance process in upper secondary education: what happens at each stage, and your path into the professional future.",
+      title: "Upper secondary education",
+      description: "Review the stages of career planning in upper secondary education and prepare for further study or employment.",
       id: "11-upper-secondary-overview",
       pages: "pp. 79–80",
     },

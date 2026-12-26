@@ -78,7 +78,7 @@ function SummaryDetails({ summary }) {
       </section>
       {summary.careers?.length > 0 && (
         <section className={sectionSpacing} aria-labelledby="summary-careers-heading">
-          <h2 id="summary-careers-heading" className={sectionHeading}>Where your answers point.</h2>
+          <h2 id="summary-careers-heading" className={sectionHeading}>What your responses suggest.</h2>
           <ul className={`grid sm:grid-cols-2 lg:grid-cols-4 ${sectionGrid}`}>
             {summary.careers.map(({ title, reason }, index) => (
               <li key={index} className="relative flex min-h-[320px] min-w-0 items-end overflow-hidden rounded-[30px] bg-stage-1 xl:min-h-[403px]">
@@ -176,7 +176,7 @@ export default function AnswerSummary() {
       .catch(() => {
         if (!active) return;
         setData(null);
-        setError("The summary couldn’t be loaded. Please try reloading the page.");
+        setError("The summary could not be loaded. Please try reloading the page.");
       });
     return () => { active = false; };
   }, []);
@@ -196,7 +196,7 @@ export default function AnswerSummary() {
 
   const subtitle = summary?.worksheetCount
     ? `Written from ${summary.worksheetCount} of ${fillableIds.length} worksheets, in the language you answered in.`
-    : summary ? "Written from your saved answers, in the language you answered in."
+    : summary ? "This summary uses the language of your saved responses."
       : "See what your worksheet answers say about your strengths, interests and next steps.";
 
   return (
@@ -225,7 +225,7 @@ export default function AnswerSummary() {
           <div role="status" className="text-sm text-slate">
             {loading && <p className="pt-10">Loading your summary…</p>}
             {error && <p className="pt-10">{error}</p>}
-            {!summary && data?.status === "empty" && <p className="pt-10">Save some worksheet answers to create your summary.</p>}
+            {!summary && data?.status === "empty" && <p className="pt-10">Save your worksheet responses to generate a summary.</p>}
             {data?.available === false && data.status !== "empty" && <p className="pt-10">AI summaries are currently unavailable.</p>}
             {canGenerate && data.status === "stale" && <p className="pt-10">Update your summary for the latest format and saved answers.</p>}
           </div>

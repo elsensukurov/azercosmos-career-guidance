@@ -60,7 +60,7 @@ export default function AnswerCards({ questions, stage, color = "stage-2" }) {
                   placeholder="Write your thoughts here…"
                   className="w-full resize-y rounded-xl border border-line bg-page-bg p-3 text-sm text-ink outline-none focus:border-current"
                 />
-                <p className="mt-2 text-xs text-slate" role="status">Saved on this device only — not synced across devices.</p>
+                <p className="mt-2 text-xs text-slate" role="status">Your responses are saved only on this device.</p>
               </div>
             )}
           </div>

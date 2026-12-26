@@ -34,7 +34,7 @@ function Cell({ p, total, to }) {
     <Link
       to={to}
       className={`inline-block min-w-12 rounded-md px-2 py-1 text-center text-xs font-semibold ring-stage-2/40 hover:ring-2 ${tone}`}
-      title={`${filled} of ${total} filled in — open answers`}
+      title={`${filled} of ${total} completed. View responses`}
     >
       {pct}%
     </Link>
@@ -115,7 +115,7 @@ export default function AdminProgress() {
       <section className="figma-admin-layout mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-6">
         <AdminTabs title="Track" accent="progress." />
         <p className="max-w-2xl text-sm text-slate md:text-base">
-          How much of each worksheet every student has filled in. Click a percentage to read that student's answers.
+          Select a completion percentage to view the corresponding student responses.
         </p>
 
         {data && (
@@ -168,7 +168,7 @@ export default function AdminProgress() {
             key={summaryFor.id}
             className="pr-12"
             userId={summaryFor.id}
-            title={`AI summary — ${summaryFor.name || summaryFor.email}`}
+            title={`AI summary for ${summaryFor.name || summaryFor.email}`}
           />
           <button
             type="button"
