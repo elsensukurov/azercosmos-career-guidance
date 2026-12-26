@@ -34,6 +34,27 @@ const SCHEMA = `
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     last_login_at   TIMESTAMPTZ
   );
+  CREATE TABLE IF NOT EXISTS app_profiles (
+    user_id BIGINT PRIMARY KEY REFERENCES app_users(id) ON DELETE CASCADE,
+    display_name TEXT NOT NULL DEFAULT '',
+    bio TEXT NOT NULL DEFAULT '',
+    photo TEXT NOT NULL DEFAULT '',
+    completed TEXT[] NOT NULL DEFAULT '{}'
+  );
+  CREATE TABLE IF NOT EXISTS app_access_events (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES app_users(id) ON DELETE CASCADE,
+    event TEXT NOT NULL CHECK(event IN ('login','logout')),
+    at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS app_access_events_user_id ON app_access_events(user_id, id DESC);
+  CREATE TABLE IF NOT EXISTS app_certificates (
+    user_id BIGINT PRIMARY KEY REFERENCES app_users(id) ON DELETE CASCADE,
+    pdf BYTEA NOT NULL,
+    approved_by BIGINT REFERENCES app_users(id) ON DELETE SET NULL,
+    approved_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+
   CREATE TABLE IF NOT EXISTS app_login_failures (
     id    BIGSERIAL PRIMARY KEY,
     email TEXT NOT NULL,
