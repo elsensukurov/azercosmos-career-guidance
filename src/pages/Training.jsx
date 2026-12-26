@@ -66,7 +66,7 @@ export default function Training() {
                       {...touchFeedback}
                       className="relative stage-info-card flex min-h-[240px] overflow-hidden rounded-[30px] lg:min-h-[374px]"
                     >
-                      <img src={src} alt={alt || ""} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
+                      <img src={src} alt={alt || ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#021428]/85 to-transparent to-65%" />
                       <div className="relative flex flex-col justify-end p-6 text-white lg:p-[34.56px]">
                         <h3 className="text-[21px] font-bold leading-[1.02] tracking-[-.045em] lg:max-w-[330px] lg:text-[34.56px]">{item.title}</h3>

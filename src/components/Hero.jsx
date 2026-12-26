@@ -29,7 +29,7 @@ export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark"
           }`}
         >
           {src ? (
-            <img src={src} alt={alt} className="h-full w-full object-cover" style={{ objectPosition: position }} />
+            <img src={src} alt={alt} fetchPriority="high" className="h-full w-full object-cover" style={{ objectPosition: position }} />
           ) : (
             <div className="flex flex-col items-center gap-2 opacity-60">
               <ImagePlus size={32} strokeWidth={1.5} />
