@@ -120,6 +120,8 @@ export default function Potential() {
         </div>
       </section>
 
+      <PageDownloads items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
+
       <section className="stage-quote bg-stage-2 text-white">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" id="next-steps" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
@@ -128,7 +130,6 @@ export default function Potential() {
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
       <StageNav next={{ to: nav[2].to, label: nav[2].label }} />
     </div>
   );

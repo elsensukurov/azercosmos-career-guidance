@@ -326,6 +326,8 @@ export default function Conclusion() {
         </div>
       </section>
 
+      <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
+
       {/* Full-width stage quote band */}
       <section className="bg-stage-6 py-14 text-white md:py-16 lg:py-[112px]">
         <div className="stage-content">
@@ -335,7 +337,6 @@ export default function Conclusion() {
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
       <StageNav next={{ to: "/", label: "Back to your overview" }} />
 
       <dialog

@@ -40,25 +40,7 @@ export default function Documents() {
   const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress) === filter)})).filter(group => group.items.length),[filter,progress]);
   return <div className="figma-stage-page bg-page-bg bg-constellations">
     <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Review your worksheets and saved responses."/>
-    <section className="stage-content pb-10 pt-14 md:pb-20 md:pt-20 lg:pt-[112px]">
-      <Reveal as="h2" className="max-w-[870px] font-display text-[clamp(29px,4.2vw,62px)] font-medium leading-[1.09] tracking-[-.035em] text-ink">
-        You have started <span className="text-stage-5">{stats.started} of {stats.totalCount} worksheets.</span> Complete the remaining fields to include more detail in your summary.
-      </Reveal>
-      <Reveal className="mt-12 grid items-stretch gap-3.5 md:grid-cols-[5fr_4fr] lg:mt-[110px]">
-        <div className="flex min-h-[255px] flex-col justify-between rounded-[30px] border border-line bg-paper p-7 shadow-sm md:p-9 lg:min-h-[340px]">
-          <div><h3 className="font-display text-base font-semibold text-ink">Your progress</h3><div className="mt-3 font-display text-6xl font-semibold tracking-tight text-ink">{stats.pct}<span className="ml-0.5 text-2xl">%</span></div><p className="mt-2 text-xs text-slate">of worksheet fields completed · {stats.started} of {stats.totalCount} worksheets started · {stats.done} complete</p></div>
-          <div className="mt-8 flex h-2.5 gap-1.5" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Overall worksheet progress">
-            {Array.from({length:stats.totalCount},(_,i) => <span key={i} className="h-full flex-1 overflow-hidden rounded-full bg-card-icon"><span className="block h-full rounded-full bg-stage-5 transition-all" style={{width:`${Math.max(0,Math.min(100,(stats.pct*stats.totalCount)-i*100))}%`}}/></span>)}
-          </div>
-        </div>
-        <div className="relative min-h-[200px] overflow-hidden rounded-[30px] shadow-sm"><img src="/photos/conclusion-hero.jpg" alt="Graduates celebrating their achievements" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/></div>
-      </Reveal>
-      {progress && <AiSummary color="stage-5" surface="bg-paper border border-line shadow-sm" className="mt-8"/>}
-      <Link to="/summary" className="mt-5 inline-flex items-center gap-2 rounded-full bg-stage-1 px-5 py-3 font-display text-sm font-semibold text-white hover:bg-stage-1/90">
-        View full summary <ArrowUpRight size={16} aria-hidden="true" />
-      </Link>
-    </section>
-    <section className="stage-content pb-16 md:pb-24">
+    <section className="stage-content pt-14 md:pt-20 lg:pt-[112px]">
       <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All {counts.all} worksheets</h2>
       <div className="mt-7 flex flex-wrap gap-2 lg:mt-[43px]" role="tablist" aria-label="Filter worksheets">
         {FILTERS.map(({ id, label }) => (
@@ -92,6 +74,24 @@ export default function Documents() {
           );
         })}
       </div>
+    </section>
+    <section className="stage-content pb-10 pt-14 md:pb-20 md:pt-20 lg:pt-[112px]">
+      <Reveal as="h2" className="max-w-[870px] font-display text-[clamp(29px,4.2vw,62px)] font-medium leading-[1.09] tracking-[-.035em] text-ink">
+        You have started <span className="text-stage-5">{stats.started} of {stats.totalCount} worksheets.</span> Complete the remaining fields to include more detail in your summary.
+      </Reveal>
+      <Reveal className="mt-12 grid items-stretch gap-3.5 md:grid-cols-[5fr_4fr] lg:mt-[110px]">
+        <div className="flex min-h-[255px] flex-col justify-between rounded-[30px] border border-line bg-paper p-7 shadow-sm md:p-9 lg:min-h-[340px]">
+          <div><h3 className="font-display text-base font-semibold text-ink">Your progress</h3><div className="mt-3 font-display text-6xl font-semibold tracking-tight text-ink">{stats.pct}<span className="ml-0.5 text-2xl">%</span></div><p className="mt-2 text-xs text-slate">of worksheet fields completed · {stats.started} of {stats.totalCount} worksheets started · {stats.done} complete</p></div>
+          <div className="mt-8 flex h-2.5 gap-1.5" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Overall worksheet progress">
+            {Array.from({length:stats.totalCount},(_,i) => <span key={i} className="h-full flex-1 overflow-hidden rounded-full bg-card-icon"><span className="block h-full rounded-full bg-stage-5 transition-all" style={{width:`${Math.max(0,Math.min(100,(stats.pct*stats.totalCount)-i*100))}%`}}/></span>)}
+          </div>
+        </div>
+        <div className="relative min-h-[200px] overflow-hidden rounded-[30px] shadow-sm"><img src="/photos/conclusion-hero.jpg" alt="Graduates celebrating their achievements" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/></div>
+      </Reveal>
+      {progress && <AiSummary color="stage-5" surface="bg-paper border border-line shadow-sm" className="mt-8"/>}
+      <Link to="/summary" className="mt-5 inline-flex items-center gap-2 rounded-full bg-stage-1 px-5 py-3 font-display text-sm font-semibold text-white hover:bg-stage-1/90">
+        View full summary <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
     </section>
     <section className="stage-quote bg-stage-5 text-white"><div className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24"><Reveal as="blockquote" className="max-w-4xl font-display text-2xl font-medium leading-[1.35] md:text-[38px]">“Keep your certificates, internship letters and course results together so you can document your experience when applying for a position.”</Reveal></div></section>
     <StageNav next={{to:nav[5].to,label:nav[5].label}}/>
