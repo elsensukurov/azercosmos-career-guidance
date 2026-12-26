@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
             Legal
           </p>
           <h1 className="mt-2 font-display text-3xl font-bold text-ink">Privacy Policy</h1>
-          <p className="mt-2 text-sm text-slate">Last updated: November 2026</p>
+          <p className="mt-2 text-sm text-slate">Profile and learning records</p>
         </Reveal>
 
         <Reveal delay={80} className="mt-8 rounded-xl border border-dashed border-black/15 bg-card p-5 text-sm leading-relaxed text-slate">
@@ -50,6 +50,11 @@ export default function PrivacyPolicy() {
             <p className="mt-3 leading-relaxed text-slate">
               We try to collect as little as possible. Depending on how this
               site is configured and hosted, the following may apply:
+            </p>
+            <p className="mt-3 leading-relaxed text-slate">
+              Your optional photo and biography, completed activities, saved responses and approved certificate are stored with your account.
+              Academy administrators can review these records and the times you sign in and explicitly sign out.
+              Your portfolio is private. Keep downloaded copies on a device you trust.
             </p>
             <div className="mt-4 space-y-4">
               <div className="rounded-xl bg-card p-5">
@@ -129,9 +134,7 @@ export default function PrivacyPolicy() {
           <Reveal as="div">
             <h2 className="font-display text-xl font-semibold text-ink">5. Worksheets</h2>
             <p className="mt-3 leading-relaxed text-slate">
-              The worksheets open inside this site and cannot be downloaded
-              or printed. What you fill in is saved to your account as
-              described in section 3.
+              Your responses are saved to your account. You and academy administrators can download or print a copy of your saved responses from the portfolio.
             </p>
             <p className="mt-3 leading-relaxed text-slate">
               You (or an administrator) can ask for an AI summary of your

@@ -13,8 +13,7 @@ import { NoBackend, countFilled, fetchAnswers, isFillable, percent, saveAnswers,
 // ─────────────────────────────────────────────────────────────────────────
 // A worksheet inside the site: each page is an image of the PDF page with
 // fill-in fields placed over its blanks (positions from
-// shared/worksheet-fields.js). Answers save automatically. There is no
-// download or print — the PDFs themselves aren't published.
+// shared/worksheet-fields.js). Saved responses can be printed from the portfolio.
 //
 // Admins can open /worksheets/<id>?student=<userId> to read a student's
 // answers (read-only).
@@ -353,7 +352,7 @@ export default function Worksheet() {
       </div>
 
       {/* pages + Your answers side panel */}
-      <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
+      <p className="ws-print-note hidden p-10 text-center">To print saved responses, open My Profile and select View in your portfolio.</p>
       <div id="worksheet-pages" className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
         {sheet.course ? (
           <CoursePages key={docId} sheet={sheet} answers={answers} readOnly={readOnly} update={update} />

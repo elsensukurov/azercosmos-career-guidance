@@ -12,7 +12,7 @@ export const fillableIds = Object.keys(worksheets).filter(isFillable);
 // works without saving.
 export class NoBackend extends Error {}
 
-async function request(path, options = {}) {
+export async function request(path, options = {}) {
   const res = await fetch(path, { credentials: "same-origin", ...options });
   const isJson = (res.headers.get("content-type") || "").includes("application/json");
   if (!isJson) throw new NoBackend("No backend available.");
