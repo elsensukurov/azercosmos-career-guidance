@@ -1,5 +1,5 @@
 import Reveal from "../components/Reveal";
-import { site } from "../config/site";
+import { site, contactUrl } from "../config/site";
 
 export default function PrivacyPolicy() {
   return (
@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
               This website is operated by {site.organization}. If you have
               questions about this policy or about your data, you can reach
               us at{" "}
-              <a href={`mailto:${site.contactEmail}`} className="text-stage-2 underline">
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="text-stage-2 underline">
                 {site.contactEmail}
               </a>
               .
@@ -213,7 +213,7 @@ export default function PrivacyPolicy() {
             <p className="mt-3 leading-relaxed text-slate">
               For any question about this policy or your information, reach{" "}
               {site.organization} at{" "}
-              <a href={`mailto:${site.contactEmail}`} className="text-stage-2 underline">
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="text-stage-2 underline">
                 {site.contactEmail}
               </a>
               .

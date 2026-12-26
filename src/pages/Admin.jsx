@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { Check, Copy, Download, KeyRound, Search, Trash2, UserPlus, Users, Wand2 } from "lucide-react";
 import { goToLogin, useAuth } from "../auth/AuthContext";
 import AdminTabs from "../components/AdminTabs";
@@ -524,6 +524,7 @@ function AdminPanel({ me }) {
     <div className="bg-page-bg bg-space-grid">
       <section className="figma-admin-layout mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-6">
         <AdminTabs title="Manage" accent="accounts." />
+        <Link className="mb-5 inline-block font-semibold text-ink underline" to="/guide#stages">Edit programme dates and lesson plans</Link>
         <p className="max-w-2xl text-sm text-slate md:text-base">
           Each user needs an account. Passwords are visible only when you create or reset them. Share sign-in details securely with the account holder.
         </p>

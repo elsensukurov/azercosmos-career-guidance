@@ -31,7 +31,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     const raw = new pg.Client({ connectionString: DB_URL });
     await raw.connect();
     await raw.query(
-      "DROP TABLE IF EXISTS app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
+      "DROP TABLE IF EXISTS app_programme, app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
     );
     await raw.end();
 
@@ -140,6 +140,27 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     );
     alice = await cookieFor("alice@example.com", "alice-pass-1");
     bob = await cookieFor("bob@example.com", "bob-pass-12");
+  });
+
+  test("only admins publish the programme and concurrent edits are protected", async () => {
+    const { GET, PUT } = await import("../api/programme.js");
+    const { nav } = await import("../src/config/site.js");
+    const path = "/api/programme";
+    const stages = Object.fromEntries(nav.map(({ to }) => [to, { timing: "", plan: "" }]));
+    stages["/potential"] = { timing: "Week 1", plan: "Identify strengths" };
+    const body = { revision: 0, stages };
+    assert.equal((await call(GET, "GET", path, null)).status, 401);
+    assert.equal((await call(PUT, "PUT", path, alice, body)).status, 403);
+    assert.equal((await call(PUT, "PUT", path, admin, { ...body, stages: {} })).status, 400);
+    assert.equal((await call(PUT, "PUT", path, admin, body)).status, 200);
+    assert.equal((await call(PUT, "PUT", path, admin, body)).status, 409);
+    assert.deepEqual((await call(GET, "GET", path, bob)).body, { stages, revision: 1 });
+    body.revision = 1;
+    stages["/potential"].plan = "x".repeat(601);
+    assert.equal((await call(PUT, "PUT", path, admin, body)).status, 400);
+    stages["/potential"] = { timing: "", plan: "" };
+    assert.equal((await call(PUT, "PUT", path, admin, body)).body.revision, 2);
+    assert.equal((await call(PUT, "PUT", path, admin, body)).status, 409);
   });
 
   test("profile, reading, history and approved files are account-scoped", async () => {

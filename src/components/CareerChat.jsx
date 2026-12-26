@@ -3,7 +3,7 @@ import { Loader2, MessageCircle, RotateCcw, Send, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import MiniMarkdown from "./MiniMarkdown";
 import { NoBackend, chatAvailable, sendChat } from "../worksheets/api";
-import { site } from "../config/site";
+import { contactUrl } from "../config/site";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Career helper: a floating chat on every page. Answers come from
@@ -269,7 +269,7 @@ export default function CareerChat() {
           </> : (
             <div className="flex-1 px-5 py-6 text-sm text-slate" role="status">
               {available === null ? "Connecting to the career helper…" : (
-                <>The career helper is currently unavailable. Contact <a className="underline" href={`mailto:${site.contactEmail}`}>Space Academy</a> for help.</>
+                <>The career helper is currently unavailable. Contact <a className="underline" href={contactUrl} target="_blank" rel="noopener noreferrer">Space Academy</a> for help.</>
               )}
             </div>
           )}
