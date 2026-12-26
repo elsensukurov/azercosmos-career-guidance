@@ -1,3 +1,4 @@
+import CoursePages from "../components/CoursePages";
 import { touchFeedback } from "../interactions/touchFeedback";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
@@ -228,6 +229,9 @@ export default function Worksheet() {
   const filled = countFilled(answers);
   const pct = percent(filled, sheet.fieldCount);
   let back = { to: doc.stagePath, label: doc.stage };
+  if (state?.fromBooks) {
+    back = { to: doc.stagePath + (fillable ? "?book=workbook#books" : "?book=student#books"), label: fillable ? "Workbook" : "Student Book" };
+  }
   if (student) {
     back = { to: "/admin/progress", label: "Progress" };
   } else if (state?.fromDirectory) {
@@ -308,7 +312,7 @@ export default function Worksheet() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <SaveStatus status={status} error={error} />
-            {fillable && (
+            {fillable && !sheet.course && (
               <div className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium" role="group" aria-label="Answer view">
                 <button
                   type="button"
@@ -351,6 +355,9 @@ export default function Worksheet() {
       {/* pages + Your answers side panel */}
       <p className="ws-print-note hidden p-10 text-center">Printing is turned off for worksheets.</p>
       <div id="worksheet-pages" className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10">
+        {sheet.course ? (
+          <CoursePages key={docId} sheet={sheet} answers={answers} readOnly={readOnly} update={update} />
+        ) : (
         <div className={fillable && panelMode === "list" ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="ws-pages min-w-0 overflow-x-auto">
             <div className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}>
@@ -451,6 +458,7 @@ export default function Worksheet() {
             </aside>
           )}
         </div>
+        )}
 
         {["ready", "pending", "saving", "saved", "error", "readonly"].includes(status) && (
           <div className="mx-auto mt-8 max-w-4xl">

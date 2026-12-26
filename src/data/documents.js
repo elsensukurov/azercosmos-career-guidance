@@ -1,3 +1,4 @@
+import { course } from "../../shared/course/index.js";
 // ─────────────────────────────────────────────────────────────────────────
 // DOCUMENTS
 // Organized by the page they belong to. Each stage page pulls its own
@@ -12,7 +13,7 @@
 //   3. Add an entry in the relevant section below.
 // ─────────────────────────────────────────────────────────────────────────
 
-export const documentsByPage = {
+const existing = {
 
   getStarted: [
     {
@@ -116,6 +117,10 @@ export const documentsByPage = {
     },
   ],
 };
+
+export const documentsByPage = Object.fromEntries(
+  Object.entries(existing).map(([stage, items]) => [stage, [...items, ...course[stage]]]),
+);
 
 // Flat list used on the central Documents page (all items in one place)
 export const documents = Object.entries(documentsByPage).map(([key, items]) => ({

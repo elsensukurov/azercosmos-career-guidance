@@ -1,8 +1,8 @@
 import { goToLogin } from "../auth/AuthContext";
 import { documentById, documents } from "../data/documents";
-import worksheets from "../../shared/worksheet-fields.js";
+import worksheets from "../../shared/catalogue.js";
 
-// ── Worksheet catalogue (generated from the PDFs) ─────────────────────────
+// ── Worksheet catalogue (existing and native) ─────────────────────────
 export { worksheets };
 export const isFillable = (id) => (worksheets[id]?.fieldCount ?? 0) > 0;
 export const fillableIds = Object.keys(worksheets).filter(isFillable);
@@ -92,7 +92,7 @@ export const sendChat = (messages) =>
 export const countFilled = (answers) =>
   Object.values(answers).filter((v) => v === true || (typeof v === "string" && v.trim() !== "")).length;
 
-export const percent = (filled, total) => (total ? Math.round((filled / total) * 100) : 0);
+export const percent = (filled, total) => (total ? (filled >= total ? 100 : Math.min(99, Math.round((filled / total) * 100))) : 0);
 
 export function worksheetStatus(id, progress) {
   if (!isFillable(id)) return "read";

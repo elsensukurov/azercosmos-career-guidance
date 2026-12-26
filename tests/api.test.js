@@ -309,6 +309,24 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal(a.progress[DOC].filled, 2);
   });
 
+  test("multi-page workbook answers persist for the owner and are read-only for an administrator", async () => {
+    const doc = "pass-compare";
+    const answers = { "p12-self0": "Agree", "p13-best": "Building models" };
+    const id = (await call(api.me.GET, "GET", "/api/auth/me", bob)).body.user.id;
+    const saved = await call(api.worksheets.PUT, "PUT", "/api/worksheets", bob, { doc, answers });
+    assert.equal(saved.body.filled, 2);
+    const path = "/api/worksheets?doc=" + doc;
+    assert.deepEqual((await call(api.worksheets.GET, "GET", path, bob)).body.answers, answers);
+    const adminView = await call(api.worksheets.GET, "GET", path + "&user=" + id, admin);
+    assert.equal(adminView.body.readOnly, true);
+    assert.deepEqual(adminView.body.answers, answers);
+    const other = await call(api.worksheets.GET, "GET", path + "&user=" + id, alice);
+    assert.equal(other.status, 403);
+    const { progress } = (await call(api.worksheets.GET, "GET", "/api/worksheets", bob)).body;
+    assert.equal(progress[doc].filled, 2);
+    assert.equal(progress[doc].total, saved.body.total);
+  });
+
   test("deleting a student also deletes their summaries", async () => {
     const pool = await db.getDb();
     const aliceId = (await call(api.me.GET, "GET", "/api/auth/me", alice)).body.user.id;

@@ -27,7 +27,8 @@ function DirectoryRow({ doc, color, status, pct, delay }) {
       className="group flex touch-manipulation items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-5 lg:gap-7 lg:py-4"
     >
       <span className={`grid h-[62px] w-[50px] shrink-0 place-items-center rounded-[14px] lg:h-[76px] lg:w-[64px] lg:rounded-[16px] ${accent}`}>
-        <img src={`/worksheet-pages/${doc.id}/1.webp`} alt="" loading="lazy" className="h-[46px] w-8 rounded-[3px] object-cover object-top shadow-md lg:h-[57px] lg:w-10" />
+        {doc.course ? (status === "read" ? <BookOpen aria-hidden="true" /> : <PencilLine aria-hidden="true" />) :
+          <img src={`/worksheet-pages/${doc.id}/1.webp`} alt="" loading="lazy" className="h-[46px] w-8 rounded-[3px] object-cover object-top shadow-md lg:h-[57px] lg:w-10" />}
       </span>
       <span className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-3">
         <span className="block min-w-0">

@@ -1,3 +1,4 @@
+import StageBooks from "../components/StageBooks";
 import { stageMetaByKey } from "../config/stageMeta";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -8,7 +9,7 @@ import Reveal from "../components/Reveal";
 import DocumentCard from "../components/DocumentCard";
 import AiSummary from "../components/AiSummary";
 import { nav } from "../config/site";
-import { documentById, documents } from "../data/documents";
+import { documentById, documents, documentsByPage } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
 import { fillableIds, percent, worksheetStatus } from "../worksheets/api";
 
@@ -41,7 +42,8 @@ export default function Documents() {
   return <div className="figma-stage-page bg-page-bg bg-constellations">
     <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Review your worksheets and saved responses."/>
     <section className="stage-content pt-14 md:pt-20 lg:pt-[112px]">
-      <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All {counts.all} worksheets</h2>
+      <StageBooks items={documentsByPage.documents} progress={progress} />
+      <h2 className="mt-16 text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All learning materials ({counts.all})</h2>
       <div className="mt-7 flex flex-wrap gap-2 lg:mt-[43px]" role="tablist" aria-label="Filter worksheets">
         {FILTERS.map(({ id, label }) => (
           <button
@@ -57,20 +59,20 @@ export default function Documents() {
           </button>
         ))}
       </div>
-      {filteredGroups.length === 0 && <p className="mt-8 rounded-2xl border border-line bg-paper p-7 text-sm text-slate">No worksheets in this category yet.</p>}
+      {filteredGroups.length === 0 && <p className="mt-8 rounded-2xl border border-line bg-paper p-7 text-sm text-slate">No materials in this category yet.</p>}
       <div className="mt-8 space-y-[16px] lg:mt-9">
         {filteredGroups.map(({ category, items }) => {
           const stage = nav.find(({ to }) => to === documentById[items[0].id].stagePath);
           return (
-            <Reveal key={category} data-stage={stage.color} className="rounded-[30px] bg-paper px-4 pt-5 pb-1 shadow-lg md:px-8 md:pt-8">
+            <div key={category} data-stage={stage.color} className="rounded-[30px] bg-paper px-4 pt-5 pb-1 shadow-lg md:px-8 md:pt-8">
               <div className="flex items-baseline justify-between gap-3 border-b border-line pb-4">
                 <h3 className="stage-ink text-xl font-bold leading-[1.08] tracking-[-.035em] lg:text-[27.36px]">{stage.label}</h3>
-                <span className="shrink-0 text-xs text-slate lg:text-[14px]">{items.length} worksheet{items.length === 1 ? "" : "s"}</span>
+                <span className="shrink-0 text-xs text-slate lg:text-[14px]">{items.length} item{items.length === 1 ? "" : "s"}</span>
               </div>
               <div className="divide-y divide-line">
-                {items.map((doc, i) => <DocumentCard key={doc.id} doc={doc} progress={progress} delay={i * 40} color={stage.color} variant="directory" />)}
+                {items.map((doc, i) => <DocumentCard key={doc.id} doc={doc} progress={progress} delay={Math.min(i, 4) * 40} color={stage.color} variant="directory" />)}
               </div>
-            </Reveal>
+            </div>
           );
         })}
       </div>
