@@ -36,10 +36,25 @@ const iconGroups = [
   },
 ];
 
+// Add the academy's confirmed dates and duration for each stage here.
+const schedule = {
+  "/get-started": "",
+  "/potential": "",
+  "/practical-phases": "",
+  "/training": "",
+  "/documents": "",
+  "/conclusion": "",
+};
+
 const instructions = [
+  ["Study the examples", "Open the Student Book in each stage. After reading a section, return to the list and select “Mark as read”. You can clear the tick if you need to revisit it."],
+  ["Work through the activities", "Open the Workbook. Start with Level A where available, then continue to Level B. Use Next and Previous to move between pages of the same task."],
   ["Open an activity", "Choose a stage and select a worksheet. “Read online” indicates a reference page. For an interactive worksheet, select a field and enter your response."],
   ["Check that your work is saved", "Wait for “All changes saved” before leaving the worksheet. If saving fails, keep the page open and check your connection. Academy administrators can review saved responses."],
-  ["Keep your notes together", "Checklist selections and short reflection notes stay in this browser. Keep a separate copy if you plan to use another device."],
+  ["Track completed activities", "A worksheet receives a green tick when all response fields are complete. In Practical Phases, tick the placement box after you finish your placement. Reading and placement ticks are saved to your account."],
+  ["Use your portfolio", "Open My Profile from your account menu. Select View to read your saved responses, download a PDF or print a copy. To make changes, return to the Workbook."],
+  ["Receive your certificate", "The academy reviews your work and publishes your certificate in My Profile once it has approved your completion."],
+  ["Keep your notes together", "Preparation checklists and short reflection notes stay in this browser. Keep a separate copy if you plan to use another device."],
   ["Review your progress", "The percentage shows how many response fields you have completed. Reading pages have no fields. Open Documents and select “In progress” to resume a worksheet."],
 ];
 
@@ -83,6 +98,7 @@ export default function Guide() {
                     <ArrowUpRight aria-hidden="true" size={20} />
                   </div>
                   <p className="mt-4 leading-relaxed text-slate">{outcomes[to]}</p>
+                  {schedule[to] && <p className="mt-2 font-semibold">{schedule[to]}</p>}
                 </Link>
               </li>
             ))}
