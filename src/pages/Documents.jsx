@@ -32,6 +32,7 @@ function overall(progress) {
 export default function Documents() {
   const progress = useProgress();
   const [filter, setFilter] = useState("all");
+  const [readIds, setReadIds] = useState(null);
   const stats = overall(progress);
   const counts = useMemo(() => {
     const map = {all:0,progress:0,"not-started":0,complete:0,read:0};
@@ -42,7 +43,7 @@ export default function Documents() {
   return <div className="figma-stage-page bg-page-bg bg-constellations">
     <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Review your worksheets and saved responses."/>
     <section className="stage-content pt-14 md:pt-20 lg:pt-[112px]">
-      <StageBooks items={documentsByPage.documents} progress={progress} />
+      <StageBooks items={documentsByPage.documents} progress={progress} onSaved={setReadIds} />
       <h2 className="mt-16 text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All learning materials ({counts.all})</h2>
       <div className="mt-7 flex flex-wrap gap-2 lg:mt-[43px]" role="tablist" aria-label="Filter worksheets">
         {FILTERS.map(({ id, label }) => (
@@ -70,7 +71,7 @@ export default function Documents() {
                 <span className="shrink-0 text-xs text-slate lg:text-[14px]">{items.length} item{items.length === 1 ? "" : "s"}</span>
               </div>
               <div className="divide-y divide-line">
-                {items.map((doc, i) => <DocumentCard key={doc.id} doc={doc} progress={progress} delay={Math.min(i, 4) * 40} color={stage.color} variant="directory" />)}
+                {items.map((doc, i) => <DocumentCard markedRead={(readIds ?? progress?.completed)?.includes(doc.id)} key={doc.id} doc={doc} progress={progress} delay={Math.min(i, 4) * 40} color={stage.color} variant="directory" />)}
               </div>
             </div>
           );

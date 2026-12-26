@@ -16,11 +16,14 @@ function Contents({ items, progress, title, workbook, mark }) {
           const entry = progress?.[doc.id];
           const complete = entry && entry.filled >= entry.total;
           return (
-            <li key={doc.id} className="flex flex-col gap-2">
+            <li
+              key={doc.id}
+              className="flex flex-col rounded-[24px] border border-line bg-paper transition-shadow hover:shadow-md"
+            >
               <Link
                 to={`/worksheets/${doc.id}`}
                 state={{ fromBooks: true }}
-                className="group flex flex-1 gap-4 rounded-[24px] border border-line bg-paper p-5 transition-shadow hover:shadow-md sm:p-7"
+                className="group flex flex-1 gap-3 rounded-[24px] p-5 focus-visible:outline-stage-1 sm:gap-4 sm:p-7"
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card font-display font-bold text-ink">
                   {String(i + 1).padStart(2, "0")}
@@ -29,29 +32,27 @@ function Contents({ items, progress, title, workbook, mark }) {
                   <h4 className="font-display text-lg font-semibold leading-tight text-ink">
                     {doc.title}
                   </h4>
-                  <p className="mb-5 mt-2 text-sm leading-relaxed text-slate">
+                  <p className="mt-2 text-sm leading-relaxed text-slate">
                     {doc.description}
                   </p>
-                  <div className="mt-auto flex flex-wrap items-center gap-2 text-xs font-semibold text-slate">
-                    {complete && (
-                      <CheckCircle2
-                        size={16}
-                        className="text-emerald-600"
-                        aria-hidden="true"
-                      />
-                    )}
-                    {workbook
-                      ? progress
-                        ? progressLabel(entry)
-                        : "Fill in online"
-                      : "Read online"}
-                    {doc.course && (
-                      <span className="rounded-full bg-card px-3 py-1">
-                        {doc.pages.length}{" "}
-                        {doc.pages.length === 1 ? "page" : "pages"}
-                      </span>
-                    )}
-                  </div>
+                  {workbook && (
+                    <div className="mt-auto pt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate">
+                      {complete && (
+                        <CheckCircle2
+                          size={16}
+                          className="text-emerald-600"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {progress ? progressLabel(entry) : "Fill in online"}
+                      {doc.course && (
+                        <span className="rounded-full bg-card px-3 py-1">
+                          {doc.pages.length}{" "}
+                          {doc.pages.length === 1 ? "page" : "pages"}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
                 <ArrowUpRight
                   size={20}
@@ -59,7 +60,18 @@ function Contents({ items, progress, title, workbook, mark }) {
                   className="shrink-0 text-ink"
                 />
               </Link>
-              {!workbook && mark(doc.id, "Mark as read", doc.title)}
+              {!workbook && (
+                <div className="mx-5 flex flex-wrap items-center justify-between gap-2 border-t border-line py-3 sm:mx-7">
+                  <span className="inline-flex items-center gap-2 text-sm text-slate">
+                    <BookOpen size={16} aria-hidden="true" />
+                    {doc.course
+                      ? doc.pages.length +
+                        (doc.pages.length === 1 ? " page" : " pages")
+                      : "Read online"}
+                  </span>
+                  {mark(doc.id, "Mark as read", doc.title)}
+                </div>
+              )}
             </li>
           );
         })}
@@ -68,18 +80,19 @@ function Contents({ items, progress, title, workbook, mark }) {
   );
 }
 
-export default function StageBooks({ items, progress }) {
+export default function StageBooks({ items, progress, onSaved }) {
   const [marks, setMarks] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const done = marks ?? progress?.completed ?? [];
   async function change(id, checked) {
-    setMarks(checked ? [...done, id] : done.filter(key => key !== id));
+    setMarks(checked ? [...done, id] : done.filter((key) => key !== id));
     setBusy(true);
     setError("");
     try {
       const result = await writeProfile({ action: "mark", id, done: checked });
       setMarks(result.completed);
+      onSaved?.(result.completed);
     } catch (e) {
       setMarks(done);
       setError(e.message);
@@ -88,18 +101,31 @@ export default function StageBooks({ items, progress }) {
     }
   }
   function mark(id, label, name) {
+    const checked = done.includes(id);
     return (
-      <label className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-ink has-checked:text-emerald-700">
+      <label
+        className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-stage-1 has-[:disabled]:cursor-wait ${checked ? "bg-[#e0f2e6] text-[#176139]" : "bg-card text-ink hover:bg-stage-1/15"}`}
+      >
         <input
           type="checkbox"
           aria-label={label + " " + name}
-          className="size-5 accent-emerald-600"
-          checked={done.includes(id)}
+          className="sr-only"
+          checked={checked}
           disabled={busy || !progress}
           onChange={(e) => change(id, e.target.checked)}
         />
-        {done.includes(id)
-          ? "✓ " + (id === "placement" ? "Placement completed" : "Read")
+        {checked ? (
+          <CheckCircle2 size={18} aria-hidden="true" />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="size-[18px] shrink-0 rounded-full border-2 border-current opacity-60"
+          />
+        )}
+        {checked
+          ? id === "placement"
+            ? "Placement completed"
+            : "Read"
           : label}
       </label>
     );
@@ -179,21 +205,33 @@ export default function StageBooks({ items, progress }) {
       {error && <p role="alert">{error}</p>}
       {progress && (
         <div className="mt-6 rounded-2xl bg-paper border border-line p-5">
-          <p className="font-semibold text-ink">
-            {completed === total
-              ? "✓ Stage complete"
-              : completed + " of " + total + " activities complete"}
-          </p>
-          <progress
-            className="mt-2 w-full accent-emerald-600"
+          <div className="flex items-center justify-start gap-2 font-semibold text-ink max-sm:pr-7 max-sm:text-sm sm:justify-between">
+            <p aria-live="polite">
+              {completed === total
+                ? "✓ Stage complete"
+                : completed + " of " + total + " activities complete"}
+            </p>
+            <span className="tabular-nums max-sm:order-first max-sm:text-sm">
+              {Math.round((completed * 100) / total)}%
+            </span>
+          </div>
+          <div
+            role="progressbar"
             aria-label="Stage activities"
-            max={total}
-            value={completed}
-          />
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-valuenow={completed}
+            className="my-3 h-2.5 overflow-hidden rounded-full bg-line"
+          >
+            <div
+              className="h-full rounded-full bg-emerald-600 motion-safe:transition-[width]"
+              style={{ width: (completed * 100) / total + "%" }}
+            />
+          </div>
           <p className="text-sm text-slate">
-            Includes reading, finished worksheets
-            {practical ? " and your placement" : ""}. The worksheet percentage
-            counts individual responses.
+            Each reading and completed worksheet counts as one activity.
+            {practical ? " Your placement also counts as one activity." : ""}{" "}
+            Worksheet progress below measures individual responses.
           </p>
         </div>
       )}

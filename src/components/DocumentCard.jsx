@@ -14,7 +14,8 @@ const colorMap = {
   "stage-6": "bg-stage-6/12 text-stage-6",
 };
 
-function DirectoryRow({ doc, color, status, pct, delay }) {
+function DirectoryRow({ doc, markedRead, color, status, pct, delay }) {
+  const finished = status === "complete" || markedRead;
   const { bg } = stageClasses[color];
   const accent = colorMap[color];
   return (
@@ -44,10 +45,10 @@ function DirectoryRow({ doc, color, status, pct, delay }) {
               <span className="stage-ink font-semibold" aria-label={`${pct}% filled in`}>{pct}%</span>
             </>
           ) : (
-            <span className={`inline-flex min-h-7 items-center gap-1.5 rounded-full px-3 text-xs lg:min-h-[34px] lg:px-3.5 lg:text-[13.5px] ${status === "complete" ? "bg-[#e0f2e6] text-[#176139]" : status === "read" ? "bg-card text-slate" : "border border-line text-slate"}`}>
-              {status === "read" && <BookOpen size={14} aria-hidden="true" />}
-              {status === "complete" && <CheckCircle2 size={14} aria-hidden="true" />}
-              {status === "read" ? "Read online" : status === "complete" ? "Complete" : "Not started"}
+            <span className={`inline-flex min-h-7 items-center gap-1.5 rounded-full px-3 text-xs lg:min-h-[34px] lg:px-3.5 lg:text-[13.5px] ${finished ? "bg-[#e0f2e6] text-[#176139]" : status === "read" ? "bg-card text-slate" : "border border-line text-slate"}`}>
+              {status === "read" && !markedRead && <BookOpen size={14} aria-hidden="true" />}
+              {finished && <CheckCircle2 size={14} aria-hidden="true" />}
+              {markedRead ? "Read" : status === "read" ? "Read online" : status === "complete" ? "Complete" : "Not started"}
             </span>
           )}
         </span>
@@ -61,11 +62,11 @@ function DirectoryRow({ doc, color, status, pct, delay }) {
 
 // One document in a list: opens the in-site viewer. Fill-in worksheets
 // show the student's progress; the rest are marked as reading.
-export default function DocumentCard({ doc, progress, color = "stage-2", delay = 0, surface = "bg-paper hover:bg-paper-dim", variant = "stage" }) {
+export default function DocumentCard({ doc, markedRead, progress, color = "stage-2", delay = 0, surface = "bg-paper hover:bg-paper-dim", variant = "stage" }) {
   const p = progress?.[doc.id];
   const status = worksheetStatus(doc.id, p);
   const pct = p ? percent(p.filled, p.total) : 0;
-  if (variant === "directory") return <DirectoryRow doc={doc} status={status} pct={pct} color={color} delay={delay} />;
+  if (variant === "directory") return <DirectoryRow markedRead={markedRead} doc={doc} status={status} pct={pct} color={color} delay={delay} />;
   const accent = colorMap[color] ?? colorMap["stage-2"];
 
   return (
