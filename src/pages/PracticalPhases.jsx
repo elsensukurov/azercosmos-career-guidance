@@ -108,6 +108,8 @@ export default function PracticalPhases() {
         </div>
       </section>
 
+      <PageDownloads items={documentsByPage.practicalPhases} color="stage-3" progressImage="/photos/home-hero.jpg" />
+
       <section className="stage-quote bg-stage-3 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
           <Reveal as="blockquote" className="max-w-[900px] font-display text-[clamp(28px,3.2vw,48px)] font-medium leading-[1.16] tracking-[-0.035em]">
@@ -116,7 +118,6 @@ export default function PracticalPhases() {
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.practicalPhases} color="stage-3" progressImage="/photos/home-hero.jpg" />
       <StageNav next={{ to: nav[3].to, label: nav[3].label }} />
     </div>
   );
