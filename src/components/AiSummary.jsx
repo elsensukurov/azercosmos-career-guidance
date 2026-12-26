@@ -92,7 +92,7 @@ export default function AiSummary({ docId, userId, edits = 0, busy = false, colo
             <h2 id={`ai-summary-${docId || "all"}`} className="font-display text-lg font-bold text-ink">
               {heading}
             </h2>
-            <p className="text-xs text-slate">A short read of what the answers show, with ideas for next steps.</p>
+            <p className="text-xs text-slate">Review the main findings and suggested next steps.</p>
           </div>
         </div>
         {state.phase !== "loading" && !unavailable && !(empty && !summary) && (
@@ -114,18 +114,18 @@ export default function AiSummary({ docId, userId, edits = 0, busy = false, colo
         {state.phase !== "loading" && !summary && !working && !state.error && (
           <p className="mt-4 text-sm leading-relaxed text-slate">
             {unavailable
-              ? "AI summaries aren't set up on this site yet."
+              ? "AI summaries are not yet available."
               : empty
                 ? forStudent
-                  ? "Nothing is filled in yet, so there is nothing to summarise."
-                  : "Fill in some answers first — then you can get a short summary of what they show."
+                  ? "There are no saved responses to summarise."
+                  : "Save your responses before requesting a summary."
                 : forStudent
                   ? "Get a short summary of what these answers show."
                   : "Get a short summary of what your answers show, with ideas for next steps."}
           </p>
         )}
 
-        {working && !summary && <p className="mt-4 text-sm text-slate">Reading the answers and writing a summary — this takes a few seconds.</p>}
+        {working && !summary && <p className="mt-4 text-sm text-slate">Analysing responses and preparing your summary…</p>}
 
         {state.error && (
           <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-[#fdecec] px-4 py-3 text-sm text-[#9b1c1d]">
@@ -153,8 +153,7 @@ export default function AiSummary({ docId, userId, edits = 0, busy = false, colo
           </div>
           <p className="text-xs text-slate">
             {outdated ? "The answers have changed since this summary was written. " : ""}
-            Written by AI from the saved answers{data.generatedAt ? ` on ${formatDate(data.generatedAt)}` : ""} — it can make
-            mistakes.
+            AI generated this summary from the saved responses{data.generatedAt ? ` on ${formatDate(data.generatedAt)}` : ""}. Check the summary for errors.
           </p>
         </div>
       )}

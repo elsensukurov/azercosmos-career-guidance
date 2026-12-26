@@ -9,7 +9,7 @@ export default function useProgress() {
   useEffect(() => {
     let alive = true;
     fetchProgress()
-      .then((data) => alive && setProgress(data.progress))
+      .then((data) => alive && setProgress({ ...data.progress, completed: data.completed ?? [] }))
       .catch(() => {});
     return () => {
       alive = false;

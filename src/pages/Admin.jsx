@@ -135,7 +135,7 @@ function AddOne({ onDone }) {
         setForm({ ...empty, role: form.role });
         onDone();
       } else {
-        setError(data.skipped[0]?.reason || "Couldn't create the account.");
+        setError(data.skipped[0]?.reason || "Unable to create the account.");
       }
     } catch (err) {
       setError(err.message);
@@ -173,7 +173,7 @@ function AddOne({ onDone }) {
         {error && <Notice type="error">{error}</Notice>}
         {created && (
           <Notice type="ok">
-            Account created. Share these sign-in details with the person now — the password can't be shown again later.
+            Account created. Share the sign-in details securely. The password is visible only once.
             <Credentials email={created.email} password={created.password} />
           </Notice>
         )}
@@ -235,7 +235,7 @@ function AddMany({ onDone }) {
       </h2>
       <p className="mt-1 text-sm text-slate">
         One student per line: <code className="rounded bg-paper px-1">email, name, password</code>. Name and password are
-        optional — a password is generated when left out. You can paste straight from Excel.
+        optional. Leave the password field blank to generate a password automatically. You can paste rows from Excel.
       </p>
       <textarea
         value={text}
@@ -271,7 +271,7 @@ function AddMany({ onDone }) {
                 >
                   <Download size={14} aria-hidden="true" /> Download sign-in details (CSV)
                 </button>
-                <span className="text-xs">Download now — passwords can't be shown again later.</span>
+                <span className="text-xs">Download the file now. Passwords are visible only once.</span>
               </div>
             )}
           </Notice>
@@ -314,7 +314,7 @@ function UserRow({ u, me, onChange }) {
   const toggleActive = () =>
     run(async () => {
       await api("PATCH", { body: { id: u.id, active: !u.active } });
-      setNote({ type: "ok", text: u.active ? "Account disabled — they're signed out and can't sign in." : "Account enabled." });
+      setNote({ type: "ok", text: u.active ? "Account disabled. The user has been signed out and cannot sign in." : "Account enabled." });
       onChange();
     });
 
@@ -421,7 +421,7 @@ function UserRow({ u, me, onChange }) {
             {mode === "delete" && (
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="text-ink">
-                  Delete <b>{u.email}</b>? This can't be undone.
+                  Delete <b>{u.email}</b>? This action cannot be reversed.
                 </span>
                 <button type="button" className={`${primaryBtn} bg-stage-5`} disabled={busy} onClick={remove}>
                   Delete account
@@ -525,8 +525,7 @@ function AdminPanel({ me }) {
       <section className="figma-admin-layout mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-6">
         <AdminTabs title="Manage" accent="accounts." />
         <p className="max-w-2xl text-sm text-slate md:text-base">
-          Everyone needs an account to open this site. Passwords are stored encrypted, so you only see them when you create or
-          reset them — pass them on to the person straight away.
+          Each user needs an account. Passwords are visible only when you create or reset them. Share sign-in details securely with the account holder.
         </p>
         {users && (
           <p className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">

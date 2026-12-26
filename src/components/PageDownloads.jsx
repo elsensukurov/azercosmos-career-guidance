@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import DocumentCard from "./DocumentCard";
+import StageBooks from "./StageBooks";
 import useProgress from "../worksheets/useProgress";
 import { fillableIds, isFillable, percent, progressLabel } from "../worksheets/api";
 
@@ -24,9 +24,11 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
 
   return (
     <section>
-      <div className="stage-content mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16 lg:pt-[112px]">
+      <div className="stage-content mx-auto max-w-5xl px-5 pb-12 md:px-8 md:pb-16 lg:pb-[112px]">
+        <StageBooks items={items} progress={progress} />
+
         {/* Stage Progress + Photo Bento */}
-        <Reveal className="mb-12 grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:mb-[106px]">
+        <Reveal className="mt-12 grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:mt-[106px]">
           <div className="flex flex-col justify-between rounded-[30px] border border-line bg-paper p-6 shadow-sm lg:min-h-[340px] lg:p-[34px]">
             <div>
               <h2 className="font-display text-base font-semibold text-ink">Your progress</h2>
@@ -35,9 +37,9 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
               </p>
             </div>
             <ul className="mt-5 divide-y divide-line text-sm">
-              {items.map((doc) => {
+              {items.filter(doc => isFillable(doc.id)).map((doc) => {
                 const p = progress?.[doc.id];
-                const status = isFillable(doc.id) ? (progress ? progressLabel(p) : "Fill in online") : "Read online";
+                const status = progress ? progressLabel(p) : "Fill in online";
                 return (
                   <li key={doc.id} className="flex items-center justify-between gap-4 py-2.5">
                     <span className="min-w-0 truncate font-medium text-ink">{doc.title}</span>
@@ -57,16 +59,6 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
             />
           </div>
         </Reveal>
-
-        <Reveal as="h2" className="font-display text-2xl font-bold tracking-tight text-ink lg:text-[56px]">
-          Worksheets for this stage
-        </Reveal>
-
-        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((doc) => (
-            <DocumentCard key={doc.id} doc={doc} progress={progress} color={color} variant="stage" />
-          ))}
-        </div>
       </div>
     </section>
   );

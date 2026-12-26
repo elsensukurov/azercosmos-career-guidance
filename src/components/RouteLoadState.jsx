@@ -42,7 +42,7 @@ export class RouteLoadBoundary extends Component {
     return (
       <div className="grid min-h-[50vh] place-items-center p-4 text-center text-sm text-slate">
         <div>
-          <p role="alert">This page couldn’t load.</p>
+          <p role="alert">This page could not be loaded.</p>
           <ReloadPage />
         </div>
       </div>

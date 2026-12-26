@@ -87,7 +87,7 @@ export default function Home() {
                     />
                   </div>
                   <p className="mt-2.5 text-xs text-white/80">
-                    {percent(nextItem.filled, nextItem.total)}% filled in · {nextItem.filled} of {nextItem.total} blanks
+                    {percent(nextItem.filled, nextItem.total)}% filled in · {nextItem.filled} of {nextItem.total} fields
                   </p>
                 </>
               )}
@@ -112,7 +112,7 @@ export default function Home() {
             <p className="font-display text-base font-semibold text-slate lg:text-lg">Progress</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5">
               <span className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[72px]">{overallPct}<span className="text-[.42em]">%</span></span>
-              <span className="text-xs text-slate sm:text-sm">of the guide done</span>
+              <span className="text-xs text-slate sm:text-sm">of worksheet fields completed</span>
             </div>
 
             <div className="mt-4 divide-y divide-line border-t border-line">
@@ -152,7 +152,7 @@ export default function Home() {
       <section id="mission-path" className="home-content scroll-mt-32 py-8 lg:pt-[122px] lg:pb-0">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">
-            Your mission path.
+            Your career path.
           </h2>
         </Reveal>
 
@@ -202,9 +202,9 @@ export default function Home() {
       <section className="home-content py-10 sm:py-16 lg:pt-[145px] lg:pb-[112px]">
         <Reveal>
           <p className="home-editorial font-display font-bold text-ink">
-            <span>Read <img src="/photos/get-started-hero.jpg" alt="" loading="lazy" /> <span className="text-stage-2">the stage,</span></span>
-            <span><img src="/photos/potential-hero.jpg" alt="" loading="lazy" /> fill <span className="text-stage-4">it in,</span></span>
-            <span><span className="text-stage-5">reflect</span> <img src="/photos/practical-hero.jpg" alt="" loading="lazy" />.</span>
+            <span>Read <img src="/photos/get-started-hero.jpg" alt="" loading="lazy" /> <span className="text-stage-2">the guide,</span></span>
+            <span><img src="/photos/potential-hero.jpg" alt="" loading="lazy" /> apply <span className="text-stage-4">it,</span></span>
+            <span><span className="text-stage-5">and reflect.</span> <img src="/photos/practical-hero.jpg" alt="" loading="lazy" /></span>
           </p>
         </Reveal>
       </section>
@@ -219,7 +219,7 @@ export default function Home() {
         >
           <div>
             <h2 className="font-display text-2xl font-bold leading-none tracking-tight sm:text-3xl lg:text-[54px]">
-              Stuck? Just ask.
+              Career questions?
             </h2>
             <button
               type="button"
@@ -235,11 +235,11 @@ export default function Home() {
 
           <div className="space-y-3">
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
-              Which jobs fit someone who likes space and drawing?
+              Which careers combine space science and drawing?
             </div>
             <div className="max-w-lg rounded-2xl rounded-bl-sm border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/95">
-              Great mix! You could look at <strong>satellite image analyst</strong>,{" "}
-              <strong>mission graphics designer</strong> or <strong>3D visualisation</strong> for space agencies.
+              Consider <strong>satellite image analysis</strong>,{" "}
+              <strong>mission graphics design</strong> or <strong>3D visualisation</strong> for space agencies.
             </div>
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
               Which subjects are important for becoming an engineer?

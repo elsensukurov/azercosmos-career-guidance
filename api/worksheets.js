@@ -40,7 +40,8 @@ export const GET = handle(async (request) => {
     for (const r of rows) {
       if (progress[r.doc_id]) progress[r.doc_id] = { filled: r.filled, total: totalFor(r.doc_id), updatedAt: r.updated_at };
     }
-    return json({ progress, student });
+    const { rows: [record] } = await db.query("SELECT completed FROM app_profiles WHERE user_id=$1", [userId]);
+    return json({ progress, student, completed: record?.completed ?? [] });
   }
 
   assertWorksheet(docId);
