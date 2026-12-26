@@ -42,14 +42,14 @@ const iconGroups = [
 
 const instructions = [
   ["Study the examples", "Open the Student Book in each stage. After reading a section, return to the list and select “Mark as read”. You can clear the tick if you need to revisit it."],
-  ["Work through the activities", "Open the Workbook. Start with Level A where available, then continue to Level B. Use Next and Previous to move between pages of the same task."],
+  ["Work through the activities", "Open the Workbook. Where levels are shown, start with Level A and continue to Level B. Otherwise start with the first activity. Use Next and Previous to move between pages of the same task."],
   ["Open an activity", "Choose a stage and select a worksheet. “Read online” indicates a reference page. For an interactive worksheet, select a field and enter your response."],
   ["Check that your work is saved", "Wait for “All changes saved” before leaving the worksheet. If saving fails, keep the page open and check your connection. Academy administrators can review saved responses."],
   ["Track completed activities", "A worksheet receives a green tick when all response fields are complete. In Practical Phases, tick the placement box after you finish your placement. Reading and placement ticks are saved to your account."],
-  ["Use your portfolio", "Open My Profile from your account menu. Select View to read your saved responses, download a PDF or print a copy. To make changes, return to the Workbook."],
+  ["Use your portfolio", "Open My Profile from your account menu to see deadlines and mentor feedback. Select View to read your saved responses, download a PDF or print a copy. Choose Edit worksheet to make changes. Download portfolio PDF combines your saved worksheets."],
   ["Receive your certificate", "The academy reviews your work and publishes your certificate in My Profile once it has approved your completion."],
-  ["Keep your notes together", "Preparation checklists and short reflection notes stay in this browser. Keep a separate copy if you plan to use another device."],
-  ["Review your progress", "The percentage shows how many response fields you have completed. Reading pages have no fields. Open Documents and select “In progress” to resume a worksheet."],
+  ["Keep your notes together", "Preparation checklists and reflection notes sync to your account. If your connection drops, use the same browser and account to finish syncing before clearing browser data."],
+  ["Review your progress", "Stage progress counts finished activities, including reading and placement. Worksheet percentages count individual fields. Completion and mentor approval are separate. Open Documents and select “In progress” to resume a worksheet."],
 ];
 
 const title = "font-display text-3xl font-bold tracking-tight text-ink md:text-5xl";

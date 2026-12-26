@@ -1,29 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Pencil } from "lucide-react";
-import { useAuth } from "../auth/AuthContext";
-
-// These prompts are reflection notes, not worksheet fields. Keep them scoped
-// to the current browser and user; do not imply they have synced to Neon.
+import useNotes from "../worksheets/useNotes";
 export default function AnswerCards({ questions, stage, color = "stage-2" }) {
-  const { user } = useAuth();
-  const storageKey = `azc-reflections-v1:${user?.id ?? "guest"}:${stage}`;
-  const [answers, setAnswers] = useState({});
-  const [open, setOpen] = useState({});
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(storageKey) || "{}");
-      setAnswers(saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {});
-    } catch { setAnswers({}); }
-    setOpen({});
-  }, [storageKey]);
-
-  const update = (index, text) => {
-    const next = { ...answers, [index]: text };
-    setAnswers(next);
-    try { window.localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* Storage may be disabled. */ }
-  };
-
+  const [answers,update,message]=useNotes(stage);
+  const [open,setOpen]=useState({});
   const training = color === "stage-4";
   const linkColor = training ? "stage-ink" : "text-stage-2";
 
@@ -60,7 +40,7 @@ export default function AnswerCards({ questions, stage, color = "stage-2" }) {
                   placeholder="Write your thoughts here…"
                   className="w-full resize-y rounded-xl border border-line bg-page-bg p-3 text-sm text-ink outline-none focus:border-current"
                 />
-                <p className="mt-2 text-xs text-slate" role="status">Your responses are saved only on this device.</p>
+                <p className="mt-2 text-xs text-slate" role="status">{message || "Private notes sync to your account."}</p>
               </div>
             )}
           </div>

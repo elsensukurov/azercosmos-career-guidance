@@ -1,0 +1,14 @@
+import { request } from "./api";
+
+export const decisions = {
+  comment: "Mentor feedback",
+  approved: "Approved",
+  revise: "Changes requested",
+  updated: "Updated since review",
+};
+export const sendReview = (data) =>
+  request("/api/learning", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });

@@ -7,12 +7,25 @@ import { fetchProgress } from "./api";
 export default function useProgress() {
   const [progress, setProgress] = useState(null);
   useEffect(() => {
-    let alive = true;
-    fetchProgress()
-      .then((data) => alive && setProgress({ ...data.progress, completed: data.completed ?? [] }))
-      .catch(() => {});
+    let generation = 0;
+    function refresh() {
+      const current = ++generation;
+      fetchProgress()
+        .then((data) => {
+          if (generation === current)
+            setProgress({ ...data.progress, completed: data.completed ?? [] });
+        })
+        .catch(() => {});
+    }
+    function onSync({ detail }) {
+      if (detail.status === "saved" && detail.topic.startsWith("doc:"))
+        refresh();
+    }
+    window.addEventListener("learning-sync", onSync);
+    refresh();
     return () => {
-      alive = false;
+      generation++;
+      window.removeEventListener("learning-sync", onSync);
     };
   }, []);
   return progress;

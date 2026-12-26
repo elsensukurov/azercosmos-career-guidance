@@ -7,7 +7,8 @@ import {
   Printer,
   UserRound,
 } from "lucide-react";
-import { documents } from "../data/documents";
+import { decisions } from "../worksheets/reviews";
+import { documentById, documents } from "../data/documents";
 import {
   request,
   fetchAnswers,
@@ -287,6 +288,13 @@ function Work({ doc, name, student, progress }) {
         </span>
         <span className="text-sm underline">{rows ? "Close" : "View"}</span>
       </button>
+      <Link
+        className="inline-flex mt-2 text-sm font-semibold underline"
+        state={{ portfolio: true }}
+        to={"/worksheets/" + doc.id + (student ? "?student=" + student : "")}
+      >
+        {student ? "Review worksheet" : "Edit worksheet"}
+      </Link>
       {error && <p role="alert">{error}</p>}
       {rows && (
         <div className="mt-4 space-y-4 rounded-xl bg-card p-4">
@@ -315,6 +323,60 @@ function Work({ doc, name, student, progress }) {
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+function CombinedPDF({ student, name, profile, progress }) {
+  const [busy, working] = useState(false),
+    [error, say] = useState("");
+  async function download() {
+    working(true);
+    say("");
+    try {
+      const rows = [];
+      for (const group of documents) {
+        for (const doc of group.items) {
+          if (profile.completed.includes(doc.id))
+            rows.push({
+              section: group.category,
+              label: doc.title,
+              value: "Read",
+            });
+          if (!progress[doc.id]?.filled) continue;
+          const data = await fetchAnswers(doc.id, student);
+          const answers = entries(doc, data);
+          if (answers.length)
+            answers[0].section = group.category + " · " + doc.title;
+          rows.push(...answers);
+          if (data.review?.feedback)
+            rows.push({
+              label: "Mentor feedback",
+              value: data.review.feedback,
+            });
+        }
+      }
+      if (profile.completed.includes("placement"))
+        rows.push({
+          section: "Practical Phases",
+          label: "Placement",
+          value: "Completed",
+        });
+      if (!rows.length) throw Error("No saved responses yet.");
+      await exportWork("Career portfolio", name, rows, false);
+    } catch (e) {
+      say(e.message);
+    } finally {
+      working(false);
+    }
+  }
+  return (
+    <div className="mt-4">
+      <button disabled={busy} className={button} onClick={download}>
+        <Download size={16} />
+        {busy ? "Preparing portfolio…" : "Download portfolio PDF"}
+      </button>
+      <p role="alert">{error}</p>
     </div>
   );
 }
@@ -377,6 +439,44 @@ function Record({ student }) {
               Saved responses appear here automatically. Open a worksheet in the
               Workbook to edit it.
             </p>
+            {(saved.length > 0 || profile.completed.length > 0) && (
+              <CombinedPDF
+                student={student}
+                name={profile.name || profile.displayName}
+                profile={profile}
+                progress={progress}
+              />
+            )}
+            {Object.entries(progress)
+              .filter(([, p]) => p.review?.decision || p.review?.due)
+              .map(([id, { review: r }]) => (
+                <div key={id} className="mt-4 rounded-xl bg-card p-4 text-sm">
+                  <Link
+                    className="font-bold underline"
+                    state={{ portfolio: true }}
+                    to={
+                      "/worksheets/" +
+                      id +
+                      (student ? "?student=" + student : "")
+                    }
+                  >
+                    {documentById[id].title}
+                  </Link>
+                  {r.due && (
+                    <p className={r.overdue ? "font-bold text-red-600" : ""}>
+                      {r.overdue ? "Overdue" : "Due"} · {r.due}
+                    </p>
+                  )}
+                  {r.decision && (
+                    <p className="mt-1 font-semibold">
+                      {decisions[r.decision]}
+                    </p>
+                  )}
+                  <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                    {r.feedback}
+                  </p>
+                </div>
+              ))}
             {documents.map(({ category, items }) => {
               const work = items.filter((doc) => progress[doc.id]?.filled);
               const read = items.filter(

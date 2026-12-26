@@ -7,7 +7,7 @@ import { stageClasses } from "../config/colors";
 import { stageMetaByKey } from "../config/stageMeta";
 import { documentsByPage } from "../data/documents";
 import useProgress from "../worksheets/useProgress";
-import { fillableIds, findNextWorksheet, percent } from "../worksheets/api";
+import { activityStats, fillableIds, findNextWorksheet, percent } from "../worksheets/api";
 import SupportersGrid from "../components/SupportersGrid";
 import Reveal from "../components/Reveal";
 
@@ -23,17 +23,7 @@ const STAGE_CARDS = [
 function computeStageStats(progress) {
   const stats = {};
   for (const s of STAGE_CARDS) {
-    const docs = (documentsByPage[s.key] || []).filter((d) => fillableIds.includes(d.id));
-    let filled = 0;
-    let total = 0;
-    for (const d of docs) {
-      const p = progress?.[d.id];
-      if (p) {
-        filled += p.filled || 0;
-        total += p.total || 0;
-      }
-    }
-    stats[s.key] = { filled, total, pct: percent(filled, total) };
+    stats[s.key] = activityStats(documentsByPage[s.key], progress);
   }
   return stats;
 }
@@ -51,9 +41,8 @@ export default function Home() {
   };
 
   const allItems = fillableIds.map((id) => progress?.[id]).filter(Boolean);
-  const totalFilled = allItems.reduce((n, p) => n + p.filled, 0);
-  const totalBlanks = allItems.reduce((n, p) => n + p.total, 0);
-  const overallPct = percent(totalFilled, totalBlanks);
+  const stages=Object.values(stageStats);
+  const overallPct=percent(stages.reduce((n,s)=>n+s.completed,0),stages.reduce((n,s)=>n+s.total,0));
   const startedCount = allItems.filter((p) => p.filled > 0).length;
 
   return (
@@ -112,7 +101,7 @@ export default function Home() {
             <p className="font-display text-base font-semibold text-slate lg:text-lg">Progress</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5">
               <span className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[72px]">{overallPct}<span className="text-[.42em]">%</span></span>
-              <span className="text-xs text-slate sm:text-sm">of worksheet fields completed</span>
+              <span className="text-xs text-slate sm:text-sm">of activities complete, including reading and placement</span>
             </div>
 
             <div className="mt-4 divide-y divide-line border-t border-line">

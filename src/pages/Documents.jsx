@@ -1,7 +1,7 @@
 import StageBooks from "../components/StageBooks";
 import { stageMetaByKey } from "../config/stageMeta";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
@@ -18,9 +18,10 @@ const FILTERS = [
   { id: "progress", label: "In progress" },
   { id: "not-started", label: "Not started" },
   { id: "complete", label: "Complete" },
-  { id: "read", label: "Read online" },
+  { id: "read", label: "Unread" },
 ];
-function classifyDoc(doc, progress) {
+function classifyDoc(doc, progress, readIds) {
+  if((readIds??progress?.completed)?.includes(doc.id))return "complete";
   return worksheetStatus(doc.id, progress?.[doc.id]);
 }
 function overall(progress) {
@@ -31,20 +32,22 @@ function overall(progress) {
 }
 export default function Documents() {
   const progress = useProgress();
-  const [filter, setFilter] = useState("all");
+  const [params,setParams]=useSearchParams();
+  const filter=FILTERS.find(item=>item.id===params.get("filter"))?.id??"all";
+  function setFilter(value){const next=new URLSearchParams(params);next.set("filter",value);setParams(next,{replace:true,preventScrollReset:true})}
   const [readIds, setReadIds] = useState(null);
   const stats = overall(progress);
   const counts = useMemo(() => {
     const map = {all:0,progress:0,"not-started":0,complete:0,read:0};
-    for (const group of documents) for (const doc of group.items) {map.all++; map[classifyDoc(doc,progress)]++;}
+    for (const group of documents) for (const doc of group.items) {map.all++; map[classifyDoc(doc,progress,readIds)]++;}
     return map;
-  },[progress]);
-  const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress) === filter)})).filter(group => group.items.length),[filter,progress]);
+  },[progress,readIds]);
+  const filteredGroups = useMemo(() => filter === "all" ? documents : documents.map(group => ({...group,items:group.items.filter(doc => classifyDoc(doc,progress,readIds) === filter)})).filter(group => group.items.length),[filter,progress,readIds]);
   return <div className="figma-stage-page bg-page-bg bg-constellations">
     <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Review your worksheets and saved responses."/>
     <section className="stage-content pt-14 md:pt-20 lg:pt-[112px]">
       <StageBooks items={documentsByPage.documents} progress={progress} onSaved={setReadIds} />
-      <h2 className="mt-16 text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All learning materials ({counts.all})</h2>
+      <h2 id="directory" className="scroll-mt-28 mt-16 text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All learning materials ({counts.all})</h2>
       <div className="mt-7 flex flex-wrap gap-2 lg:mt-[43px]" role="tablist" aria-label="Filter worksheets">
         {FILTERS.map(({ id, label }) => (
           <button
@@ -84,7 +87,7 @@ export default function Documents() {
       </Reveal>
       <Reveal className="mt-12 grid items-stretch gap-3.5 md:grid-cols-[5fr_4fr] lg:mt-[110px]">
         <div className="flex min-h-[255px] flex-col justify-between rounded-[30px] border border-line bg-paper p-7 shadow-sm md:p-9 lg:min-h-[340px]">
-          <div><h3 className="font-display text-base font-semibold text-ink">Your progress</h3><div className="mt-3 font-display text-6xl font-semibold tracking-tight text-ink">{stats.pct}<span className="ml-0.5 text-2xl">%</span></div><p className="mt-2 text-xs text-slate">of worksheet fields completed · {stats.started} of {stats.totalCount} worksheets started · {stats.done} complete</p></div>
+          <div><h3 className="font-display text-base font-semibold text-ink">All worksheet fields</h3><div className="mt-3 font-display text-6xl font-semibold tracking-tight text-ink">{stats.pct}<span className="ml-0.5 text-2xl">%</span></div><p className="mt-2 text-xs text-slate">of worksheet fields completed · {stats.started} of {stats.totalCount} worksheets started · {stats.done} complete</p></div>
           <div className="mt-8 flex h-2.5 gap-1.5" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Overall worksheet progress">
             {Array.from({length:stats.totalCount},(_,i) => <span key={i} className="h-full flex-1 overflow-hidden rounded-full bg-card-icon"><span className="block h-full rounded-full bg-stage-5 transition-all" style={{width:`${Math.max(0,Math.min(100,(stats.pct*stats.totalCount)-i*100))}%`}}/></span>)}
           </div>

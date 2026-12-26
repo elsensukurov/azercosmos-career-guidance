@@ -131,9 +131,18 @@ built site the way Vercel does (middleware, API functions, clean URLs).
   Saved responses count towards worksheet progress. Reading and placement
   ticks count towards the stage activity total.
 - **My Profile → My portfolio → View** shows saved answers, including partial
-  work. Download PDF and Print produce a response sheet. Students edit their
-  answers in the Workbook. Source PDFs remain outside public/.
-- **Admin → Progress** offers a CSV and read-only worksheet review. Choose
+  work. Use Edit worksheet to return to the activity or Download portfolio PDF
+  for all saved worksheets. Source PDFs remain outside public/.
+- Worksheet and career plan changes queue in the current browser until
+  saved. Reconnect with the same account before clearing site data. Opening
+  the site and signing in require a connection. Notes, checklists and page
+  positions sync to the signed-in account.
+- **Admin → Progress** supports search, group, stage and overdue filters.
+  Expand a student to assign their group and individual worksheet deadlines.
+  Overdue starts the next day in Baku for incomplete, unapproved work or
+  outstanding revisions. Open saved work to comment, request changes or
+  approve it. A later edit marks the response as updated. Worksheet approval
+  and certificate publication are separate actions. Choose
   **Portfolio, history & certificate** to review sign-ins, explicit sign-outs,
   and work. After academy approval, publish a PDF of up to 2 MB for that
   student. Withdrawal removes future access through the site. It cannot

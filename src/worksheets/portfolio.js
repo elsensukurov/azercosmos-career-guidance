@@ -15,7 +15,10 @@ export function entries(doc, { answers }) {
       return [
         {
           page: i + 1,
-          label: field.label || fieldLabels[doc.id]?.[field.id] || "Response " + (j + 1),
+          label:
+            field.label ||
+            fieldLabels[doc.id]?.[field.id] ||
+            "Response " + (j + 1),
           value: answer === true ? "Yes" : answer,
         },
       ];
@@ -51,8 +54,18 @@ export async function exportWork(title, name, rows, print) {
         },
         { text: title, fontSize: 22, bold: true, margin: [0, 8, 0, 4] },
         { text: name, margin: [0, 0, 0, 12] },
-        ...rows.flatMap(({ page, label, value }, i) => [
-          ...(page !== rows[i - 1]?.page
+        ...rows.flatMap(({ page, label, value, section }, i) => [
+          ...(section
+            ? [
+                {
+                  text: section,
+                  bold: true,
+                  fontSize: 15,
+                  margin: [0, 18, 0, 4],
+                },
+              ]
+            : []),
+          ...(page && (section || page !== rows[i - 1]?.page)
             ? [
                 {
                   text: "Page " + page,

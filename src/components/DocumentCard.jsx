@@ -1,5 +1,5 @@
 import { touchFeedback } from "../interactions/touchFeedback";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, BookOpen, CheckCircle2, PencilLine } from "lucide-react";
 import Reveal from "./Reveal";
 import { stageClasses } from "../config/colors";
@@ -16,13 +16,14 @@ const colorMap = {
 
 function DirectoryRow({ doc, markedRead, color, status, pct, delay }) {
   const finished = status === "complete" || markedRead;
+  const location=useLocation();
   const { bg } = stageClasses[color];
   const accent = colorMap[color];
   return (
     <Reveal
       as={Link}
       to={`/worksheets/${doc.id}`}
-      state={{ fromDirectory: true }}
+      state={{ fromDirectory: true, directory:"/documents"+location.search+"#directory" }}
       delay={delay}
       {...touchFeedback}
       className="group flex touch-manipulation items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-5 lg:gap-7 lg:py-4"
