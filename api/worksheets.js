@@ -10,6 +10,8 @@
 import { reviews } from "../server/reviews.js";
 import { requireUser, publicUser } from "../server/auth.js";
 import { getDb } from "../server/db.js";
+import * as learning from "../server/learning.js";
+
 import { HttpError, handle, json, readJson } from "../server/http.js";
 import {
   assertWorksheet,
@@ -17,6 +19,8 @@ import {
   totalFor,
   worksheetIds,
 } from "../server/worksheets.js";
+
+export const POST = learning.POST;
 
 async function resolveTarget(request, me) {
   const param = new URL(request.url).searchParams.get("user");
@@ -36,6 +40,7 @@ async function resolveTarget(request, me) {
 }
 
 export const GET = handle(async (request) => {
+  if (new URL(request.url).searchParams.has("learning")) return learning.GET(request);
   const { user: me } = await requireUser(request);
   const { userId, student } = await resolveTarget(request, me);
   const docId = new URL(request.url).searchParams.get("doc");
@@ -88,6 +93,7 @@ export const GET = handle(async (request) => {
 });
 
 export const PUT = handle(async (request) => {
+  if (new URL(request.url).searchParams.has("learning")) return learning.PUT(request);
   const { user: me } = await requireUser(request);
   const body = await readJson(request, 256 * 1024);
   const docId = String(body.doc ?? "");

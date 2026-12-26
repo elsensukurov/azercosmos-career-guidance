@@ -7,7 +7,7 @@ export const decisions = {
   updated: "Updated since review",
 };
 export const sendReview = (data) =>
-  request("/api/learning", {
+  request("/api/worksheets?learning=1", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),

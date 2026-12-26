@@ -1,10 +1,10 @@
-import { requireAdmin, requireUser } from "../server/auth.js";
-import { getDb } from "../server/db.js";
-import { HttpError, handle, json, readJson } from "../server/http.js";
-import { assertWorksheet } from "../server/worksheets.js";
+import { requireAdmin, requireUser } from "./auth.js";
+import { getDb } from "./db.js";
+import { HttpError, handle, json, readJson } from "./http.js";
+import { assertWorksheet } from "./worksheets.js";
 import { activityPages } from "../shared/pages.js";
 import catalogue from "../shared/catalogue.js";
-import { reviews } from "../server/reviews.js";
+import { reviews } from "./reviews.js";
 
 const bad = (message = "Invalid request.") => {
   throw new HttpError(400, message);

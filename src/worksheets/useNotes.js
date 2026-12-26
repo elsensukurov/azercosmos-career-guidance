@@ -36,10 +36,10 @@ export default function useNotes(stage) {
       try {
         const cached = local(key, {});
         const pendingBefore = pending(owner, stage)?.patch;
-        const data = await request("/api/learning");
+        const data = await request("/api/worksheets?learning=1");
         if (!active) return;
         if (!data[stage] && Object.keys(cached).length && !pendingBefore) {
-          await request("/api/learning", {
+          await request("/api/worksheets?learning=1", {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

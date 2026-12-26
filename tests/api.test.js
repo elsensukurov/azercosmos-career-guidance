@@ -164,8 +164,8 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
   });
 
   test("private notes, field patches and mentor approvals respect ownership and revisions",async()=>{
-    const a=await import("../api/learning.js");
-    const path="/api/learning";
+    const a=await import("../api/worksheets.js");
+    const path="/api/worksheets?learning=1";
     const owner=(await call(api.me.GET,"GET","/api/auth/me",alice)).body.user.id;
     const note={owner,topic:"potential",patch:{0:"Private note"}};
     assert.equal((await call(a.PUT,"PUT",path,bob,note)).status,403);

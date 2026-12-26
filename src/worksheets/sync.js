@@ -65,7 +65,7 @@ export async function flush(owner, topic) {
   };
   const body = JSON.stringify(payload);
   const job = request(
-    work ? "/api/worksheets" : topic === "plan" ? "/api/plan" : "/api/learning",
+    work ? "/api/worksheets" : topic === "plan" ? "/api/plan" : "/api/worksheets?learning=1",
     {
       method: "PUT",
       headers: { "Content-Type": "application/json" },

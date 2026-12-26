@@ -172,7 +172,7 @@ export default function Worksheet() {
     if (!doc || !sheet) return;
     if (!studentId && !user.dev) {
       if (!pending(owner, "page:" + docId))
-        request("/api/learning")
+        request("/api/worksheets?learning=1")
           .then((data) => {
             const index = data["page:" + docId]?.index;
             if (alive && index != null && !moved.current) {
