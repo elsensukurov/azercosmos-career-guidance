@@ -32,7 +32,7 @@ export default function Home() {
   const { user } = useAuth();
   const progress = useProgress();
 
-  const firstName = (user?.name || user?.email?.split("@")[0] || "Explorer").split(" ")[0];
+  const firstName = (user?.name?.trim() || user?.email?.split("@")[0] || "Explorer").split(" ")[0];
   const stageStats = computeStageStats(progress);
   const nextWorksheet = findNextWorksheet(progress);
   const nextItem = nextWorksheet && {
@@ -49,11 +49,11 @@ export default function Home() {
     <div className="bg-page-bg bg-constellations">
       <HomeHero nextItem={nextItem} stageStats={stageStats} />
 
-      {/* ── Section 2: Welcome Back Dashboard ──────────────────────────── */}
+      {/* ── Section 2: Welcome Dashboard ──────────────────────────── */}
       <section className="home-content py-9 sm:py-14 lg:pt-[122px] lg:pb-0">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">
-            Welcome back, {firstName}.
+            Welcome, {firstName}.
           </h2>
         </Reveal>
 
