@@ -13,7 +13,7 @@ const STAGE_IMAGES = {
 };
 
 // The worksheets for one stage page, paired with a stage progress summary.
-export default function PageDownloads({ items, color = "stage-2", progressImage = null, overallProgress = false }) {
+export default function PageDownloads({ items, color = "stage-2", progressImage = null, overallProgress = false, careerSections = false }) {
   const progress = useProgress();
   if (!items || items.length === 0) return null;
 
@@ -25,7 +25,7 @@ export default function PageDownloads({ items, color = "stage-2", progressImage 
   return (
     <section>
       <div className="stage-content mx-auto max-w-5xl px-5 pb-12 md:px-8 md:pb-16 lg:pb-[112px]">
-        <StageBooks items={items} progress={progress} />
+        <StageBooks careerSections={careerSections} items={items} progress={progress} />
 
         {/* Stage Progress + Photo Bento */}
         <Reveal className="mt-12 grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:mt-[106px]">

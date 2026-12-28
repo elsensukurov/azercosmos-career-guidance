@@ -83,7 +83,7 @@ function Contents({ items, progress, title, workbook, mark }) {
   );
 }
 
-export default function StageBooks({ items, progress, onSaved }) {
+export default function StageBooks({ items, progress, onSaved, careerSections = false }) {
   const [marks, setMarks] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -141,7 +141,7 @@ export default function StageBooks({ items, progress, onSaved }) {
   return (
     <section id="books" className="scroll-mt-28" aria-label="Stage materials">
       <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-5xl">
-        Learning materials
+        {careerSections ? "My Career Toolkit" : "Learning materials"}
       </h2>
       <p className="mt-3 text-slate">
         Read the explanations and examples in the Student Book. Open the
@@ -196,6 +196,11 @@ export default function StageBooks({ items, progress, onSaved }) {
         </div>
       )}
       {error && <p role="alert">{error}</p>}
+      {careerSections && (
+        <h2 id="evaluation" className="mt-12 scroll-mt-28 font-display text-3xl font-bold tracking-tight text-ink lg:text-5xl">
+          My Evaluation
+        </h2>
+      )}
       {progress && (
         <div className="mt-6 rounded-2xl bg-paper border border-line p-5">
           <div className="flex items-center justify-start gap-2 font-semibold text-ink max-sm:pr-7 max-sm:text-sm sm:justify-between">

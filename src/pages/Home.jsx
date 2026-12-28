@@ -13,9 +13,9 @@ import Reveal from "../components/Reveal";
 
 const STAGE_CARDS = [
   { key: "getStarted", to: "/get-started", label: "Get Started", short: "Get Started", color: "stage-1", darkInk: false },
-  { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", darkInk: false },
-  { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", darkInk: true },
-  { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", darkInk: true },
+  { key: "potential", to: "/potential", label: "My Potential", short: "My Potential", color: "stage-2", darkInk: false },
+  { key: "practicalPhases", to: "/practical-phases", label: "My Career Fields", short: "My Career Fields", color: "stage-3", darkInk: true },
+  { key: "training", to: "/training", label: "Apprenticeship", short: "Apprenticeship", color: "stage-4", darkInk: true },
   { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", cardBg: "bg-[#e51221]", darkInk: false },
   { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", cardBg: "bg-[#800020]", darkInk: false },
 ];
