@@ -1,6 +1,6 @@
 import { touchFeedback } from "../interactions/touchFeedback";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, Rocket } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import HomeHero from "../components/HomeHero";
 import { stageClasses } from "../config/colors";
@@ -53,7 +53,7 @@ export default function Home() {
       <section className="home-content py-9 sm:py-14 lg:pt-[122px] lg:pb-0">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">
-            Welcome, {firstName}.
+            Welcome, {firstName}&nbsp;<Rocket aria-hidden="true" className="inline-block size-[0.75em] align-baseline text-stage-1" />
           </h2>
         </Reveal>
 
