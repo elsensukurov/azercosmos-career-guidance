@@ -22,9 +22,9 @@ export default function AccountBar() {
     <div className="figma-account-bar relative z-40 border-b border-white/10 bg-navy text-white">
       <div className="home-content flex items-center justify-between gap-1 text-[11px]">
         <div className="flex min-w-0 flex-col text-xs font-semibold leading-tight tracking-wide text-white/90 lg:flex-row lg:items-center lg:gap-3 lg:text-sm">
-          <span className="whitespace-nowrap text-[11px] lg:text-[13px]">SPACE ACADEMY</span>
+          <span className="whitespace-nowrap">SPACE ACADEMY</span>
           <span aria-hidden="true" className="hidden text-white/50 lg:inline">/</span>
-          <span className="text-balance text-[11px] tracking-normal lg:text-[13px]">Azerbaijan’s National Strategic Career Development Program</span>
+          <span className="text-balance">AZERBAIJAN NATIONAL STRATEGIC CAREER DEVELOPMENT PROGRAM</span>
         </div>
         <div ref={menuRef} className="relative shrink-0">
           <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-white/90 transition-colors hover:bg-white/10 sm:max-w-[220px]">
