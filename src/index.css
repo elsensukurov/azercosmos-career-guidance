@@ -799,3 +799,9 @@ textarea.ws-field {
     padding-bottom: 24px;
   }
 }
+
+/* Allow the full programme name to wrap without covering the navigation. */
+.figma-account-bar > .home-content {
+  height: auto;
+  padding-block: 6px;
+}
