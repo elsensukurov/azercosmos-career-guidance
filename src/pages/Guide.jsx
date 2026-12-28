@@ -9,12 +9,12 @@ import { stageClasses } from "../config/colors";
 import { stageMetaByKey } from "../config/stageMeta";
 
 const outcomes = {
-  "/get-started": "Organise your notes, choose someone to give you feedback and prepare for the first activities.",
-  "/potential": "Compare your self-assessment with feedback from others. Identify strengths you can apply at work.",
-  "/practical-phases": "Research a career field, prepare for a placement and record what you learn from observation.",
-  "/training": "Compare entry requirements, qualifications and costs. Select a study or training route to investigate.",
-  "/documents": "Review your saved work, identify missing evidence and organise your records for applications.",
-  "/conclusion": "Use your findings to write a one-page career plan. Choose an action for the next month and download your plan.",
+  "/get-started": "Set your career planning objectives, agree on a schedule and identify someone who can give you feedback.",
+  "/potential": "Compare your assessment of your strengths with feedback from others. Identify examples of how you have used these strengths.",
+  "/practical-phases": "Research an occupation and prepare for a work placement. Record what you observe and reflect on how the work compares with your expectations.",
+  "/training": "Compare the entry requirements, costs and qualifications associated with different education and training routes. Identify the route that best meets your objectives.",
+  "/documents": "Organise your certificates, placement reports and other supporting documents. Check which documents you still need for each application.",
+  "/conclusion": "Summarise your findings in a one-page career plan. Specify one action you will take in the next month and set a deadline.",
 };
 
 // Coordinates in the existing 420 × 594 worksheet layout keep the symbols
@@ -23,33 +23,33 @@ const iconGroups = [
   {
     heading: "Career planning",
     icons: [
-      [25, 192, "Preparation and follow-up", "Set a goal before an activity. Afterwards, compare your experience with your expectations."],
+      [25, 192, "Preparation and follow-up", "Define the purpose of the activity. Afterwards, compare the outcome with your initial expectations."],
       [116, 192, "Information", "Read the background material before starting the activity."],
-      [209, 192, "Counselling", "Discuss your questions with a teacher, mentor or careers adviser."],
+      [209, 192, "Counselling", "Discuss your career goals and any questions you have with a teacher, mentor or careers adviser."],
       [302, 192, "Documentation", "Keep a record of your findings and any supporting evidence."],
     ],
   },
   {
-    heading: "Working methods",
+    heading: "Approaches to learning",
     icons: [
       [23, 377, "Individual work", "Work independently and use examples from your own experience."],
       [116, 377, "Pair or group work", "Exchange ideas with others and agree on how to share the work."],
-      [209, 377, "Take notes", "Write down key observations, decisions and questions for later review."],
-      [302, 377, "Important", "Check the highlighted instruction before you continue."],
+      [209, 377, "Note-taking", "Write down key observations, decisions and questions for later review."],
+      [302, 377, "Key instructions", "Review the highlighted instructions before proceeding."],
     ],
   },
 ];
 
 const instructions = [
-  ["Study the examples", "Open the Student Book in each stage. After reading a section, return to the list and select “Mark as read”. You can clear the tick if you need to revisit it."],
-  ["Work through the activities", "Open the Workbook. Where levels are shown, start with Level A and continue to Level B. Otherwise start with the first activity. Use Next and Previous to move between pages of the same task."],
-  ["Open an activity", "Choose a stage and select a worksheet. “Read online” indicates a reference page. For an interactive worksheet, select a field and enter your response."],
-  ["Check that your work is saved", "Wait for “All changes saved” before leaving the worksheet. If saving fails, keep the page open and check your connection. Academy administrators can review saved responses."],
-  ["Track completed activities", "A worksheet receives a green tick when all response fields are complete. In Practical Phases, tick the placement box after you finish your placement. Reading and placement ticks are saved to your account."],
-  ["Use your portfolio", "Open My Profile from your account menu to see deadlines and mentor feedback. Select View to read your saved responses, download a PDF or print a copy. Choose Edit worksheet to make changes. Download portfolio PDF combines your saved worksheets."],
-  ["Receive your certificate", "The academy reviews your work and publishes your certificate in My Profile once it has approved your completion."],
-  ["Keep your notes together", "Preparation checklists and reflection notes sync to your account. If your connection drops, use the same browser and account to finish syncing before clearing browser data."],
-  ["Review your progress", "Stage progress counts finished activities, including reading and placement. Worksheet percentages count individual fields. Completion and mentor approval are separate. Open Documents and select “In progress” to resume a worksheet."],
+  ["Review the learning materials", "Open the Student Book for your chosen stage. Select a text labelled ‘Read online’. When you have finished, return to the list and select ‘Mark as read’."],
+  ["Select an activity", "Open the Workbook for the same stage. If the activities are grouped by level, complete Level A before starting Level B. Otherwise, follow the order shown."],
+  ["Record your responses", "Read the worksheet instructions and enter your responses in the spaces provided. Where an activity has several pages, use ‘Next’ and ‘Previous’ to move between them."],
+  ["Check that your work has been saved", "Wait for ‘All changes saved’ before closing a worksheet. If you lose your internet connection, reconnect using the same browser and account. Keep your browser data until your changes have been saved."],
+  ["Review your notes", "Use the preparation checklists to identify outstanding tasks. Record what you have learnt in your reflection notes. The site saves both the checklists and your notes to your account."],
+  ["Track your progress", "Stage progress counts completed readings and worksheets. In Practical Phases, select ‘I have completed my practical placement’ when you finish your placement. This counts as one additional activity."],
+  ["Resume an activity", "In Documents, select ‘In progress’ to find unfinished worksheets. The percentage for each worksheet shows the proportion of response fields you have completed. Your mentor reviews your work separately."],
+  ["Review your portfolio", "Open ‘My Profile’ to check deadlines and read your mentor’s feedback. Select ‘View’ to review, download or print a worksheet. Select ‘Edit worksheet’ to revise your responses or ‘Download portfolio PDF’ to save all your work in one file."],
+  ["Access your certificate", "The Academy reviews your work to confirm that you have met the programme requirements. Once the Academy approves and publishes your certificate, you can download it from ‘My Profile’."],
 ];
 
 const title = "font-display text-3xl font-bold tracking-tight text-ink md:text-5xl";
@@ -73,25 +73,25 @@ export default function Guide() {
         <div className="home-content grid items-center gap-8 py-12 md:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <p className="mb-4 font-display text-sm font-semibold uppercase tracking-widest text-stage-3">Career Guidance</p>
-            <h1 className="font-display text-5xl font-bold leading-none tracking-tight lg:text-7xl">Programme guide</h1>
+            <h1 className="font-display text-[clamp(2rem,5vw,4.5rem)] font-bold leading-tight tracking-tight">Programme Guide</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">
-              Over six months, you will explore your interests, investigate careers and use evidence from your activities to plan your next step.
+              During this six-month programme, you will assess your strengths and interests, explore occupations and compare education and training routes. You will use evidence from your activities and work placement to develop a career plan.
             </p>
             <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold">
-              <Link className="underline underline-offset-4" to="#stages">Six stages</Link>
-              <Link className="underline underline-offset-4" to="#symbols">Icon guide</Link>
+              <Link className="underline underline-offset-4" to="#stages">Programme stages</Link>
+              <Link className="underline underline-offset-4" to="#symbols">Worksheet icons</Link>
               <Link className="underline underline-offset-4" to="#worksheets">Using worksheets</Link>
             </nav>
           </div>
-          <img src={photo.src} alt={photo.alt} className="aspect-[3/2] w-full rounded-[30px] object-cover" />
+          <img src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full rounded-[30px] object-contain" />
         </div>
       </section>
 
       <div className="home-content space-y-16 py-14 lg:space-y-24 lg:py-24">
         <section id="stages" className="scroll-mt-28">
           <h2 className={title}>Six stages of career planning</h2>
-          <p className="mt-4 text-slate">Select a stage to begin. Your teacher will confirm activity dates and deadlines.</p>
-          {failed && <p role="alert">The programme could not be loaded. Refresh to try again.</p>}
+          <p className="mt-4 text-slate">Select a stage to view the learning materials and activities. Your teacher will confirm the schedule and submission deadlines.</p>
+          {failed && <p role="alert">The programme schedule is unavailable. Refresh the page to try again.</p>}
           {user.role === "admin" && programme && <ProgrammeEditor programme={programme} publish={setProgramme} />}
           <ol className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {nav.map(({ to, label, color }, index) => (
