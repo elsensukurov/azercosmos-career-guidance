@@ -12,7 +12,7 @@ const overviewLinks = [
 
 function linkColors(to) {
   return to === "/get-started"
-    ? "bg-stage-3 text-[#022d51] shadow-sm aria-[current=page]:ring-inset aria-[current=page]:ring-2 aria-[current=page]:ring-[#022d51]/30"
+    ? "text-stage-3"
     : "bg-paper text-ink hover:bg-card aria-[current=page]:bg-card";
 }
 
@@ -93,10 +93,10 @@ export default function Navbar() {
             </div>
             {nav.map(({ to, label }, idx) => (
               <NavLink key={to} to={to} onClick={() => setOpen(false)}
-                className={`flex min-h-[76px] items-center gap-3 rounded-[22px] border border-line px-[18px] py-3 font-display text-xl font-semibold transition-transform active:scale-[.99] ${linkColors(to)}`}>
-                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-current/10 text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
+                className={`flex min-h-[76px] items-center gap-3 rounded-[22px] ${to === "/get-started" ? "" : "border border-line"} px-[18px] py-3 font-display text-xl font-semibold transition-transform active:scale-[.99] ${linkColors(to)}`}>
+                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-current/10 text-ink text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
                 <span className="flex-1">{label}</span>
-                <ArrowRight size={19} aria-hidden="true" />
+                <ArrowRight className="text-ink" size={19} aria-hidden="true" />
               </NavLink>
             ))}
             <div className="flex items-center justify-between gap-3 pt-4 text-xs text-slate">
