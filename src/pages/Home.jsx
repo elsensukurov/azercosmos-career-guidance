@@ -150,7 +150,7 @@ export default function Home() {
             const c = stageClasses[s.color];
             const st = stageStats[s.key];
             const inkCls = s.darkInk ? "text-[#022d51]" : "text-white";
-            const { src } = stageMetaByKey[s.key].eventPhoto;
+            const { src, thumbnail } = stageMetaByKey[s.key].eventPhoto;
             return (
               <Reveal key={s.key} delay={i * 50}>
                 <Link
@@ -159,7 +159,7 @@ export default function Home() {
                   className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg touch-manipulation motion-safe:transition-transform motion-safe:engaged:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
                 >
                   <img
-                    src={src}
+                    src={thumbnail ?? src}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"

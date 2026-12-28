@@ -6,7 +6,9 @@ export const stageMetaByKey = {
     label: "Get Started",
     hero: site.heroImages.getStarted,
     eventPhoto: {
-      src: "/photos/academy-event-1.webp",
+      src: "/photos/academy-get-started.png",
+      thumbnail: "/photos/academy-event-1.webp",
+      fullFrame: true,
       alt: "Space Academy workshop introducing career guidance",
     },
   },
@@ -24,7 +26,9 @@ export const stageMetaByKey = {
     label: "Practical Phases",
     hero: site.heroImages.practicalPhases,
     eventPhoto: {
-      src: "/photos/academy-event-3.webp",
+      src: "/photos/academy-practical-phases.png",
+      thumbnail: "/photos/academy-event-3.webp",
+      fullFrame: true,
       alt: "A Space Academy presenter discussing career guidance with students",
     },
   },
