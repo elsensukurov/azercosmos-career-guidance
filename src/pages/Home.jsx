@@ -61,7 +61,11 @@ export default function Home() {
           {/* Next up card */}
           <Reveal className="col-span-2 flex min-w-0 flex-col justify-between rounded-[22px] bg-stage-1 p-5 text-white shadow-lg sm:rounded-[30px] sm:p-7 xl:col-span-1 xl:min-h-[490px] xl:p-[34px]">
               <p className="font-display text-base font-semibold text-white/85 lg:text-lg">
-                {nextItem ? `Next up · ${nextItem.stage.label}` : "Your worksheets"}
+                {nextItem ? (
+                  <Link to="/guide" className="hover:underline focus-visible:underline">
+                    Next up · Guide
+                  </Link>
+                ) : "Your worksheets"}
               </p>
             <div className="my-6">
               <h3 className="font-display text-2xl font-bold leading-[1.08] tracking-tight lg:text-[44px]">
