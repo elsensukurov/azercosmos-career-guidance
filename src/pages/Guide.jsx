@@ -49,7 +49,7 @@ const instructions = [
   ["Track your progress", "Stage progress counts completed readings and worksheets. In Practical Phases, select ‘I have completed my practical placement’ when you finish your placement. This counts as one additional activity."],
   ["Resume an activity", "In Documents, select ‘In progress’ to find unfinished worksheets. The percentage for each worksheet shows the proportion of response fields you have completed. Your mentor reviews your work separately."],
   ["Review your portfolio", "Open ‘My Profile’ to check deadlines and read your mentor’s feedback. Select ‘View’ to review, download or print a worksheet. Select ‘Edit worksheet’ to revise your responses or ‘Download portfolio PDF’ to save all your work in one file."],
-  ["Access your certificate", "The Academy reviews your work to confirm that you have met the programme requirements. Once the Academy approves and publishes your certificate, you can download it from ‘My Profile’."],
+  ["Access your certificate", "The Academy reviews your work to confirm that you have met the program requirements. Once the Academy approves and publishes your certificate, you can download it from ‘My Profile’."],
 ];
 
 const title = "font-display text-3xl font-bold tracking-tight text-ink md:text-5xl";
@@ -73,17 +73,29 @@ export default function Guide() {
         <div className="home-content grid items-center gap-8 py-12 md:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <p className="mb-4 font-display text-sm font-semibold uppercase tracking-widest text-stage-3">Career Guidance</p>
-            <h1 className="font-display text-[clamp(2rem,5vw,4.5rem)] font-bold leading-tight tracking-tight">Programme Guide</h1>
+            <h1 className="font-display text-[clamp(2rem,5vw,4.5rem)] font-bold leading-tight tracking-tight">Program Guide</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">
-              During this six-month programme, you will assess your strengths and interests, explore occupations and compare education and training routes. You will use evidence from your activities and work placement to develop a career plan.
+              During this six-month program, you will assess your strengths and interests, explore occupations and compare education and training routes. You will use evidence from your activities and work placement to develop a career plan.
             </p>
             <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold">
-              <Link className="underline underline-offset-4" to="#stages">Programme stages</Link>
+              <Link className="underline underline-offset-4" to="#stages">Program stages</Link>
               <Link className="underline underline-offset-4" to="#symbols">Worksheet icons</Link>
               <Link className="underline underline-offset-4" to="#worksheets">Using worksheets</Link>
             </nav>
           </div>
-          <img src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full rounded-[30px] object-contain" />
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[30px]">
+            <img src={photo.src} alt="A Space Academy instructor presenting My Potential on two screens" className="h-full w-full object-cover" />
+            {/* Align just the two corrected letters with the original 1448 × 1086 photograph. */}
+            <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 1448 1086" preserveAspectRatio="xMidYMid slice">
+              <rect x="387" y="343" width="9" height="12" fill="#026dc8" />
+              <rect x="842" y="347" width="6.8" height="11" fill="#1073c0" />
+              <g fill="#f2faff" fontFamily="Arial, sans-serif" fontWeight="700">
+                <text x="387.3" y="353.3" fontSize="13">T</text>
+                <text x="842.2" y="356.3" fontSize="11">T</text>
+              </g>
+            </svg>
+          </div>
         </div>
       </section>
 
@@ -91,7 +103,7 @@ export default function Guide() {
         <section id="stages" className="scroll-mt-28">
           <h2 className={title}>Six stages of career planning</h2>
           <p className="mt-4 text-slate">Select a stage to view the learning materials and activities. Your teacher will confirm the schedule and submission deadlines.</p>
-          {failed && <p role="alert">The programme schedule is unavailable. Refresh the page to try again.</p>}
+          {failed && <p role="alert">The program schedule is unavailable. Refresh the page to try again.</p>}
           {user.role === "admin" && programme && <ProgrammeEditor programme={programme} publish={setProgramme} />}
           <ol className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {nav.map(({ to, label, color }, index) => (

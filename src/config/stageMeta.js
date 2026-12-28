@@ -46,8 +46,8 @@ export const stageMetaByKey = {
     label: "Documents",
     hero: site.heroImages.documents,
     eventPhoto: {
-      src: "/photos/academy-my-potential.png",
-      alt: "A Space Academy instructor discussing self-assessment and feedback during the My Potential workshop",
+      src: "/photos/academy-event-5.webp",
+      alt: "A Space Academy presenter walking students through worksheet materials",
     },
   },
   conclusion: {

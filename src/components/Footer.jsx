@@ -57,7 +57,7 @@ export default function Footer() {
             </p>
             <ul className="mt-4 space-y-3 text-sm text-[#aac1d4]">
               <li>
-                <Link to="/guide" className="hover:text-white transition-colors">Programme Guide</Link>
+                <Link to="/guide" className="hover:text-white transition-colors">Program Guide</Link>
               </li>
               <li>
                 <button type="button" className="hover:text-white transition-colors" onClick={() => window.dispatchEvent(new Event("open-career-chat"))}>Career helper</button>

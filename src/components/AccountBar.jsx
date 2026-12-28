@@ -21,7 +21,11 @@ export default function AccountBar() {
   return (
     <div className="figma-account-bar relative z-40 border-b border-white/10 bg-navy text-white">
       <div className="home-content flex items-center justify-between gap-1 text-[11px]">
-        <div className="flex shrink-0 items-center gap-3 text-white/75"><span className="hidden sm:inline">Space Academy</span><span className="hidden text-white/35 sm:inline">/</span><span>Career Guidance</span></div>
+        <div className="flex shrink-0 flex-col text-xs font-semibold leading-tight tracking-wide text-white/90 sm:flex-row sm:items-center sm:gap-3 sm:text-sm">
+          <span>SPACE ACADEMY</span>
+          <span aria-hidden="true" className="hidden text-white/50 sm:inline">/</span>
+          <span>CAREER GUIDANCE</span>
+        </div>
         <div ref={menuRef} className="relative min-w-0">
           <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-white/90 transition-colors hover:bg-white/10 sm:max-w-[220px]">
             <UserRound size={13}/><span className="truncate">{user.dev ? "Local preview" : (user.name || user.email)}</span><ChevronDown size={13} className={open ? "rotate-180" : ""}/>

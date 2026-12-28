@@ -25,7 +25,7 @@ export default function ProgrammeEditor({ programme, publish }) {
       });
       publish(result);
       edit(false);
-      notify("Programme published. All students can now see the changes.");
+      notify("Program published. All students can now see the changes.");
     } catch (err) {
       notify(err.message);
     } finally {
@@ -46,7 +46,7 @@ export default function ProgrammeEditor({ programme, publish }) {
             notify("");
           }}
         >
-          Edit programme
+          Edit program
         </button>
       ) : (
         <form
@@ -54,7 +54,7 @@ export default function ProgrammeEditor({ programme, publish }) {
           className="rounded-3xl border border-line bg-paper p-5 sm:p-8"
         >
           <h3 className="font-display text-2xl font-bold">
-            Six-month programme
+            Six-month program
           </h3>
           <p className="mt-2 text-slate">
             Publish confirmed dates and activities for all students. Leave a
@@ -96,7 +96,7 @@ export default function ProgrammeEditor({ programme, publish }) {
           </fieldset>
           <div className="mt-5 flex flex-wrap gap-4">
             <button disabled={busy} className={button}>
-              {busy ? "Publishing…" : "Publish programme"}
+              {busy ? "Publishing…" : "Publish program"}
             </button>
             <button
               disabled={busy}
