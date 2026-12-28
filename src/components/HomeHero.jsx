@@ -1,5 +1,5 @@
 import { touchFeedback } from "../interactions/touchFeedback";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { nav } from "../config/site";
@@ -7,16 +7,27 @@ import { stageKeyByPath } from "../config/stageMeta";
 import useInViewport from "../hooks/useInViewport";
 
 const words = ["future.", "profession.", "path.", "strengths."];
-const featuredCareers = ["Future engineer", "Future pilot", "Future scientist", "Future teacher", "Future designer"];
+const featuredCareers = ["engineer", "pilot", "scientist", "teacher", "designer"];
 const careerTiles = [
-  ["engineer", "Future engineer", "/images/figma/hero-center.png"],
   ["lab", "Lab scientist", "/images/figma/stage-3.png"],
   ["lawyer", "Lawyer", "/images/figma/stage-5.png"],
   ["data", "Data analyst", "/images/figma/stage-4.png"],
 ];
 
-function FeaturedCareerLabel({ active }) {
+function FeaturedCareer({ active }) {
   const [index, setIndex] = useState(0);
+  const loaded = useRef(new Set());
+
+  const advance = useCallback(() => {
+    // Keep the current pair visible if the next photo is still loading.
+    for (let offset = 1; offset < featuredCareers.length; offset++) {
+      const next = (index + offset) % featuredCareers.length;
+      if (loaded.current.has(next)) {
+        setIndex(next);
+        break;
+      }
+    }
+  }, [index]);
 
   useEffect(() => {
     if (!active) return;
@@ -24,10 +35,7 @@ function FeaturedCareerLabel({ active }) {
     let interval;
     const update = () => {
       clearInterval(interval);
-      setIndex(0);
-      if (!preference.matches) {
-        interval = setInterval(() => setIndex((current) => (current + 1) % featuredCareers.length), 4000);
-      }
+      if (!preference.matches) interval = setInterval(advance, 4000);
     };
     update();
     preference.addEventListener("change", update);
@@ -35,9 +43,21 @@ function FeaturedCareerLabel({ active }) {
       clearInterval(interval);
       preference.removeEventListener("change", update);
     };
-  }, [active]);
+  }, [active, advance]);
 
-  return <figcaption>{featuredCareers[index]}</figcaption>;
+  return (
+    <div className="home-career-tile home-career-engineer" {...touchFeedback}
+      onPointerEnter={advance}>
+      <figure>
+        {featuredCareers.map((career, i) => (
+          <img key={career} src={`/images/careers/${career}.jpg`} alt=""
+            hidden={i !== index} onLoad={() => loaded.current.add(i)} />
+        ))}
+        <figcaption>Future {featuredCareers[index]}</figcaption>
+      </figure>
+      <span className="home-career-light" aria-hidden="true" />
+    </div>
+  );
 }
 
 function RotatingHeadline({ active }) {
@@ -232,11 +252,12 @@ export default function HomeHero({ nextItem, stageStats }) {
             <path d="M402 94 177 422 M402 94 545 226 M402 94 505 406" stroke="#59b8ff" strokeWidth="4" strokeOpacity=".24" strokeDasharray="6 8" />
           </svg>
           <Satellite />
+          <FeaturedCareer active={visible} />
           {careerTiles.map(([key, label, src]) => (
             <div className={`home-career-tile home-career-${key}`} key={key} {...touchFeedback}>
               <figure>
                 <img src={src} alt="" decoding="async" />
-                {key === "engineer" ? <FeaturedCareerLabel active={visible} /> : <figcaption>{label}</figcaption>}
+                <figcaption>{label}</figcaption>
               </figure>
               <span className="home-career-light" aria-hidden="true" />
             </div>
