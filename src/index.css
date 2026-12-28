@@ -153,13 +153,13 @@ body {
 @media (any-hover: hover) {
   .supporter-viewport:hover .supporter-track { animation-play-state: paused; }
 }
-.supporter-viewport:is([data-paused="true"], :has(a:focus-visible)) { overflow-x: auto; }
-.supporter-viewport:is([data-paused="true"], :has(a:focus-visible)) .supporter-track { animation: none; }
-.supporter-viewport:is([data-paused="true"], :has(a:focus-visible)) .supporter-repeat { display: none; }
+.supporter-viewport:has(a:focus-visible) { overflow-x: auto; }
+.supporter-viewport:has(a:focus-visible) .supporter-track { animation: none; }
+.supporter-viewport:has(a:focus-visible) .supporter-repeat { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .supporter-viewport { overflow-x: auto; }
   .supporter-track { animation: none; }
-  .supporter-repeat, .supporter-toggle { display: none; }
+  .supporter-repeat { display: none; }
 }
 @keyframes supporter-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 767px) {

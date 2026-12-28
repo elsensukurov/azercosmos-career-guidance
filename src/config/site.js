@@ -49,6 +49,7 @@ export const site = {
     { name: "SpaceX", src: "/logo/supporters/spacex.svg", height: 34, href: "https://www.spacex.com/" },
     { name: "Space Camp Turkey", src: "/logo/supporters/camp.png", height: 74, href: "https://www.spacecampturkey.com/" },
     { name: "ESBAŞ", src: "/logo/supporters/esbas.png", height: 38, href: "https://www.esbas.com.tr/" },
+    { name: "Vilnius Gediminas Technical University (VILNIUS TECH)", src: "/logo/supporters/vilnius-tech.png", height: 60, href: "https://vilniustech.lt/en/" },
   ],
 
   copyrightHolder: "Space Academy",

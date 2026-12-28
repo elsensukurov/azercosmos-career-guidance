@@ -233,17 +233,12 @@ export default function Home() {
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
               Which subjects are important for becoming an engineer?
             </div>
-            <div className="flex items-center gap-1.5 pl-2 pt-1" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-white/40" />
-              <span className="h-2 w-2 rounded-full bg-white/60" />
-              <span className="h-2 w-2 rounded-full bg-white/40" />
-            </div>
           </div>
         </Reveal>
       </section>
 
 
-      {/* ── Section 6: Supported By ────────────────────────────────────── */}
+      {/* ── Section 6: International partners ────────────────────────────────────── */}
       <SupportersGrid />
     </div>
   );
