@@ -776,3 +776,26 @@ textarea.ws-field {
 [data-theme="dark"] [data-stage="stage-5"], [data-theme="dark"] [data-stage="stage-6"] { --stage-ink: #ff9298; }
 .stage-ink, .group:is(:hover, :active, :focus-visible, [data-touch-pressed]) .directory-row-title { color: var(--stage-ink); }
 .group:is(:hover, :active, :focus-visible, [data-touch-pressed]) .directory-row-arrow { background: var(--stage-arrow); color: var(--stage-arrow-text, white); }
+
+/* Show the entire 4:3 academy photograph, including the wall logo. */
+.figma-stage-hero[data-full-frame] .figma-stage-hero-image {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  align-self: center;
+}
+.figma-stage-hero[data-full-frame] .figma-stage-hero-image img {
+  object-fit: contain;
+}
+@media (max-width: 767px) {
+  .figma-stage-hero[data-full-frame],
+  .figma-stage-hero[data-full-frame] .figma-stage-hero-inner {
+    min-height: 0;
+    height: auto;
+  }
+  .figma-stage-hero[data-full-frame] .figma-stage-hero-inner {
+    grid-template-rows: 209px auto;
+    padding-bottom: 24px;
+  }
+}

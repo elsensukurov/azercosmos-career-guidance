@@ -9,7 +9,7 @@ export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark"
   const accentCls = isLightBg ? "font-light text-[#022d51]/80" : "font-light text-white/85";
 
   return (
-    <section className={`figma-stage-hero ${bgClass} relative overflow-hidden ${textCls}`}>
+    <section data-full-frame={image?.fullFrame || undefined} className={`figma-stage-hero ${bgClass} relative overflow-hidden ${textCls}`}>
       <div
         className={`figma-stage-hero-inner mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center md:gap-12 md:px-8 ${
           compact ? "py-12 md:py-16" : "py-14 md:py-20"
