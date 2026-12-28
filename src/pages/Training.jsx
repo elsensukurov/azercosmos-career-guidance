@@ -21,6 +21,9 @@ export default function Training() {
 
       <section className="stage-content py-14 md:py-16 lg:py-[115px]">
         <div>
+          <h2 id="roadmap" className="mb-6 scroll-mt-28 font-display text-3xl font-bold tracking-tight text-ink lg:text-5xl">
+            My Career Roadmap
+          </h2>
           <Reveal
             as="p"
             className="max-w-[923px] text-[clamp(28px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
@@ -35,7 +38,7 @@ export default function Training() {
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
+      <PageDownloads careerSections items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
 
       <section className="stage-quote bg-stage-4 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">

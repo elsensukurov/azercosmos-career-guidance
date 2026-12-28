@@ -21,6 +21,9 @@ export default function Potential() {
 
       <section className="figma-stage-page bg-page-bg bg-space-grid">
         <div className="mx-auto max-w-5xl px-5 pb-4 pt-14 md:px-8 md:pb-6 md:pt-16">
+          <h2 id="roadmap" className="mb-6 scroll-mt-28 font-display text-3xl font-bold tracking-tight text-ink lg:text-5xl">
+            My Career Roadmap
+          </h2>
           <Reveal
             as="p"
             className="max-w-[840px] font-display text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.12] tracking-[-0.035em] text-ink"
@@ -42,7 +45,7 @@ export default function Potential() {
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
+      <PageDownloads careerSections items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
 
       <section className="stage-quote bg-stage-2 text-white">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">

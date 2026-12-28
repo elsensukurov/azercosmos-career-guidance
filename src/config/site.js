@@ -112,14 +112,20 @@ export const site = {
 
 export const contactUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.contactEmail)}`;
 
+const careerSections = [
+  { id: "roadmap", label: "My Career Roadmap" },
+  { id: "books", label: "My Career Toolkit" },
+  { id: "evaluation", label: "My Evaluation" },
+];
+
 // Main navigation — one entry per stage, each with its own accent color
 // token (defined in src/index.css under @theme). Reorder, rename, recolor,
 // or trim these and the navbar + homepage will follow.
 export const nav = [
   { to: "/get-started", label: "Get Started", color: "stage-1" },
-  { to: "/potential", label: "Potential", color: "stage-2" },
-  { to: "/practical-phases", label: "Practical Phases", color: "stage-3" },
-  { to: "/training", label: "Training", color: "stage-4" },
+  { to: "/potential", label: "My Potential", sections: careerSections, color: "stage-2" },
+  { to: "/practical-phases", label: "My Career Fields", sections: careerSections, color: "stage-3" },
+  { to: "/training", label: "Apprenticeship", sections: careerSections, color: "stage-4" },
   { to: "/documents", label: "Documents", color: "stage-5" },
   { to: "/conclusion", label: "Conclusion", color: "stage-6" },
 ];
