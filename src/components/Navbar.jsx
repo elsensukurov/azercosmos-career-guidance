@@ -27,8 +27,7 @@ function SectionLinks({ item, close }) {
       {item.sections.map(({ id, label }) => (
         <li key={id}>
           <Link to={`${item.to}#${id}`} onClick={close}
-            className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-card focus-visible:bg-card">
-            <span aria-hidden="true" className={`size-2 rounded-full ${stageClasses[item.color].bg}`} />
+            className="flex min-h-11 items-center rounded-full border border-transparent px-3 text-sm font-semibold whitespace-nowrap text-ink hover:border-line hover:bg-card hover:shadow-sm focus-visible:border-line focus-visible:bg-card active:border-line active:bg-card">
             {label}
           </Link>
         </li>
