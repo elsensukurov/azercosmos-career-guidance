@@ -16,8 +16,8 @@ const STAGE_CARDS = [
   { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", darkInk: false },
   { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", darkInk: true },
   { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", darkInk: true },
-  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", darkInk: false },
-  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", darkInk: false },
+  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", cardBg: "bg-[#e51221]", darkInk: false },
+  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", cardBg: "bg-[#800020]", darkInk: false },
 ];
 
 function computeStageStats(progress) {
@@ -156,7 +156,7 @@ export default function Home() {
                 <Link
                   to={s.to}
                   {...touchFeedback}
-                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg touch-manipulation motion-safe:transition-transform motion-safe:engaged:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
+                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg touch-manipulation motion-safe:transition-transform motion-safe:engaged:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${s.cardBg ?? c.bg} ${inkCls}`}
                 >
                   <img
                     src={thumbnail ?? src}
