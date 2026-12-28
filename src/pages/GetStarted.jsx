@@ -10,7 +10,7 @@ import { getStartedChecklist } from "../data/checklists";
 
 export default function GetStarted() {
   return <div className="figma-stage-page bg-page-bg bg-constellations">
-    <PageHero lines={["Getting", "started."]} accentIndex={1} color="stage-1" image={stageMetaByKey.getStarted.eventPhoto} subtitle={"Prepare to explore your career options."} />
+    <PageHero lines={["Get", "Started"]} accentIndex={1} color="stage-1" image={stageMetaByKey.getStarted.eventPhoto} subtitle={"Prepare to explore your career options."} />
     <section className="stage-content pb-14 pt-16 md:pb-20 md:pt-20 lg:pt-[112px]">
       <Reveal as="p" className="max-w-[923px] font-display text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink">This programme has <span className="text-stage-1">six stages</span>. Work through each stage at your own pace. Revisit earlier activities as your interests develop.</Reveal>
       <Reveal as="div" id="checklist" className="mt-16 lg:mt-[112px]"><h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Before you start</h2><p className="mb-6 mt-2 text-sm text-slate">Use this checklist to prepare for the first two stages.</p><Checklist items={getStartedChecklist}/></Reveal>
