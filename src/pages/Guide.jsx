@@ -137,7 +137,7 @@ export default function Guide() {
 
         <section id="worksheets" className="scroll-mt-28">
           <h2 className={title}>Using worksheets</h2>
-          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
             <ol className="divide-y divide-line">
               {instructions.map(([label, description], index) => (
                 <li key={label} className="py-5 first:pt-0">
@@ -146,17 +146,9 @@ export default function Guide() {
                 </li>
               ))}
             </ol>
-            <aside className="rounded-[30px] bg-hero-dark p-8 text-white lg:p-10">
-              <p className="font-semibold text-stage-3">Example</p>
-              <h3 className="mt-3 font-display text-3xl font-bold">Jamil explores a career in IT</h3>
-              <p className="mt-5 leading-relaxed text-blue-100">
-                Jamil keeps his questionnaires, notes from guidance meetings and internship reports together. Before choosing a training programme, he compares his findings with the skills employers request.
-              </p>
-              <p className="mt-4 leading-relaxed">Choose a career that interests you. What evidence could help you decide whether it suits you?</p>
-              <Link to="/get-started" className="mt-7 inline-flex items-center gap-4 rounded-full bg-stage-3 px-6 py-3 font-semibold text-[#022d51]">
-                Get Started <ArrowRight size={20} aria-hidden="true" />
-              </Link>
-            </aside>
+            <Link to="/get-started" className="inline-flex justify-self-start items-center gap-4 rounded-full bg-stage-3 px-6 py-3 font-semibold text-[#022d51]">
+              Get Started <ArrowRight size={20} aria-hidden="true" />
+            </Link>
           </div>
         </section>
       </div>
