@@ -7,8 +7,18 @@ import { stageClasses } from "../config/colors";
 
 // These pages are outside the numbered programme stages.
 const overviewLinks = [
-  { to: "/", label: "Home" },
-  { to: "/guide", label: "Guide" },
+  {
+    to: "/", label: "Home",
+    active: "bg-ink text-paper",
+    idle: "text-ink/80 hover:text-ink",
+    mobile: "bg-paper text-ink",
+  },
+  {
+    to: "/guide", label: "Guide",
+    active: "bg-[#7145c2] text-white",
+    idle: "text-[#7145c2] [[data-theme=dark]_&]:text-[#c4a8ff]",
+    mobile: "bg-paper text-[#7145c2] [[data-theme=dark]_&]:text-[#c4a8ff]",
+  },
 ];
 
 export default function Navbar() {
@@ -50,15 +60,15 @@ export default function Navbar() {
 
         <nav className="hidden lg:block" aria-label="Primary">
           <ul className="flex items-center gap-0.5 rounded-full border border-line/45 bg-paper p-1.5 xl:gap-1.5">
-            {overviewLinks.map(({ to, label }) => (
+            {overviewLinks.map(({ to, label, active, idle }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   end
                   className={({ isActive }) =>
                     `inline-flex min-h-10 items-center rounded-full px-1.5 font-display text-xs font-semibold transition-all hover:scale-[1.04] xl:px-3 xl:text-sm 2xl:px-4 ${isActive
-                      ? "bg-ink text-paper shadow-sm"
-                      : "text-ink/80 hover:bg-card hover:text-ink"}`
+                      ? `${active} shadow-sm`
+                      : `${idle} hover:bg-card`}`
                   }
                 >
                   {label}
@@ -103,9 +113,9 @@ export default function Navbar() {
         <nav className="max-h-[calc(100dvh-105px)] overflow-y-auto border-t border-line bg-page-bg lg:hidden" aria-label="Mobile stage menu">
           <div className="mx-auto max-w-xl space-y-2.5 px-4 py-5 md:py-7">
             <div className="grid grid-cols-2 gap-2.5">
-              {overviewLinks.map(({ to, label }) => (
+              {overviewLinks.map(({ to, label, active, mobile }) => (
                 <NavLink key={to} to={to} end onClick={() => setOpen(false)}
-                  className="rounded-2xl border border-line bg-paper py-3 text-center font-display font-semibold text-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper">
+                  className={({ isActive }) => `rounded-2xl border border-line py-3 text-center font-display font-semibold ${isActive ? active : mobile}`}>
                   {label}
                 </NavLink>
               ))}
