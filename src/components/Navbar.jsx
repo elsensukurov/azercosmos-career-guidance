@@ -3,18 +3,13 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X, ArrowRight, LogOut } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { site, nav } from "../config/site";
+import { stageClasses } from "../config/colors";
 
 // These pages are outside the numbered programme stages.
 const overviewLinks = [
   { to: "/", label: "Home" },
   { to: "/guide", label: "Guide" },
 ];
-
-function linkColors(to) {
-  return to === "/get-started"
-    ? "text-stage-3"
-    : "bg-paper text-ink hover:bg-card aria-[current=page]:bg-card";
-}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -55,17 +50,41 @@ export default function Navbar() {
 
         <nav className="hidden lg:block" aria-label="Primary">
           <ul className="flex items-center gap-0.5 rounded-full border border-line/45 bg-paper p-1.5 xl:gap-1.5">
-            {[...overviewLinks, ...nav].map(({ to, label }) => (
+            {overviewLinks.map(({ to, label }) => (
               <li key={to}>
                 <NavLink
                   to={to}
-                  end={to === "/"}
-                  className={`inline-flex min-h-10 items-center rounded-full px-1.5 font-display text-xs font-semibold whitespace-nowrap transition-all hover:scale-[1.04] xl:px-3 xl:text-sm 2xl:px-4 ${linkColors(to)}`}
+                  end
+                  className={({ isActive }) =>
+                    `inline-flex min-h-10 items-center rounded-full px-1.5 font-display text-xs font-semibold transition-all hover:scale-[1.04] xl:px-3 xl:text-sm 2xl:px-4 ${isActive
+                      ? "bg-ink text-paper shadow-sm"
+                      : "text-ink/80 hover:bg-card hover:text-ink"}`
+                  }
                 >
                   {label}
                 </NavLink>
               </li>
             ))}
+            {nav.map((item) => {
+              const c = stageClasses[item.color];
+              const useDarkInk = item.color === "stage-3" || item.color === "stage-4";
+              return (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-10 items-center rounded-full px-1.5 font-display text-xs font-semibold whitespace-nowrap transition-all hover:scale-[1.04] xl:px-3 xl:text-sm 2xl:px-4 ${
+                        isActive
+                          ? `${c.bg} ${useDarkInk ? "text-[#022d51]" : "text-white"} shadow-sm`
+                          : `${c.text} hover:bg-card hover:shadow-sm`
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -86,19 +105,26 @@ export default function Navbar() {
             <div className="grid grid-cols-2 gap-2.5">
               {overviewLinks.map(({ to, label }) => (
                 <NavLink key={to} to={to} end onClick={() => setOpen(false)}
-                  className={`rounded-2xl border border-line py-3 text-center font-display font-semibold ${linkColors(to)}`}>
+                  className="rounded-2xl border border-line bg-paper py-3 text-center font-display font-semibold text-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper">
                   {label}
                 </NavLink>
               ))}
             </div>
-            {nav.map(({ to, label }, idx) => (
-              <NavLink key={to} to={to} onClick={() => setOpen(false)}
-                className={`flex min-h-[76px] items-center gap-3 rounded-[22px] ${to === "/get-started" ? "" : "border border-line"} px-[18px] py-3 font-display text-xl font-semibold transition-transform active:scale-[.99] ${linkColors(to)}`}>
-                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-current/10 text-ink text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
-                <span className="flex-1">{label}</span>
-                <ArrowRight className="text-ink" size={19} aria-hidden="true" />
-              </NavLink>
-            ))}
+            {nav.map((item, idx) => {
+              const c = stageClasses[item.color];
+              const isGold = item.color === "stage-3";
+              return (
+                <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}
+                  className={`relative flex min-h-[76px] items-center gap-3 overflow-hidden rounded-[22px] px-[18px] py-3 font-display text-xl font-semibold transition-transform active:scale-[.99] ${c.bg} ${isGold || item.color === "stage-4" ? "text-[#06213a]" : "text-white"}`}>
+                  <span className="pointer-events-none absolute -top-[31px] right-10 size-[90px] rounded-full bg-white/10" aria-hidden="true" />
+                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="relative flex-1">{item.label}</span>
+                  <span className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full ${isGold || item.color === "stage-4" ? "bg-[#06213a] text-white" : `bg-white ${c.text}`}`}>
+                    <ArrowRight size={19} aria-hidden="true" />
+                  </span>
+                </NavLink>
+              );
+            })}
             <div className="flex items-center justify-between gap-3 pt-4 text-xs text-slate">
               <Link to="/profile" onClick={() => setOpen(false)} className="font-semibold text-ink underline">My Profile</Link>
               {!user?.dev && <button type="button" onClick={() => { setOpen(false); logout(); }} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-2 hover:bg-card"><LogOut size={16}/>Log out</button>}
