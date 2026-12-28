@@ -1,6 +1,6 @@
 import { touchFeedback } from "../interactions/touchFeedback";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, Rocket } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import HomeHero from "../components/HomeHero";
 import { stageClasses } from "../config/colors";
@@ -16,8 +16,8 @@ const STAGE_CARDS = [
   { key: "potential", to: "/potential", label: "Potential", short: "Potential", color: "stage-2", darkInk: false },
   { key: "practicalPhases", to: "/practical-phases", label: "Practical Phases", short: "Practical", color: "stage-3", darkInk: true },
   { key: "training", to: "/training", label: "Training", short: "Training", color: "stage-4", darkInk: true },
-  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", darkInk: false },
-  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", darkInk: false },
+  { key: "documents", to: "/documents", label: "Documents", short: "Documents", color: "stage-5", cardBg: "bg-[#e51221]", darkInk: false },
+  { key: "conclusion", to: "/conclusion", label: "Conclusion", short: "Conclusion", color: "stage-6", cardBg: "bg-[#800020]", darkInk: false },
 ];
 
 function computeStageStats(progress) {
@@ -32,7 +32,7 @@ export default function Home() {
   const { user } = useAuth();
   const progress = useProgress();
 
-  const firstName = (user?.name || user?.email?.split("@")[0] || "Explorer").split(" ")[0];
+  const firstName = (user?.name?.trim() || user?.email?.split("@")[0] || "Explorer").split(" ")[0];
   const stageStats = computeStageStats(progress);
   const nextWorksheet = findNextWorksheet(progress);
   const nextItem = nextWorksheet && {
@@ -49,11 +49,11 @@ export default function Home() {
     <div className="bg-page-bg bg-constellations">
       <HomeHero nextItem={nextItem} stageStats={stageStats} />
 
-      {/* ── Section 2: Welcome Back Dashboard ──────────────────────────── */}
+      {/* ── Section 2: Welcome Dashboard ──────────────────────────── */}
       <section className="home-content py-9 sm:py-14 lg:pt-[122px] lg:pb-0">
         <Reveal>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">
-            Welcome back, {firstName}.
+            Welcome, {firstName}&nbsp;<Rocket aria-hidden="true" className="inline-block size-[0.75em] align-baseline text-stage-1" />
           </h2>
         </Reveal>
 
@@ -61,7 +61,11 @@ export default function Home() {
           {/* Next up card */}
           <Reveal className="col-span-2 flex min-w-0 flex-col justify-between rounded-[22px] bg-stage-1 p-5 text-white shadow-lg sm:rounded-[30px] sm:p-7 xl:col-span-1 xl:min-h-[490px] xl:p-[34px]">
               <p className="font-display text-base font-semibold text-white/85 lg:text-lg">
-                {nextItem ? `Next up · ${nextItem.stage.label}` : "Your worksheets"}
+                {nextItem ? (
+                  <Link to="/guide" className="hover:underline focus-visible:underline">
+                    Next up · Guide
+                  </Link>
+                ) : "Your worksheets"}
               </p>
             <div className="my-6">
               <h3 className="font-display text-2xl font-bold leading-[1.08] tracking-tight lg:text-[44px]">
@@ -156,7 +160,7 @@ export default function Home() {
                 <Link
                   to={s.to}
                   {...touchFeedback}
-                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg touch-manipulation motion-safe:transition-transform motion-safe:engaged:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${c.bg} ${inkCls}`}
+                  className={`group relative flex h-[clamp(106px,23vw,176px)] flex-col justify-between overflow-hidden rounded-[14px] p-2 sm:p-4 shadow-lg touch-manipulation motion-safe:transition-transform motion-safe:engaged:-translate-y-1 sm:h-56 sm:rounded-[30px] lg:h-[302px] lg:p-7 ${s.cardBg ?? c.bg} ${inkCls}`}
                 >
                   <img
                     src={thumbnail ?? src}
