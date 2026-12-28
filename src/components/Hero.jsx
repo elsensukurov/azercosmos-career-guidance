@@ -1,3 +1,4 @@
+import AcademyPhoto from "./AcademyPhoto";
 import { ImagePlus } from "lucide-react";
 
 export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark", compact = false, image = null, subtitle = "" }) {
@@ -28,7 +29,9 @@ export default function Hero({ lines, accentIndex = -1, bgClass = "bg-hero-dark"
             compact ? "h-52 md:h-[310px]" : "h-56 md:h-72"
           }`}
         >
-          {src ? (
+          {image?.fullFrame ? (
+            <AcademyPhoto src={src} alt={alt} />
+          ) : src ? (
             <img src={src} alt={alt} fetchPriority="high" className="h-full w-full object-cover" style={{ objectPosition: position }} />
           ) : (
             <div className="flex flex-col items-center gap-2 opacity-60">

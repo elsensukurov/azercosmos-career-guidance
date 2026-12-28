@@ -785,17 +785,46 @@ textarea.ws-field {
   max-height: none;
   align-self: center;
 }
-.figma-stage-hero[data-full-frame] .figma-stage-hero-image img {
-  object-fit: contain;
+.figma-stage-hero[data-full-frame],
+.figma-stage-hero[data-full-frame] .figma-stage-hero-inner {
+  min-height: 0;
+  height: auto;
 }
-@media (max-width: 767px) {
-  .figma-stage-hero[data-full-frame],
+.figma-stage-hero[data-full-frame] .figma-stage-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  max-width: 1600px;
+  gap: 3vw;
+  padding: 40px 4vw;
+}
+.figma-stage-hero[data-full-frame] .figma-stage-hero-image {
+  width: 100%;
+  max-width: none;
+}
+.figma-stage-hero[data-full-frame] h1 { font-size: min(6.7vw, 96px); }
+@media (max-width: 919px) {
   .figma-stage-hero[data-full-frame] .figma-stage-hero-inner {
-    min-height: 0;
-    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 28px;
+    padding: 32px 12px 16px;
   }
-  .figma-stage-hero[data-full-frame] .figma-stage-hero-inner {
-    grid-template-rows: 209px auto;
-    padding-bottom: 24px;
-  }
+  .figma-stage-hero[data-full-frame] .figma-stage-hero-copy { padding-inline: 10px; }
+  .figma-stage-hero[data-full-frame] h1 { font-size: min(13vw, 64px); }
+}
+html:has(.academy-viewer[open]) { overflow: hidden; }
+.academy-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+}
+.academy-viewer .academy-detail {
+  /* Keep the full sign in view even on a narrow phone. */
+  width: min(1448px, 300vw);
+  max-width: none;
+  height: auto;
+  margin: auto;
 }
