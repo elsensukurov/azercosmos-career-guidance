@@ -15,7 +15,7 @@ const featuredCareers = [
 ];
 const careerTiles = [
   ["lab", "Lab scientist", "/images/figma/stage-3.png"],
-  ["lawyer", "Space Lawyer", "/images/figma/stage-5.png"],
+  ["lawyer", "Cosmic Lawyer", "/images/figma/stage-5.png"],
   ["data", "Data analyst", "/images/figma/stage-4.png"],
 ];
 
