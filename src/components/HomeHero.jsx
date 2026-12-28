@@ -7,10 +7,15 @@ import { stageKeyByPath } from "../config/stageMeta";
 import useInViewport from "../hooks/useInViewport";
 
 const words = ["future.", "profession.", "path.", "strengths."];
-const featuredCareers = ["engineer", "pilot", "scientist", "teacher", "designer"];
+const featuredCareers = [
+  { image: "engineer", label: "Future Engineers" },
+  { image: "pilot", label: "Future Pilots" },
+  { image: "scientist", label: "Future Scientists" },
+  { image: "designer", label: "Future Designers" },
+];
 const careerTiles = [
   ["lab", "Lab scientist", "/images/figma/stage-3.png"],
-  ["lawyer", "Lawyer", "/images/figma/stage-5.png"],
+  ["lawyer", "Space Lawyer", "/images/figma/stage-5.png"],
   ["data", "Data analyst", "/images/figma/stage-4.png"],
 ];
 
@@ -49,11 +54,11 @@ function FeaturedCareer({ active }) {
     <div className="home-career-tile home-career-engineer" {...touchFeedback}
       onPointerEnter={advance}>
       <figure>
-        {featuredCareers.map((career, i) => (
-          <img key={career} src={`/images/careers/${career}.jpg`} alt=""
+        {featuredCareers.map(({ image }, i) => (
+          <img key={image} src={`/images/careers/${image}.jpg`} alt=""
             hidden={i !== index} onLoad={() => loaded.current.add(i)} />
         ))}
-        <figcaption>Future {featuredCareers[index]}</figcaption>
+        <figcaption>{featuredCareers[index].label}</figcaption>
       </figure>
       <span className="home-career-light" aria-hidden="true" />
     </div>
