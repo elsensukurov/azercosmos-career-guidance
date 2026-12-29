@@ -378,16 +378,24 @@ textarea.ws-field {
   animation: home-satellite-float 36s ease-in-out infinite;
 }
 .orbit-satellite {
-  position: absolute; pointer-events: none; width: min(4.45%, 64px);
-  left: 50%; top: 63px; translate: -50% 0;
+  position: absolute; pointer-events: none; z-index: 2; width: min(4.45%, 64px);
+  left: 50%; top: 90px; translate: -50% -50%;
+  --edge: 0px; --middle: 90px;
 }
-@supports (offset-path: shape(from 0% 0%, curve to 100% 0% with 50% 128.57%)) {
-  .orbit-satellite {
-    left: 0; top: 0; translate: none; offset-distance: 50%; offset-rotate: 0deg;
-    offset-path: shape(from 0% 0%, curve to 100% 0% with 50% 128.57%);
-    animation: fly-along-path 12s linear infinite;
-  }
-  @keyframes fly-along-path { from { offset-distance: 0% } to { offset-distance: 100% } }
+.home-orbit-mobile .orbit-satellite { width: 28px; top: 48px; --edge: 32px; --middle: 48px; }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-satellite { animation: orbit-across 12s linear infinite, orbit-bend 12s infinite; }
+  .home-orbit-dot { animation: orbit-light 12s linear var(--arrival) infinite; }
+}
+@keyframes orbit-across { from { left: 0; } to { left: 100%; } }
+/* Quadratic arc, with horizontal position driving the light timing. */
+@keyframes orbit-bend {
+  0%, 100% { top: var(--edge); animation-timing-function: cubic-bezier(.333,.667,.667,1); }
+  50% { top: var(--middle); animation-timing-function: cubic-bezier(.333,0,.667,.333); }
+}
+@keyframes orbit-light {
+  96%, 6% { background: #061425; box-shadow: none; }
+  0%, 2%, 99%, 100% { background: white; box-shadow: 0 0 0 6px #84d7ff70, 0 0 24px 12px #62c7ffaa; }
 }
 .home-career-tile { position: absolute; border-radius: 18px; }
 .home-career-tile figure {
@@ -464,10 +472,9 @@ textarea.ws-field {
 .home-orbit-link:hover, .home-orbit-link:focus-visible, .home-orbit-link.is-next { color: white; }
 .home-orbit-label { position: absolute; bottom: calc(100% + 8px); white-space: nowrap; font-size: clamp(12px, 1.2vw, 16px); }
 .home-orbit-link.is-next .home-orbit-label { font-weight: 700; }
-.home-orbit-dot { width: 14px; height: 14px; border: 2px solid #ebf6fff0; border-radius: 50%; background: #061425; transition: scale .2s, box-shadow .2s; }
+.home-orbit-dot { width: 14px; height: 14px; border: 2px solid #ebf6fff0; border-radius: 50%; background: #061425; transition: scale .2s; }
 .home-orbit-link:hover .home-orbit-dot, .home-orbit-link:focus-visible .home-orbit-dot { scale: 1.22; }
-.home-orbit-link.is-complete .home-orbit-dot { background: white; box-shadow: 0 0 12px #98d7ff; }
-.home-orbit-link.is-next .home-orbit-dot { width: 20px; height: 20px; background: white; box-shadow: 0 0 0 5px #8bc3f24d, 0 0 0 10px #b1d2f52f, 0 0 20px #84d7ffad; }
+.home-orbit-link.is-complete .home-orbit-dot { border-color: #80d6ff; }
 .home-orbit-mobile { display: none; }
 
 @keyframes home-stars { 50% { transform: translateX(-24px); } }
@@ -522,7 +529,7 @@ textarea.ws-field {
   .home-orbit-link { width: 44px; height: 44px; }
   .home-orbit-mobile-label { position: absolute; inset: -9px 0 auto; text-align: center; font-size: 13px; font-weight: 600; color: white; }
   .home-orbit-dot { width: 9px; height: 9px; }
-  .home-orbit-link.is-next .home-orbit-dot { width: 14px; height: 14px; }
+
   .home-editorial { font-size: clamp(25px, 7.4vw, 55px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -793,4 +800,27 @@ textarea.ws-field {
 .figma-account-bar > .home-content {
   height: auto;
   padding-block: 6px;
+}
+
+.helper-launch { filter: drop-shadow(0 5px 6px #1a124439); }
+.helper-launch img { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+.helper-body { clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 48%,17% 48%,21% 45%,23% 31%,0 24%); }
+.helper-hand {
+  clip-path: polygon(0 24%,23% 31%,21% 45%,17% 48%,0 48%);
+  transform-origin: 17% 45%;
+}
+.helper-launch span {
+  position: absolute; right: -2%; top: -9%; width: 32%; aspect-ratio: 1;
+  display: grid; place-items: center; background: #713bc6; color: white;
+  border-radius: 50% 50% 50% 12%; font: 700 clamp(16px, 2vw, 23px)/1 var(--font-display);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .helper-hand { animation: helper-wave 4s ease-in-out infinite; }
+  .helper-launch:hover .helper-hand { animation-duration: 2s; }
+  .helper-launch { transition: scale .2s; }
+  .helper-launch:hover { scale: 1.06; }
+}
+@keyframes helper-wave {
+  0%, 10%, 20%, 30%, 100% { rotate: 0deg; }
+  5%, 15%, 25% { rotate: -22deg; }
 }

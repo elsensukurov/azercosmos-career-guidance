@@ -169,7 +169,7 @@ function MissionOrbit({ stageStats, nextStage, mobile = false }) {
         <path d={curve} stroke="#71b6e3" strokeOpacity=".65" strokeWidth="1.25" />
         <path d={curve} pathLength="100" stroke="#72bfff" strokeWidth="2" className="home-orbit-travel" />
       </svg>
-      {!mobile && <img className="orbit-satellite" src="/images/zafer-satellite.png" alt="" />}
+      <img className="orbit-satellite" src="/images/zafer-satellite.png" alt="" />
       {nav.map(({ to, label }, index) => {
         const active = to === nextStage;
         const complete = stageStats[stageKeyByPath[to]]?.pct === 100;
@@ -181,7 +181,7 @@ function MissionOrbit({ stageStats, nextStage, mobile = false }) {
             aria-label={label}
             aria-current={active ? "step" : undefined}
             className={`home-orbit-link ${active ? "is-next" : complete ? "is-complete" : ""}`}
-            style={{ left: `${x / width * 100}%`, top: `${getY(x) / height * 100}%` }}
+            style={{ "--arrival": `${12 * (x / width - 1)}s`, left: `${x / width * 100}%`, top: `${getY(x) / height * 100}%` }}
           >
             {!mobile && <span className="home-orbit-label">{label}</span>}
             <span className="home-orbit-dot" aria-hidden="true" />
