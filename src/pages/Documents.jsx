@@ -36,7 +36,7 @@ export default function Documents() {
   const filter=FILTERS.find(item=>item.id===params.get("filter"))?.id??"all";
   function setFilter(value){const next=new URLSearchParams(params);next.set("filter",value);setParams(next,{replace:true,preventScrollReset:true})}
   const [readIds, setReadIds] = useState(null);
-  const bookStages = [["getStarted", "Get Started"], ["potential", "My Potential"], ["documents", "Documents"]];
+  const bookStages = [["getStarted", "Get Started"], ["potential", "My Potential"], ["practicalPhases", "My Career Fields"], ["documents", "Documents"]];
   const bookStage = bookStages.find(([key]) => key === params.get("stage"))?.[0] ?? "documents";
   const stats = overall(progress);
   const counts = useMemo(() => {
