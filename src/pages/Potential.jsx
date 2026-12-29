@@ -52,23 +52,6 @@ export default function Potential() {
           materials={materials}
           photo="/photos/conclusion-hero.jpg"
         />
-        <div
-          id="assessment"
-          className="mt-16 scroll-mt-28 lg:mt-[180px] lg:[&_form]:mt-[43px]"
-        >
-          <h2 className={heading}>What Makes You Unique?</h2>
-          {lockedBy ? (
-            <StageLock required={lockedBy} />
-          ) : (
-            (progress || user.dev) && (
-              <AnswerCards
-                questions={potentialQuestions}
-                stage="potential"
-                color="stage-2"
-              />
-            )
-          )}
-        </div>
       </section>
       <section className="bg-stage-2 text-white">
         <div className="stage-content py-16 md:py-20 lg:py-[115px]">
@@ -83,6 +66,23 @@ export default function Potential() {
           </Reveal>
         </div>
       </section>
+      <div
+        id="assessment"
+        className="stage-content pt-16 md:pt-20 lg:pt-[115px] lg:[&_form]:mt-[43px]"
+      >
+        <h2 className={heading}>What Makes You Unique?</h2>
+        {lockedBy ? (
+          <StageLock required={lockedBy} />
+        ) : (
+          (progress || user.dev) && (
+            <AnswerCards
+              questions={potentialQuestions}
+              stage="potential"
+              color="stage-2"
+            />
+          )
+        )}
+      </div>
       <StageSummary stage="potential" progress={progress} materials={materials}>
         <Reveal
           as="p"
