@@ -122,7 +122,11 @@ const careerSections = [
 // token (defined in src/index.css under @theme). Reorder, rename, recolor,
 // or trim these and the navbar + homepage will follow.
 export const nav = [
-  { to: "/get-started", label: "Get Started", color: "stage-1" },
+  { to: "/get-started", label: "Get Started", sections: [
+    { id: "roadmap", label: "My Career Roadmap" },
+    { id: "toolkit", label: "My Career Toolkit" },
+    { id: "evaluation", label: "My Evaluation" },
+  ], color: "stage-1" },
   { to: "/potential", label: "My Potential", sections: careerSections, color: "stage-2" },
   { to: "/practical-phases", label: "My Career Fields", sections: careerSections, color: "stage-3" },
   { to: "/training", label: "Apprenticeship", sections: careerSections, color: "stage-4" },
