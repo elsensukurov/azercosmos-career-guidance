@@ -1,3 +1,4 @@
+import StageLock from "./StageLock";
 import {activityPages} from "../../shared/pages.js";
 import { useState } from "react";
 import { writeProfile } from "../worksheets/portfolio";
@@ -46,6 +47,7 @@ function Contents({ items, progress, title, workbook, mark }) {
                         />
                       )}
                       {progress ? progressLabel(entry) : "Fill in online"}
+                      {entry?.review?.score != null && <span>Score: {entry.review.score}/100</span>}
                       {entry?.review?.due && <span className={entry.review.overdue?"text-red-600":""}>{entry.review.overdue?"Overdue":"Due"} · {entry.review.due}</span>}
                       {entry?.review?.decision && <span>{entry.review.decision==="revise"?"Changes requested":entry.review.decision==="approved"?"Approved":"Mentor feedback"}</span>}
                       {doc.course && (
@@ -137,6 +139,7 @@ export default function StageBooks({ items, progress, onSaved, careerSections = 
   const workbook = params.get("book") === "workbook";
   const reading = items.filter((doc) => !isFillable(doc.id));
   const tasks = items.filter((doc) => isFillable(doc.id));
+  const lockedBy = progress?.[tasks[0]?.id]?.lockedBy;
   const {practical,total,completed}=activityStats(items,progress,done);
   return (
     <section id="books" className="scroll-mt-28" aria-label="Stage materials">
@@ -167,7 +170,7 @@ export default function StageBooks({ items, progress, onSaved, careerSections = 
           </Link>
         ))}
       </nav>
-      {workbook ? (
+      {workbook && lockedBy ? <StageLock required={lockedBy} /> : workbook ? (
         <>
           <Contents
             title="Level A · Foundation"
@@ -190,7 +193,7 @@ export default function StageBooks({ items, progress, onSaved, careerSections = 
           mark={mark}
         />
       )}
-      {practical && (
+      {practical && !lockedBy && (
         <div className="mt-6 rounded-2xl border border-line bg-paper p-2">
           {mark("placement", "I have completed my practical placement", "")}
         </div>

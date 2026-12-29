@@ -6,6 +6,7 @@
 // Students can only read and update their own plan. Admins can add ?user=<id>
 // to GET to read a student's plan read-only.
 
+import { requireStage, prerequisiteFor } from "../server/progression.js";
 import { publicUser, requireUser } from "../server/auth.js";
 import { getDb } from "../server/db.js";
 import { HttpError, handle, json, readJson } from "../server/http.js";
@@ -31,10 +32,12 @@ export const GET = handle(async (request) => {
     "SELECT plan, updated_at FROM app_career_plans WHERE user_id = $1",
     [userId],
   );
+  const lockedBy = await prerequisiteFor(db, me, "/conclusion");
   return json({
+    lockedBy,
     plan: { ...emptyPlan(), ...(row?.plan || {}) },
     updatedAt: row?.updated_at ?? null,
-    readOnly: Boolean(student),
+    readOnly: Boolean(student || lockedBy),
     student,
   });
 });
@@ -48,6 +51,7 @@ export const PUT = handle(async (request) => {
     for (const key of Object.keys(plan)) if (!Object.hasOwn(body.patch,key)) delete plan[key];
   }
   const db = await getDb();
+  await requireStage(db, me, "/conclusion");
   const { rows: [row] } = await db.query(
     `INSERT INTO app_career_plans (user_id, plan, updated_at)
      VALUES ($1, $2, now())

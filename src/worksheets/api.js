@@ -114,13 +114,14 @@ export function activityStats(items,progress,done=progress?.completed??[]){
 }
 
 export function findNextWorksheet(progress) {
-  const active=fillableIds.filter(id=>progress?.[id]?.filled>0&&progress[id].filled<progress[id].total)
+  const active=fillableIds.filter(id=>!progress?.[id]?.lockedBy&&progress?.[id]?.filled>0&&progress[id].filled<progress[id].total)
     .sort((a,b)=>Date.parse(progress[b].updatedAt)-Date.parse(progress[a].updatedAt))[0];
   if(active)return {doc:documentById[active],...progress[active]};
   for (const { items } of documents) {
     for (const doc of items) {
       if (!isFillable(doc.id)) continue;
       const entry = progress?.[doc.id];
+      if (entry?.lockedBy) continue;
       if (!entry || entry.filled < entry.total) {
         return { doc: documentById[doc.id], filled: entry?.filled ?? 0, total: entry?.total ?? 0 };
       }

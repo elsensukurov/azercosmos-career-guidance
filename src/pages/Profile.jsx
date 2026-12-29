@@ -7,6 +7,8 @@ import {
   Printer,
   UserRound,
 } from "lucide-react";
+import { nav } from "../config/site";
+import { stageClasses } from "../config/colors";
 import { decisions } from "../worksheets/reviews";
 import { documentById, documents } from "../data/documents";
 import {
@@ -14,6 +16,8 @@ import {
   fetchAnswers,
   fetchProgress,
   progressLabel,
+  activityStats,
+  percent,
   isFillable,
 } from "../worksheets/api";
 import {
@@ -29,6 +33,49 @@ const button =
 const input =
   "mt-2 block w-full rounded-xl border border-line bg-card p-3 font-normal";
 const heading = "font-display text-xl font-bold text-ink";
+
+function ProgrammeProgress({ progress, completed, results }) {
+  const stages = documents.map(({ items }) => ({
+    ...nav.find(item => item.to === documentById[items[0].id].stagePath),
+    result: results?.find(result => result.to === documentById[items[0].id].stagePath),
+    ...activityStats(items, progress, completed),
+  }));
+  const finished = stages.reduce((sum, stage) => sum + stage.completed, 0);
+  const total = stages.reduce((sum, stage) => sum + stage.total, 0);
+  return (
+    <section className={panel} aria-labelledby="programme-progress">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="programme-progress" className="font-display text-2xl font-bold">Programme progress</h2>
+        <span className="font-display text-3xl font-bold">{percent(finished, total)}%</span>
+      </div>
+      <p className="mt-2 text-sm text-slate">
+        {finished} of {total} activities complete, including reading, worksheets and placement.
+      </p>
+      <p className="mt-2 text-sm text-slate">
+        To unlock the next stage, average at least 80/100 across the worksheets your mentor has graded in this stage.
+      </p>
+      <ul className="mt-6 grid gap-5">
+        {stages.map((stage) => (
+          <li key={stage.to}>
+            <div className="flex flex-wrap justify-between gap-2 text-sm font-semibold">
+              <span>{stage.label}</span>
+              <span className="tabular-nums">{stage.completed}/{stage.total} · {stage.pct}%</span>
+            </div>
+            {stage.result && (
+              <div className="mt-1 flex flex-wrap justify-between gap-1 text-sm text-slate">
+                <span>{stage.result.score == null ? "Not graded" : `Score: ${stage.result.score}/100`} · {stage.result.graded}/{stage.result.tasks} graded</span>
+                <span>{stage.result.prerequisite ? "Locked" : stage.result.passed ? "Passed" : "Open"}</span>
+              </div>
+            )}
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
+              <div className={`h-full rounded-full ${stageClasses[stage.color].bg}`} style={{ width: stage.pct + "%" }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function Identity({ profile, admin }) {
   const [data, set] = useState(profile),
@@ -393,8 +440,8 @@ function Record({ student }) {
       ),
       fetchProgress(student),
     ])
-      .then(([profile, { progress }]) => {
-        if (alive) set({ profile, progress });
+      .then(([profile, { progress, stages }]) => {
+        if (alive) set({ profile, progress, stages });
       })
       .catch((e) => {
         if (alive) fail(e.message);
@@ -427,6 +474,7 @@ function Record({ student }) {
           <Certificate profile={profile} student={student} />
         </aside>
         <div className="min-w-0 space-y-6">
+          <ProgrammeProgress results={data.stages} progress={progress} completed={profile.completed} />
           <section className={panel}>
             <h2 className="font-display text-3xl font-bold">
               {student ? "Portfolio" : "My portfolio"}
@@ -467,6 +515,7 @@ function Record({ student }) {
                       {r.overdue ? "Overdue" : "Due"} · {r.due}
                     </p>
                   )}
+                  {r.score != null && <p className="font-bold">Score: {r.score}/100</p>}
                   {r.decision && (
                     <p className="mt-1 font-semibold">
                       {decisions[r.decision]}

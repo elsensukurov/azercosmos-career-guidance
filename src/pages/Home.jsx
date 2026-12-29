@@ -41,6 +41,7 @@ export default function Home() {
   };
 
   const allItems = fillableIds.map((id) => progress?.[id]).filter(Boolean);
+  const waitingForScore = !nextItem && allItems.some(item => item.lockedBy);
   const stages=Object.values(stageStats);
   const overallPct=percent(stages.reduce((n,s)=>n+s.completed,0),stages.reduce((n,s)=>n+s.total,0));
   const startedCount = allItems.filter((p) => p.filled > 0).length;
@@ -69,7 +70,7 @@ export default function Home() {
               </p>
             <div className="my-6">
               <h3 className="font-display text-2xl font-bold leading-[1.08] tracking-tight lg:text-[44px]">
-                {nextItem ? nextItem.doc.title : "All worksheets complete"}
+                {nextItem ? nextItem.doc.title : waitingForScore ? "Check your scores in My Profile" : "All worksheets complete"}
               </h3>
               {nextItem && (
                 <>
@@ -88,11 +89,11 @@ export default function Home() {
 
             <div>
               <Link
-                to={nextItem ? `/worksheets/${nextItem.doc.id}` : "/documents"}
+                to={nextItem ? `/worksheets/${nextItem.doc.id}` : waitingForScore ? "/profile" : "/documents"}
                 {...touchFeedback}
                 className="continue-action inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white pr-1.5 pl-[18px] text-sm font-medium tracking-[-.01em] text-[#022d51] sm:min-h-[52px] sm:pr-2 sm:pl-6 sm:text-[15px]"
               >
-                {nextItem ? "Continue worksheet" : "View documents"}
+                {nextItem ? "Continue worksheet" : waitingForScore ? "My Profile" : "View documents"}
                 <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#022d51] text-white sm:size-[38px]">
                   <ArrowRight size={18} aria-hidden="true" />
                 </span>

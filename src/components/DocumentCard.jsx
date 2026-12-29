@@ -65,6 +65,14 @@ function DirectoryRow({ doc, markedRead, color, status, pct, delay }) {
 // show the student's progress; the rest are marked as reading.
 export default function DocumentCard({ doc, markedRead, progress, color = "stage-2", delay = 0, surface = "bg-paper hover:bg-paper-dim", variant = "stage" }) {
   const p = progress?.[doc.id];
+  if (p?.lockedBy) return (
+    <div className="border-b border-line py-4">
+      <p className="font-semibold text-ink">{doc.title} · Locked</p>
+      <Link to={p.lockedBy.to + "?book=workbook#books"} className="text-sm text-slate underline">
+        Go to {p.lockedBy.label} to earn the required score
+      </Link>
+    </div>
+  );
   const status = worksheetStatus(doc.id, p);
   const pct = p ? percent(p.filled, p.total) : 0;
   if (variant === "directory") return <DirectoryRow markedRead={markedRead} doc={doc} status={status} pct={pct} color={color} delay={delay} />;

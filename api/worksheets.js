@@ -7,6 +7,9 @@
 // Admins can add &user=<id> to either GET to see a student's progress or
 // answers (read-only).
 
+import { documentById } from "../src/data/documents.js";
+import { stageResults } from "../shared/progression.js";
+import { prerequisiteFor, requireStage } from "../server/progression.js";
 import { reviews } from "../server/reviews.js";
 import { requireUser, publicUser } from "../server/auth.js";
 import { getDb } from "../server/db.js";
@@ -70,10 +73,17 @@ export const GET = handle(async (request) => {
     const feedback = await reviews(db, userId);
     for (const item of feedback)
       if (progress[item.doc]) progress[item.doc].review = item;
-    return json({ progress, student, completed: record?.completed ?? [] });
+    const stages = stageResults(feedback);
+    if (me.role !== "admin") {
+      for (const [id, entry] of Object.entries(progress)) {
+        entry.lockedBy = stages.find(s => s.to === documentById[id].stagePath).prerequisite;
+      }
+    }
+    return json({ progress, stages, student, completed: record?.completed ?? [] });
   }
 
   assertWorksheet(docId);
+  const lockedBy = await prerequisiteFor(db, me, documentById[docId].stagePath);
   const {
     rows: [row],
   } = await db.query(
@@ -87,7 +97,8 @@ export const GET = handle(async (request) => {
     filled: row?.filled ?? 0,
     total: totalFor(docId),
     updatedAt: row?.updated_at ?? null,
-    readOnly: Boolean(student),
+    lockedBy,
+    readOnly: Boolean(student || lockedBy),
     student,
   });
 });
@@ -114,6 +125,7 @@ export const PUT = handle(async (request) => {
       await client.query("SELECT id FROM app_users WHERE id=$1 FOR UPDATE", [
         me.id,
       ]);
+      await requireStage(client, me, documentById[docId].stagePath);
       const {
         rows: [previous],
       } = await client.query(
@@ -144,6 +156,7 @@ export const PUT = handle(async (request) => {
   }
   const { answers, filled, total } = cleanAnswers(docId, body.answers);
   const db = await getDb();
+  await requireStage(db, me, documentById[docId].stagePath);
   const {
     rows: [row],
   } = await db.query(
