@@ -824,3 +824,38 @@ textarea.ws-field {
   0%, 10%, 20%, 30%, 100% { rotate: 0deg; }
   5%, 15%, 25% { rotate: -22deg; }
 }
+
+/* Self-perception worksheet */
+[data-self] .figma-worksheet-toolbar > div { padding-block: 17px; }
+[data-self] .figma-worksheet-toolbar > div > div:first-child { flex: 1; justify-content: space-between; }
+[data-self] .figma-worksheet-toolbar > div > div:first-child span:first-child { font-size: 18px; }
+[data-self] .figma-worksheet-toolbar > div > div:last-child > div:last-child { order: -1; }
+[data-self] .ws-pages { background: #eaf0f6; border: 1px solid #d7e2ed; border-radius: 32px; padding: 5.4% 7.6%; }
+[data-self] .ws-page { box-shadow: 0 20px 34px -12px #06213a45; border-radius: 12px; }
+[data-self] aside[aria-label="Your answers"] { padding: 25px; box-shadow: 0 16px 32px -16px #06213a40; }
+[data-self] aside h2 { font-size: 21px; }
+[data-self] aside[aria-label="Your answers"] > div:last-child { max-height: none; padding: 0; overflow: visible; }
+[data-self] aside .min-w-0 p { font-size: 14px; }
+[data-self] aside textarea { display: block; field-sizing: content; min-height: 34px; font-size: 14px; line-height: 20px; border: none; padding: 7px 10px; background: #eaf0f6; }
+[data-self] aside textarea[data-filled=true] { background: #fff6cb; color: #006fa3; }
+[data-self] aside textarea:focus { outline: 2px solid #0084c5; }
+@media (min-width: 1024px) {
+  [data-self] #worksheet-pages > .grid { grid-template-columns: minmax(0,1fr) 29%; gap: 2.6%; }
+  [data-self] aside[aria-label="Your answers"] { position: static; }
+  [data-self] aside[aria-label="Your answers"] > div:last-child { max-height: 880px; overflow-y: auto; }
+}
+@media (max-width: 767px) {
+  [data-self] .figma-worksheet-toolbar { position: static; }
+  [data-self] .ws-pages { padding: 12px; border-radius: 18px; }
+}
+.self-summary { background: #2c5ba8; border: 0; border-radius: 32px; padding: clamp(20px,3vw,43px); color: white; }
+.self-summary :is(h2,h3,.text-slate,.text-ink,ul) { color: white; }
+.self-summary h2 { font-size: clamp(22px,2.25vw,32px); line-height: 1.2; }
+.self-summary h2 + p { font-size: 16px; margin-top: 6px; }
+.self-summary > div:first-child button { background: white; color: #2957a4; font-size: 14px; padding: 15px 24px; }
+.self-summary > div:first-child span { background: #ffffff20; color: white; width: 56px; height: 56px; }
+.self-summary > div:last-child:has(h3) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(225px,100%),1fr)); gap: 12px; margin-top: 34px; }
+.self-summary > div:last-child > .grid { display: contents; }
+.self-summary .bg-page-bg { background: #ffffff12; border-color: #ffffff33; margin: 0; padding: 22px; border-radius: 20px; }
+.self-summary h3 { font-size: 17px; letter-spacing: normal; text-transform: none; }
+.self-summary > div:last-child > p { grid-column: 1/-1; }
