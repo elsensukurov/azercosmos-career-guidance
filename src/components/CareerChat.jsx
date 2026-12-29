@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, MessageCircle, RotateCcw, Send, X } from "lucide-react";
+import { Loader2, RotateCcw, ArrowUpRight, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import MiniMarkdown from "./MiniMarkdown";
 import { NoBackend, chatAvailable, sendChat } from "../worksheets/api";
@@ -129,11 +129,11 @@ export default function CareerChat() {
           ref={buttonRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed right-3 bottom-4 z-40 grid size-12 place-items-center rounded-full border border-[#d9e2ff] bg-white text-[#4a62e4] shadow-[0_8px_26px_#3753bf38] transition-transform hover:scale-105 md:right-5 md:size-[66px] print:hidden"
+          className="fixed right-3 bottom-4 z-40 grid size-12 place-items-center rounded-full border border-[#d9e2ff] bg-white text-[#4a62e4] shadow-[0_8px_26px_#3753bf38] transition-transform hover:scale-105 md:right-7 md:bottom-7 md:size-[66px] print:hidden"
           aria-label="Open the career helper"
           aria-haspopup="dialog"
         >
-          <MessageCircle size={26} aria-hidden="true" />
+          <img src="/images/zafer.png" alt="" className="size-[90%] object-contain" />
         </button>
       )}
 
@@ -142,11 +142,11 @@ export default function CareerChat() {
           role="dialog"
           aria-label="Career helper"
           onKeyDown={(e) => e.key === "Escape" && close()}
-          className="fixed right-4 bottom-4 z-50 flex h-[min(600px,calc(100dvh-2rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-2xl print:hidden"
+          className="fixed right-4 bottom-4 z-50 flex h-[calc(100dvh-2rem)] w-[min(460px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-2xl print:hidden"
         >
-          <div className="flex items-start justify-between gap-3 bg-navy px-5 py-4 text-white">
+          <div className="flex items-start justify-between gap-3 bg-stage-1 px-[22px] py-[22px] text-white">
             <div>
-              <p className="font-display text-base font-bold">Career helper</p>
+              <img src="/images/zafer.png" alt="" className="float-left mr-3 size-[42px] rounded-full bg-white p-1"/><p className="font-display text-base font-bold">Career helper</p>
               <p className="text-xs text-white/70">Answers in any language</p>
             </div>
             <div className="flex items-center gap-1">
@@ -177,13 +177,13 @@ export default function CareerChat() {
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4 [overflow-wrap:anywhere]" aria-live="polite">
             {messages.length === 0 && (
               <div>
-                <p className="font-display text-xl font-bold text-ink">
+                <p className="font-display text-[34px] font-bold tracking-tight text-ink">
                   Hi{firstName ? ` ${firstName}` : ""}.
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-slate">
                   Ask about careers, education or a worksheet. Avoid sharing personal details.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-10 flex flex-col items-start gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button
                       key={s}
@@ -259,7 +259,7 @@ export default function CareerChat() {
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stage-1 text-white transition-transform hover:scale-105 disabled:opacity-40"
                 aria-label="Send"
               >
-                <Send size={15} />
+                <ArrowUpRight size={20} />
               </button>
             </div>
             <p className="mt-2 text-center text-[11px] leading-snug text-slate">

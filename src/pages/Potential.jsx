@@ -1,3 +1,6 @@
+import StageLock from "../components/StageLock";
+import { useAuth } from "../auth/AuthContext";
+import useProgress from "../worksheets/useProgress";
 import { stageMetaByKey } from "../config/stageMeta";
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
@@ -15,6 +18,9 @@ const exerciseCards = [
 ];
 
 export default function Potential() {
+  const progress = useProgress();
+  const { user } = useAuth();
+  const lockedBy = progress?.[documentsByPage.potential[0].id]?.lockedBy;
   return (
     <div className="figma-stage-page bg-page-bg">
       <PageHero lines={["Discover your", "strengths."]} accentIndex={1} color="stage-2" image={stageMetaByKey.potential.eventPhoto} subtitle={"Consider how your skills and interests influence your career choices."} />
@@ -34,18 +40,18 @@ export default function Potential() {
       </section>
 
       <section className="bg-page-bg bg-space-grid">
-        <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
+        <div className="stage-content py-14 md:py-16">
           <Reveal as="div" id="assessment">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">A short exercise</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate md:text-[15px]">
               Consider the following prompts before completing the worksheet.
             </p>
-            <AnswerCards questions={exerciseCards} stage="potential" color="stage-2" />
+            {lockedBy ? <StageLock required={lockedBy} /> : (progress || user.dev) && <AnswerCards questions={exerciseCards} stage="potential" color="stage-2" />}
           </Reveal>
         </div>
       </section>
 
-      <PageDownloads careerSections items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
+      <PageDownloads progress={progress} careerSections items={documentsByPage.potential} color="stage-2" progressImage="/photos/conclusion-hero.jpg" />
 
       <section className="stage-quote bg-stage-2 text-white">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">

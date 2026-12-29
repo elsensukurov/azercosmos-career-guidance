@@ -1,3 +1,6 @@
+import StageLock from "../components/StageLock";
+import { useAuth } from "../auth/AuthContext";
+import useProgress from "../worksheets/useProgress";
 import { stageMetaByKey } from "../config/stageMeta";
 import AnswerCards from "../components/AnswerCards";
 import PageHero from "../components/PageHero";
@@ -15,6 +18,9 @@ const questions = [
 ];
 
 export default function Training() {
+  const progress = useProgress();
+  const { user } = useAuth();
+  const lockedBy = progress?.[documentsByPage.training[0].id]?.lockedBy;
   return (
     <div data-stage="stage-4" className="figma-stage-page bg-page-bg bg-constellations">
       <PageHero lines={["Education", "and training."]} accentIndex={1} color="stage-4" image={stageMetaByKey.training.eventPhoto} subtitle={"Compare the qualifications and experience each option offers."} />
@@ -33,12 +39,12 @@ export default function Training() {
 
           <Reveal as="div" className="mt-16 lg:mt-[115px]">
             <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Questions to ask before choosing</h2>
-            <AnswerCards questions={questions} stage="training" color="stage-4" />
+            {lockedBy ? <StageLock required={lockedBy} /> : (progress || user.dev) && <AnswerCards questions={questions} stage="training" color="stage-4" />}
           </Reveal>
         </div>
       </section>
 
-      <PageDownloads careerSections items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
+      <PageDownloads progress={progress} careerSections items={documentsByPage.training} color="stage-4" progressImage="/photos/get-started-hero.jpg" />
 
       <section className="stage-quote bg-stage-4 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">

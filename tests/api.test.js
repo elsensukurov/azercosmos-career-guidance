@@ -163,13 +163,65 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal((await call(PUT, "PUT", path, admin, body)).status, 409);
   });
 
+  // Set up prior graded work for tests that exercise a later stage.
+  async function unlock(cookie, stageCount) {
+    const id = (await call(api.me.GET, "GET", "/api/auth/me", cookie)).body.user.id;
+    const { documents } = await import("../src/data/documents.js");
+    const { totalFor } = await import("../server/worksheets.js");
+    const pool = await db.getDb();
+    const ids = documents.slice(0, stageCount).flatMap(s => s.items.map(d => d.id).filter(id => totalFor(id)));
+    await pool.query(`INSERT INTO app_worksheet_answers(user_id,doc_id,filled,total,answers)
+      SELECT $1, id, 1, 1, '{"sample":"Test"}' FROM unnest($2::text[]) id ON CONFLICT DO NOTHING`, [id, ids]);
+    await pool.query(`INSERT INTO app_reviews(user_id,doc_id,score,reviewed_at,decision)
+      SELECT user_id,doc_id,80,updated_at,'approved' FROM app_worksheet_answers
+      WHERE user_id=$1 AND doc_id=ANY($2) ON CONFLICT DO NOTHING`, [id, ids]);
+    return async () => {
+      await pool.query("DELETE FROM app_reviews WHERE user_id=$1 AND doc_id=ANY($2)", [id, ids]);
+      await pool.query("DELETE FROM app_worksheet_answers WHERE user_id=$1 AND doc_id=ANY($2)", [id, ids]);
+    };
+  }
+
+  test("only mentor marks can unlock the next workbook", async () => {
+    const owner = (await call(api.me.GET, "GET", "/api/auth/me", alice)).body.user.id;
+    const path = "/api/worksheets";
+    const { PUT, GET, POST } = api.worksheets;
+    const get = async doc => (await call(GET, "GET", path+"?doc="+doc, alice)).body;
+    const save = body => call(PUT, "PUT", path, alice, {owner, ...body});
+    const doc = "pass-personal-record";
+    assert.equal((await get(DOC)).lockedBy.to, "/get-started");
+    assert.equal((await get(DOC)).readOnly, true);
+    assert.equal((await save({doc:DOC, answers:{"p1-f1":"test"}, score:100})).status,403);
+    assert.equal((await save({doc:DOC, patch:{"p1-f1":"test"}})).status,403);
+    assert.equal((await save({doc,patch:{"p5-goal":"Pilot"}})).status,200);
+    const version = (await get(doc)).updatedAt;
+    const grade = (score, who = admin) => call(POST, "POST", path+"?learning=1", who,
+      {action:"review", student:owner, doc, version, score, decision:"comment", feedback:""});
+    assert.equal((await grade(100,alice)).status,403);
+    for (const score of [-1,101,75.2,"80"]) assert.equal((await grade(score)).status,400);
+    assert.equal((await grade(0)).body.review.score,0);
+    assert.equal((await grade(79)).status,200);
+    assert.equal((await get(DOC)).readOnly,true);
+    assert.equal((await grade(80)).status,200);
+    assert.equal((await get(DOC)).readOnly,false);
+    assert.equal((await get("pass-visits")).lockedBy.to,"/potential");
+    await save({doc,patch:{"p5-goal":"Astronaut"}});
+    assert.equal((await get(doc)).review.score,null);
+    assert.equal((await get(DOC)).readOnly,true);
+    const pool = await db.getDb();
+    await pool.query("DELETE FROM app_reviews WHERE user_id=$1",[owner]);
+    await pool.query("DELETE FROM app_worksheet_answers WHERE user_id=$1",[owner]);
+  });
+
   test("private notes, field patches and mentor approvals respect ownership and revisions",async()=>{
     const a=await import("../api/worksheets.js");
     const path="/api/worksheets?learning=1";
     const owner=(await call(api.me.GET,"GET","/api/auth/me",alice)).body.user.id;
     const note={owner,topic:"potential",patch:{0:"Private note"}};
     assert.equal((await call(a.PUT,"PUT",path,bob,note)).status,403);
+    assert.equal((await call(a.PUT,"PUT",path,alice,note)).status,403);
+    const reset = await unlock(alice,1);
     assert.equal((await call(a.PUT,"PUT",path,alice,note)).status,200);
+    await reset();
     assert.equal((await call(a.GET,"GET",path,alice)).body.potential[0],"Private note");
     assert.equal((await call(a.GET,"GET",path,bob)).body.potential,undefined);
     assert.equal((await call(a.PUT,"PUT",path,alice,{owner,topic:"page:pass-roadmap",patch:{index:10}})).status,200);
@@ -210,10 +262,13 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     const data = {displayName:"Test", bio:"Əla",photo:""};
     assert.equal((await call(PUT,"PUT",path,alice,{...data,photo:"data:image/svg+xml,test"})).status,400);
     assert.equal((await call(PUT,"PUT",path,alice,data)).status,200);
+    assert.equal((await call(PUT,"PUT",path,alice,{action:"mark",id:"placement",done:true})).status,403);
+    const reset = await unlock(alice,2);
     for(const key of ["placement","pass-orientation","placement"]){
       assert.equal((await call(PUT,"PUT",path,alice,{action:"mark",id:key,done:true})).status,200);
     }
     assert.equal((await call(PUT,"PUT",path,alice,{action:"mark",id:"pass-compare",done:true})).status,400);
+    await reset();
     const record = (await call(GET,"GET",review,admin)).body;
     assert.equal(record.bio,"Əla");
     assert.equal(record.history[0].event,"login");
@@ -271,6 +326,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
   });
 
   test("saving answers, then creating a summary calls the AI once and stores it", async () => {
+    await unlock(alice,1);
     const save = await call(api.worksheets.PUT, "PUT", "/api/worksheets", alice, {
       doc: DOC,
       answers: { "p1-f1": "curious and reliable" },
@@ -345,6 +401,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
   });
 
   test("invalid AI output is retried, then reported as a clear error", async () => {
+    await unlock(bob,1);
     await call(api.worksheets.PUT, "PUT", "/api/worksheets", bob, { doc: DOC, answers: { "p1-f1": "calm" } });
     groqReply = () =>
       new Response(JSON.stringify({ choices: [{ message: { content: "sorry, no json" } }] }), {
@@ -525,6 +582,8 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal((await call(api.plan.GET, "GET", "/api/plan")).status, 401);
     assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", "", { plan: { direction: "Space" } })).status, 401);
 
+    assert.equal((await call(api.plan.PUT, "PUT", "/api/plan", bob, {plan:{direction:"Space"}})).status,403);
+    await unlock(bob,5);
     const empty = await call(api.plan.GET, "GET", "/api/plan", bob);
     assert.equal(empty.status, 200);
     assert.equal(empty.body.updatedAt, null);

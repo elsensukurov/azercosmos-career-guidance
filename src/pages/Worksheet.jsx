@@ -1,3 +1,4 @@
+import StageLock from "../components/StageLock";
 import CoursePages from "../components/CoursePages";
 import { touchFeedback } from "../interactions/touchFeedback";
 import { useAuth } from "../auth/AuthContext";
@@ -206,7 +207,7 @@ export default function Worksheet() {
           updatedAt: d.detail.updatedAt,
           review:
             old?.review?.decision && old.updatedAt !== d.detail.updatedAt
-              ? { ...old.review, decision: "updated" }
+              ? { ...old.review, decision: "updated", score: null }
               : old?.review,
         }));
     };
@@ -264,7 +265,7 @@ export default function Worksheet() {
     sheet,
   ]);
   function update(id, value) {
-    if (studentId) return;
+    if (studentId || record?.lockedBy) return;
     const next = { ...answersRef.current, [id]: value };
     answersRef.current = next;
     setAnswers(next);
@@ -293,7 +294,10 @@ export default function Worksheet() {
     );
   }
 
-  const readOnly = ![
+  if (record?.lockedBy && !state?.portfolio) {
+    return <section className="mx-auto max-w-3xl px-5 py-12"><StageLock required={record.lockedBy} /></section>;
+  }
+  const readOnly = Boolean(record?.lockedBy) || ![
     "ready",
     "pending",
     "saving",
@@ -499,7 +503,7 @@ export default function Worksheet() {
 
       {record && (
         <div className="mx-auto max-w-5xl px-5">
-          <Review student={student?.id} doc={docId} record={record} />
+          <Review key={docId + ":" + studentId} student={student?.id} doc={docId} record={record} />
         </div>
       )}
       {status === "failed" && (

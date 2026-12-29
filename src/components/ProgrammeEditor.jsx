@@ -54,7 +54,7 @@ export default function ProgrammeEditor({ programme, publish }) {
           className="rounded-3xl border border-line bg-paper p-5 sm:p-8"
         >
           <h3 className="font-display text-2xl font-bold">
-            Six-month program
+            One-year program
           </h3>
           <p className="mt-2 text-slate">
             Publish confirmed dates and activities for all students. Leave a

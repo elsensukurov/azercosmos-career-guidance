@@ -1,3 +1,6 @@
+import StageLock from "../components/StageLock";
+import { useAuth } from "../auth/AuthContext";
+import useProgress from "../worksheets/useProgress";
 import { stageMetaByKey } from "../config/stageMeta";
 import { useState } from "react";
 import Checklist from "../components/Checklist";
@@ -37,6 +40,9 @@ const checklist = [
 ];
 
 export default function PracticalPhases() {
+  const progress = useProgress();
+  const { user } = useAuth();
+  const lockedBy = progress?.[documentsByPage.practicalPhases[0].id]?.lockedBy;
   const [selectedPhase, setSelectedPhase] = useState(0);
   return (
     <div data-stage="stage-3" className="figma-stage-page bg-page-bg bg-constellations">
@@ -97,7 +103,7 @@ export default function PracticalPhases() {
 
           <Reveal as="div" className="mt-16 lg:mt-[115px]">
             <h2 className="text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">Before your placement</h2>
-            <div className="mt-7 lg:mt-[43px]"><Checklist items={checklist} stage="practical-phases" color="stage-3" /></div>
+            <div className="mt-7 lg:mt-[43px]">{lockedBy ? <StageLock required={lockedBy} /> : (progress || user.dev) && <Checklist items={checklist} stage="practical-phases" color="stage-3" />}</div>
           </Reveal>
 
           <Reveal as="div" className="mt-14 lg:mt-[115px]">
@@ -111,7 +117,7 @@ export default function PracticalPhases() {
         </div>
       </section>
 
-      <PageDownloads careerSections items={documentsByPage.practicalPhases} color="stage-3" progressImage="/photos/home-hero.jpg" />
+      <PageDownloads progress={progress} careerSections items={documentsByPage.practicalPhases} color="stage-3" progressImage="/photos/home-hero.jpg" />
 
       <section className="stage-quote bg-stage-3 text-[#022d51]">
         <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">

@@ -1,6 +1,5 @@
 import Reveal from "./Reveal";
 import StageBooks from "./StageBooks";
-import useProgress from "../worksheets/useProgress";
 import { fillableIds, isFillable, percent, progressLabel } from "../worksheets/api";
 
 const STAGE_IMAGES = {
@@ -13,8 +12,7 @@ const STAGE_IMAGES = {
 };
 
 // The worksheets for one stage page, paired with a stage progress summary.
-export default function PageDownloads({ items, color = "stage-2", progressImage = null, overallProgress = false, careerSections = false }) {
-  const progress = useProgress();
+export default function PageDownloads({ items, progress, color = "stage-2", progressImage = null, overallProgress = false, careerSections = false }) {
   if (!items || items.length === 0) return null;
 
   const ids = overallProgress ? fillableIds : items.map((doc) => doc.id).filter(isFillable);

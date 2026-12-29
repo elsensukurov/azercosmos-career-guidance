@@ -1,3 +1,4 @@
+import { requireStage } from "../server/progression.js";
 import { requireUser, requireAdmin } from "../server/auth.js";
 import { getDb } from "../server/db.js";
 import { handle, HttpError, json, readJson } from "../server/http.js";
@@ -89,6 +90,7 @@ export const PUT = handle(async (request) => {
       )
     )
       throw new HttpError(400, "Invalid activity.");
+    if (id === "placement" && done) await requireStage(db, user, "/practical-phases");
     const {
       rows: [row],
     } = await db.query(

@@ -1,3 +1,4 @@
+import { requireStage } from "./progression.js";
 import { requireAdmin, requireUser } from "./auth.js";
 import { getDb } from "./db.js";
 import { HttpError, handle, json, readJson } from "./http.js";
@@ -47,6 +48,7 @@ export const PUT = handle(async (request) => {
         bad();
   }
   const db = await getDb();
+  if (!doc) await requireStage(db, user, "/" + topic);
   await db.query(
     `INSERT INTO app_learning(user_id,topic,content) VALUES($1,$2,$3)
  ON CONFLICT(user_id,topic) ${initial ? "DO NOTHING" : "DO UPDATE SET content=app_learning.content || excluded.content"}`,
@@ -57,7 +59,7 @@ export const PUT = handle(async (request) => {
 
 export const POST = handle(async (request) => {
   const { user } = await requireAdmin(request);
-  const { student, doc, action, value, decision, feedback, version } =
+  const { student, doc, action, value, decision, feedback, version, score = null } =
     (await readJson(request)) ?? {};
   if (!Number.isSafeInteger(student) || student < 1) bad();
   const db = await getDb();
@@ -92,22 +94,24 @@ export const POST = handle(async (request) => {
       [student, doc, value || null],
     );
   } else if (action === "review") {
+    if (score !== null && (!Number.isInteger(score) || score < 0 || score > 100))
+      bad("Enter a whole number from 0 to 100.");
     if (
       !["approved", "revise", "comment"].includes(decision) ||
       typeof feedback !== "string" ||
       feedback.length > 3000 ||
-      (!feedback.trim() && decision !== "approved")
+      (!feedback.trim() && decision !== "approved" && (decision === "revise" || score === null))
     )
       bad("Add feedback before sending.");
     if (!version || !Number.isFinite(Date.parse(version)))
       bad("Open saved work before reviewing.");
     const result = await db.query(
-      `INSERT INTO app_reviews(user_id,doc_id,feedback,decision,reviewed_at,reviewer)
- SELECT user_id,doc_id,$3,$4,updated_at,$5 FROM app_worksheet_answers
+      `INSERT INTO app_reviews(user_id,doc_id,feedback,decision,reviewed_at,reviewer,score)
+ SELECT user_id,doc_id,$3,$4,updated_at,$5,$7 FROM app_worksheet_answers
  WHERE user_id=$1 AND doc_id=$2 AND filled>0 AND date_trunc('milliseconds',updated_at)=$6::timestamptz
  ON CONFLICT(user_id,doc_id) DO UPDATE SET feedback=excluded.feedback,decision=excluded.decision,
- reviewed_at=excluded.reviewed_at,reviewer=excluded.reviewer`,
-      [student, doc, feedback.trim(), decision, user.id, version],
+ reviewed_at=excluded.reviewed_at,reviewer=excluded.reviewer,score=excluded.score`,
+      [student, doc, feedback.trim(), decision, user.id, version, score],
     );
     if (!result.rowCount)
       throw new HttpError(

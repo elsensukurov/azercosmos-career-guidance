@@ -55,6 +55,8 @@ const SCHEMA = `
     PRIMARY KEY(user_id,doc_id)
   );
 
+  ALTER TABLE app_reviews ADD COLUMN IF NOT EXISTS score SMALLINT CHECK (score BETWEEN 0 AND 100);
+
   CREATE TABLE IF NOT EXISTS app_programme (
     id INTEGER PRIMARY KEY CHECK(id=1),
     revision INTEGER NOT NULL,

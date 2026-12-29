@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
+  Award,
   BookOpen,
   CheckCircle2,
   Download,
   Printer,
   UserRound,
 } from "lucide-react";
+import "./Records.css";
+import { nav } from "../config/site";
+import { stageClasses } from "../config/colors";
 import { decisions } from "../worksheets/reviews";
 import { documentById, documents } from "../data/documents";
 import {
@@ -14,6 +18,8 @@ import {
   fetchAnswers,
   fetchProgress,
   progressLabel,
+  activityStats,
+  percent,
   isFillable,
 } from "../worksheets/api";
 import {
@@ -29,6 +35,76 @@ const button =
 const input =
   "mt-2 block w-full rounded-xl border border-line bg-card p-3 font-normal";
 const heading = "font-display text-xl font-bold text-ink";
+
+function ProgrammeProgress({ progress, completed, results }) {
+  const stages = documents.map(({ items }) => ({
+    ...nav.find((item) => item.to === documentById[items[0].id].stagePath),
+    result: results?.find(
+      (result) => result.to === documentById[items[0].id].stagePath,
+    ),
+    ...activityStats(items, progress, completed),
+  }));
+  const finished = stages.reduce((sum, stage) => sum + stage.completed, 0);
+  const total = stages.reduce((sum, stage) => sum + stage.total, 0);
+  return (
+    <section className={panel} aria-labelledby="programme-progress">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="programme-progress" className="font-display text-2xl font-bold">
+          Programme progress
+        </h2>
+        <span className="font-display text-3xl font-bold">
+          {percent(finished, total)}%
+        </span>
+      </div>
+      <p className="mt-2 text-sm text-slate">
+        {finished} of {total} activities complete, including reading, worksheets
+        and placement.
+      </p>
+      <p className="mt-2 text-sm text-slate">
+        To unlock the next stage, average at least 80/100 across the worksheets
+        your mentor has graded in this stage.
+      </p>
+      <ul className="mt-6 grid gap-5">
+        {stages.map((stage) => (
+          <li key={stage.to}>
+            <div className="flex flex-wrap justify-between gap-2 text-sm font-semibold">
+              <span>{stage.label}</span>
+              <span className="tabular-nums">
+                {stage.completed}/{stage.total} · {stage.pct}%
+              </span>
+            </div>
+            {stage.result && (
+              <div className="mt-1 flex flex-wrap justify-between gap-1 text-sm text-slate">
+                <span>
+                  {stage.result.score == null
+                    ? "Not graded"
+                    : `Score: ${stage.result.score}/100`}{" "}
+                  · {stage.result.graded}/{stage.result.tasks} graded
+                </span>
+                <span>
+                  {stage.result.prerequisite
+                    ? "Locked"
+                    : stage.result.passed
+                      ? "Passed"
+                      : "Open"}
+                </span>
+              </div>
+            )}
+            <div
+              className="mt-2 h-2 overflow-hidden rounded-full bg-line"
+              aria-hidden="true"
+            >
+              <div
+                className={`h-full rounded-full ${stageClasses[stage.color].bg}`}
+                style={{ width: stage.pct + "%" }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function Identity({ profile, admin }) {
   const [data, set] = useState(profile),
@@ -66,18 +142,20 @@ function Identity({ profile, admin }) {
     }
   }
   return (
-    <form className={panel + " space-y-4"} onSubmit={save}>
-      {data.photo ? (
-        <img
-          className="size-24 rounded-full object-cover"
-          alt="Profile"
-          src={data.photo}
-        />
-      ) : (
-        <div className="grid size-24 place-items-center rounded-full bg-card">
-          <UserRound size={40} />
-        </div>
-      )}
+    <form className={panel + " identity"} onSubmit={save}>
+      <div className="avatar">
+        {data.photo ? (
+          <img
+            className="size-24 rounded-full object-cover"
+            alt="Profile"
+            src={data.photo}
+          />
+        ) : (
+          <div className="grid size-24 place-items-center rounded-full bg-card">
+            <UserRound size={40} />
+          </div>
+        )}
+      </div>
       <h2 className={heading}>
         {admin ? profile.name || profile.email : "About me"}
       </h2>
@@ -183,7 +261,10 @@ function Certificate({ profile, student }) {
     }
   }
   return (
-    <section className={panel + " space-y-4 text-sm"}>
+    <section className={panel + " certificate text-sm"}>
+      <span className="seal">
+        <Award size={32} strokeWidth={1.4} />
+      </span>
       <h2 className={heading}>Certificate</h2>
       {date ? (
         <>
@@ -393,8 +474,8 @@ function Record({ student }) {
       ),
       fetchProgress(student),
     ])
-      .then(([profile, { progress }]) => {
-        if (alive) set({ profile, progress });
+      .then(([profile, { progress, stages }]) => {
+        if (alive) set({ profile, progress, stages });
       })
       .catch((e) => {
         if (alive) fail(e.message);
@@ -411,141 +492,171 @@ function Record({ student }) {
     );
   const { profile, progress } = data;
   const saved = Object.values(progress).filter((p) => p.filled > 0);
+  const empty = !saved.length && !profile.completed.length;
+  const browse = !student && (
+    <Link className={button} to="/documents">
+      <BookOpen size={16} /> Browse materials
+    </Link>
+  );
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 text-ink">
-      {student && (
-        <Link to="/admin/progress" className="underline">
-          Back to progress
-        </Link>
-      )}
-      <h1 className="my-6 font-display text-4xl font-bold sm:text-5xl">
-        {student ? "Student record" : "My Profile"}
-      </h1>
-      <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <aside className="min-w-0 space-y-6">
-          <Identity profile={profile} admin={student} />
-          <Certificate profile={profile} student={student} />
-        </aside>
-        <div className="min-w-0 space-y-6">
-          <section className={panel}>
-            <h2 className="font-display text-3xl font-bold">
-              {student ? "Portfolio" : "My portfolio"}
-            </h2>
-            <p className="mt-2 text-slate">
-              {saved.length} saved ·{" "}
-              {saved.filter((p) => p.filled === p.total).length} complete
-            </p>
-            <p className="mt-3 text-sm text-slate">
-              Saved responses appear here automatically. Open a worksheet in the
-              Workbook to edit it.
-            </p>
-            {(saved.length > 0 || profile.completed.length > 0) && (
-              <CombinedPDF
-                student={student}
-                name={profile.name || profile.displayName}
-                profile={profile}
-                progress={progress}
-              />
-            )}
-            {Object.entries(progress)
-              .filter(([, p]) => p.review?.decision || p.review?.due)
-              .map(([id, { review: r }]) => (
-                <div key={id} className="mt-4 rounded-xl bg-card p-4 text-sm">
-                  <Link
-                    className="font-bold underline"
-                    state={{ portfolio: true }}
-                    to={
-                      "/worksheets/" +
-                      id +
-                      (student ? "?student=" + student : "")
-                    }
-                  >
-                    {documentById[id].title}
-                  </Link>
-                  {r.due && (
-                    <p className={r.overdue ? "font-bold text-red-600" : ""}>
-                      {r.overdue ? "Overdue" : "Due"} · {r.due}
+    <div className="bg-constellations">
+      <div className="record">
+        {student && (
+          <Link to="/admin/progress" className="underline">
+            Back to progress
+          </Link>
+        )}
+        <h1 className="record-title">
+          {student ? "Student record" : "My Profile"}
+        </h1>
+        <div className="record-columns">
+          <aside className="min-w-0 space-y-6">
+            <Identity profile={profile} admin={student} />
+          </aside>
+          <div className="min-w-0 space-y-8">
+            <section className={panel + " portfolio"}>
+              <header>
+                <h2 className="font-display text-3xl font-bold">
+                  {student ? "Portfolio" : "My portfolio"}
+                </h2>
+                <span>
+                  <b>{saved.length}</b> saved
+                </span>
+                <span>
+                  <b>{saved.filter((p) => p.filled === p.total).length}</b>{" "}
+                  complete
+                </span>
+              </header>
+              {empty && (
+                <div className="empty-work">
+                  <div className="sheets" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <div>
+                    <p className="mb-5 text-slate">
+                      Saved responses appear here automatically. Open a
+                      worksheet in the Workbook to edit it.
                     </p>
-                  )}
-                  {r.decision && (
-                    <p className="mt-1 font-semibold">
-                      {decisions[r.decision]}
-                    </p>
-                  )}
-                  <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
-                    {r.feedback}
-                  </p>
+                    {browse}
+                  </div>
                 </div>
-              ))}
-            {documents.map(({ category, items }) => {
-              const work = items.filter((doc) => progress[doc.id]?.filled);
-              const read = items.filter(
-                (doc) =>
-                  !isFillable(doc.id) && profile.completed.includes(doc.id),
-              );
-              const placement =
-                items.some((d) => d.id === "05-practical-research-worksheet") &&
-                profile.completed.includes("placement");
-              if (!work.length && !read.length && !placement) return null;
-              return (
-                <section className="mt-8" key={category}>
-                  <h3 className={heading + " mb-3"}>{category}</h3>
-                  {read.map((d) => (
-                    <p
-                      className="mb-2 flex items-center gap-2 text-sm"
-                      key={d.id}
+              )}
+              {!empty && (
+                <CombinedPDF
+                  student={student}
+                  name={profile.name || profile.displayName}
+                  profile={profile}
+                  progress={progress}
+                />
+              )}
+              {Object.entries(progress)
+                .filter(([, p]) => p.review?.decision || p.review?.due)
+                .map(([id, { review: r }]) => (
+                  <div key={id} className="mt-4 rounded-xl bg-card p-4 text-sm">
+                    <Link
+                      className="font-bold underline"
+                      state={{ portfolio: true }}
+                      to={
+                        "/worksheets/" +
+                        id +
+                        (student ? "?student=" + student : "")
+                      }
                     >
-                      <CheckCircle2
-                        size={16}
-                        className="text-emerald-600 shrink-0"
-                      />
-                      {d.title}
+                      {documentById[id].title}
+                    </Link>
+                    {r.due && (
+                      <p className={r.overdue ? "font-bold text-red-600" : ""}>
+                        {r.overdue ? "Overdue" : "Due"} · {r.due}
+                      </p>
+                    )}
+                    {r.score != null && (
+                      <p className="font-bold">Score: {r.score}/100</p>
+                    )}
+                    {r.decision && (
+                      <p className="mt-1 font-semibold">
+                        {decisions[r.decision]}
+                      </p>
+                    )}
+                    <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                      {r.feedback}
                     </p>
-                  ))}
-                  {placement && (
-                    <p className="my-2 text-emerald-700">
-                      ✓ Practical placement completed
-                    </p>
-                  )}
-                  {work.map((doc) => (
-                    <Work
-                      key={doc.id}
-                      doc={doc}
-                      progress={progress[doc.id]}
-                      name={profile.name || profile.displayName}
-                      student={student}
-                    />
-                  ))}
-                </section>
-              );
-            })}
-            {!student && (
-              <Link className={button + " mt-6"} to="/documents">
-                <BookOpen size={16} /> Browse materials
-              </Link>
-            )}
-          </section>
-          {student && (
-            <section className={panel}>
-              <h2 className={heading}>Access history</h2>
-              <p className="my-3 text-sm text-slate">
-                Recorded sign-ins and explicit sign-outs. Closing a browser does
-                not record a sign-out.
-              </p>
-              <ul className="max-h-72 overflow-auto">
-                {profile.history.map(({ event, at }, i) => (
-                  <li
-                    className="flex justify-between gap-2 border-t border-line py-3 text-sm"
-                    key={i}
-                  >
-                    {event === "login" ? "Signed in" : "Signed out"}
-                    <time dateTime={at}>{new Date(at).toLocaleString()}</time>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              {documents.map(({ category, items }) => {
+                const work = items.filter((doc) => progress[doc.id]?.filled);
+                const read = items.filter(
+                  (doc) =>
+                    !isFillable(doc.id) && profile.completed.includes(doc.id),
+                );
+                const placement =
+                  items.some(
+                    (d) => d.id === "05-practical-research-worksheet",
+                  ) && profile.completed.includes("placement");
+                if (!work.length && !read.length && !placement) return null;
+                return (
+                  <section className="mt-8" key={category}>
+                    <h3 className={heading + " mb-3"}>{category}</h3>
+                    {read.map((d) => (
+                      <p
+                        className="mb-2 flex items-center gap-2 text-sm"
+                        key={d.id}
+                      >
+                        <CheckCircle2
+                          size={16}
+                          className="text-emerald-600 shrink-0"
+                        />
+                        {d.title}
+                      </p>
+                    ))}
+                    {placement && (
+                      <p className="my-2 text-emerald-700">
+                        ✓ Practical placement completed
+                      </p>
+                    )}
+                    {work.map((doc) => (
+                      <Work
+                        key={doc.id}
+                        doc={doc}
+                        progress={progress[doc.id]}
+                        name={profile.name || profile.displayName}
+                        student={student}
+                      />
+                    ))}
+                  </section>
+                );
+              })}
+              {!empty && <div className="mt-6">{browse}</div>}
             </section>
-          )}
+            <Certificate profile={profile} student={student} />
+            {student && (
+              <section className={panel}>
+                <h2 className={heading}>Access history</h2>
+                <p className="my-3 text-sm text-slate">
+                  Recorded sign-ins and explicit sign-outs. Closing a browser
+                  does not record a sign-out.
+                </p>
+                <ul className="max-h-72 overflow-auto">
+                  {profile.history.map(({ event, at }, i) => (
+                    <li
+                      className="flex justify-between gap-2 border-t border-line py-3 text-sm"
+                      key={i}
+                    >
+                      {event === "login" ? "Signed in" : "Signed out"}
+                      <time dateTime={at}>{new Date(at).toLocaleString()}</time>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         </div>
+        <ProgrammeProgress
+          results={data.stages}
+          progress={progress}
+          completed={profile.completed}
+        />
       </div>
     </div>
   );

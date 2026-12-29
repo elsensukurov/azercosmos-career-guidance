@@ -1,3 +1,5 @@
+import useProgress from "../worksheets/useProgress";
+import StageLock from "../components/StageLock";
 import { pending, stageEdit, flush, keep, local } from "../worksheets/sync";
 import { stageMetaByKey } from "../config/stageMeta";
 import { useEffect, useRef, useState } from "react";
@@ -66,6 +68,7 @@ function PlanSaveStatus({ status, error, onRetry }) {
 }
 
 export default function Conclusion() {
+  const progress = useProgress();
   const { user } = useAuth();
   const storeKey = `azc-one-page-plan-${user?.id || "guest"}`;
 
@@ -73,6 +76,7 @@ export default function Conclusion() {
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [lockedBy, setLockedBy] = useState(null);
   const [editable, setEditable] = useState(false);
   const [preview, setPreview] = useState(null);
   const [exporting, setExporting] = useState(false);
@@ -102,6 +106,7 @@ export default function Conclusion() {
       const next = {...EMPTY_PLAN, ...(migrate ? legacy : data.plan), ...draft?.patch, ...pending(owner,"plan")?.patch};
       planRef.current = next;
       setPlan(next);
+      setLockedBy(data.lockedBy);
       setEditable(!data.readOnly);
       setStatus(pending(owner,"plan") ? "pending" : "ready");
       if (migrate) stageEdit(owner, "plan", next);
@@ -178,6 +183,7 @@ export default function Conclusion() {
             Draw on your earlier work to answer each question in a few sentences.
           </p>
 
+          {lockedBy && <StageLock required={lockedBy} />}
           <Reveal className="mt-6 overflow-hidden rounded-[32px] border border-line bg-paper shadow-lg">
             <div className="flex flex-wrap items-center justify-between gap-4 bg-stage-6 px-7 py-6 text-white lg:px-[43px] lg:py-[38px]">
               <div>
@@ -229,7 +235,7 @@ export default function Conclusion() {
         </div>
       </section>
 
-      <PageDownloads items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
+      <PageDownloads progress={progress} items={documentsByPage.conclusion} color="stage-6" progressImage="/photos/practical-hero.jpg" overallProgress />
 
       {/* Full-width stage quote band */}
       <section className="bg-stage-6 py-14 text-white md:py-16 lg:py-[112px]">
