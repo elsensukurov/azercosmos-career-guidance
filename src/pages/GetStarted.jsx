@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import useProgress from "../worksheets/useProgress";
 import { activityStats } from "../worksheets/api";
 import { stageMetaByKey } from "../config/stageMeta";
-import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
 import { nav } from "../config/site";
@@ -35,13 +34,21 @@ export default function GetStarted() {
   const { pct } = activityStats(documentsByPage.getStarted, progress);
   return (
     <div className="figma-stage-page bg-page-bg bg-constellations">
-      <PageHero
-        lines={["Get", "Started"]}
-        accentIndex={1}
-        color="stage-1"
-        image={stageMetaByKey.getStarted.eventPhoto}
-        subtitle="Prepare to explore your career options."
-      />
+      <section className="relative isolate overflow-hidden bg-stage-1 text-white">
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-full md:w-[65%]">
+          <img src={stageMetaByKey.getStarted.eventPhoto.src} alt="" className="h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-stage-1/65" />
+          <div className="absolute inset-0 bg-gradient-to-r from-stage-1 via-stage-1/30 to-transparent" />
+        </div>
+        <div className="stage-content relative flex min-h-[440px] flex-col justify-center py-20 lg:min-h-[570px] lg:py-28">
+          <h1 className="font-body text-[clamp(52px,7vw,104px)] font-bold leading-none tracking-[-.05em] text-white">
+            Get Started
+          </h1>
+          <p className="mt-6 text-lg text-white md:text-xl">
+            Prepare to explore your career options.
+          </p>
+        </div>
+      </section>
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
         <Reveal
           as="h2"
