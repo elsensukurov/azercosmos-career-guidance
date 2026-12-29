@@ -45,17 +45,19 @@ export default function Potential() {
           subtitle="Find what you are good at."
         />
       </div>
-      <section className="bg-stage-2 text-white">
-        <div className="stage-content py-16 md:py-20 lg:py-[115px]">
+      <section className="stage-content py-16 md:py-20 lg:py-[115px]">
+        <div className="rounded-[30px] bg-stage-2 text-white">
+        <div className="px-8 py-12 md:px-14 md:py-16 lg:px-[72px] lg:py-[80px]">
           <Reveal
             as="blockquote"
             id="next-steps"
-            className="max-w-[911px] text-[clamp(27px,3.8vw,54.72px)] font-medium leading-[1.12] tracking-[-.045em] lg:min-h-[306px]"
+            className="max-w-[911px] text-[clamp(27px,3.8vw,54.72px)] font-medium leading-[1.12] tracking-[-.045em] "
           >
             “Do not filter your answers by what sounds impressive. "I am good at
             calming people down" is just as useful here as "I am good at
             maths."”
           </Reveal>
+        </div>
         </div>
       </section>
       <div
