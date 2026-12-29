@@ -9,7 +9,7 @@
   padding: 80px 20px 88px 0;
 }
 .guide h1 {
-  font: 700 clamp(56px, 6.7vw, 96.48px) / 0.92 var(--font-display);
+  font: 700 clamp(56px, 6.7vw, 96.48px) / 1.09 var(--font-display);
   letter-spacing: -0.05em;
 }
 .guide h1 span {
