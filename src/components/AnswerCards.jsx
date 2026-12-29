@@ -36,7 +36,10 @@ export default function AnswerCards({ questions, stage, color = "stage-2" }) {
             : `Question ${index + 1} of ${questions.length}`}
         </span>
         <span role="status">
-          {message || "Answers save to your private notes"}
+          {message ||
+            (stage === "potential"
+              ? "Answers save to your worksheet"
+              : "Answers save to your private notes")}
         </span>
       </div>
       <div className="flex gap-2" aria-hidden="true">
@@ -63,7 +66,9 @@ export default function AnswerCards({ questions, stage, color = "stage-2" }) {
       </div>
       {finished ? (
         <p className="text-slate">
-          Open the worksheet to continue, or go back to edit your answers.
+          {stage === "potential" && message === "Saved to your account"
+            ? "Nice work. Your answers are saved — open the worksheet to carry them over, or go back to change anything."
+            : "Open the worksheet to continue, or go back to edit your answers."}
         </p>
       ) : (
         <textarea

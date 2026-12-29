@@ -1,3 +1,5 @@
+import { potentialQuestions } from "../data/potentialQuestions";
+import useNotes from "../worksheets/useNotes";
 import StageLock from "../components/StageLock";
 import CoursePages from "../components/CoursePages";
 import { touchFeedback } from "../interactions/touchFeedback";
@@ -35,6 +37,24 @@ import {
 // Admins can open /worksheets/<id>?student=<userId> to read a student's
 // answers (read-only).
 // ─────────────────────────────────────────────────────────────────────────
+
+function PotentialNotes() {
+  const [answers] = useNotes("potential");
+  if (!potentialQuestions.some((_, index) => answers[index]?.trim())) return null;
+  return (
+    <details className="mb-6 rounded-2xl border border-line bg-paper p-5 text-ink print:hidden">
+      <summary className="cursor-pointer font-semibold">A short exercise · Your private answers</summary>
+      <dl className="mt-4 space-y-4">
+        {potentialQuestions.map((question, index) => answers[index]?.trim() && (
+          <div key={question}>
+            <dt className="font-semibold">{question}</dt>
+            <dd className="whitespace-pre-wrap [overflow-wrap:anywhere]">{answers[index]}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
 
 function Field({ field, value, onChange, readOnly, label }) {
   const style = {
@@ -522,6 +542,7 @@ export default function Worksheet() {
         id="worksheet-pages"
         className="mx-auto [overflow-anchor:none] max-w-7xl scroll-mt-40 px-4 py-8 md:px-8 md:py-10"
       >
+        {docId === "03-self-perception-worksheet" && !studentId && !readOnly && <PotentialNotes />}
         {sheet.course ? (
           <CoursePages
             key={docId}
