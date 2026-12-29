@@ -53,6 +53,7 @@ function StageLink({ item }) {
   const close = () => setExpanded(false);
   return (
     <li className="relative flex items-center"
+      onMouseEnter={() => setExpanded(Boolean(item.sections))}
       onMouseLeave={close}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => {
@@ -62,7 +63,6 @@ function StageLink({ item }) {
         }
       }}>
       <NavLink to={item.to} onClick={close}
-        onMouseEnter={() => setExpanded(Boolean(item.sections))}
         onFocus={() => setExpanded(Boolean(item.sections))}
         aria-expanded={item.sections ? expanded : undefined}
         className={({ isActive }) =>
@@ -75,7 +75,7 @@ function StageLink({ item }) {
       {item.sections && (
         <>
           {expanded && (
-            <div className="absolute top-full left-1/2 z-10 min-w-56 -translate-x-1/2 pt-2">
+            <div className="absolute top-full left-1/2 z-[100] min-w-56 -translate-x-1/2 pt-1">
               <SectionLinks item={item} close={close} />
             </div>
           )}
@@ -102,8 +102,8 @@ export default function Navbar() {
   const logoSrc = isDark ? "/logo/space-academy-logo-white.png" : site.logoSrc;
 
   return (
-    <header className="figma-nav-header relative z-30 border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="home-content flex items-center justify-between gap-2 sm:gap-4">
+    <header className="figma-nav-header relative z-[100] !overflow-visible border-b border-line bg-paper/95 backdrop-blur-md">
+      <div className="home-content !overflow-visible flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           {logoSrc && (
             <img src={logoSrc} alt={site.organization} className="h-6 w-auto shrink-0 sm:h-8 xl:h-9" />
@@ -122,8 +122,8 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden min-[1200px]:block" aria-label="Primary">
-          <ul className="flex items-center gap-0.5 rounded-full border border-line/45 bg-paper p-1.5 min-[1440px]:gap-1.5">
+        <nav className="hidden !overflow-visible min-[1200px]:block" aria-label="Primary">
+          <ul className="flex !overflow-visible items-center gap-0.5 rounded-full border border-line/45 bg-paper p-1.5 min-[1440px]:gap-1.5">
             {overviewLinks.map(({ to, label, active, idle }) => (
               <li key={to}>
                 <NavLink
