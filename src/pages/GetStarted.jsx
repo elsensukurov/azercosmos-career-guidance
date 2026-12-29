@@ -35,11 +35,11 @@ export default function GetStarted() {
   return (
     <div className="figma-stage-page bg-page-bg bg-constellations">
       <section className="grid overflow-hidden bg-stage-1 text-white md:grid-cols-[35fr_65fr]">
-        <div className="flex min-w-0 flex-col justify-center px-8 py-16 sm:px-12 md:py-24 lg:min-h-[570px] lg:pl-[max(5vw,calc((100vw-1440px)/2))] lg:pr-8">
-          <h1 className="font-body text-[clamp(44px,4.5vw,76px)] font-bold leading-none tracking-[-.05em] text-white">
+        <div className="flex min-w-0 flex-col items-center justify-center px-6 py-16 text-center sm:px-8 md:py-24 lg:min-h-[570px] lg:px-10">
+          <h1 className="font-display text-[clamp(38px,3.6vw,64px)] font-bold leading-[1.08] tracking-tight text-white">
             Get Started
           </h1>
-          <p className="mt-6 max-w-[460px] text-lg leading-relaxed text-white md:text-xl">
+          <p className="mt-5 max-w-[340px] text-base leading-relaxed text-white/85 md:text-lg">
             Prepare to explore your career options.
           </p>
         </div>
