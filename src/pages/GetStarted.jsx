@@ -44,14 +44,12 @@ export default function GetStarted() {
       />
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
         <Reveal
-          as="p"
+          as="h2"
           className="max-w-[923px] text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
         >
-          This guide is built around{" "}
-          <span className="text-stage-1">six stages</span>. You do not need to
-          finish them in one sitting, and it is fine to come back as your
-          thinking changes.
+          My Plan
         </Reveal>
+        <div className="min-h-[240px] md:min-h-[300px]" />
       </section>
       <section className="bg-stage-1 text-white">
         <div className="stage-content py-16 md:py-20 lg:py-[115px]">
@@ -78,7 +76,7 @@ export default function GetStarted() {
                   <span className="align-middle text-[.42em]">%</span>
                 </>
               ) : (
-                "—"
+                "-"
               )}
             </p>
             <div>
