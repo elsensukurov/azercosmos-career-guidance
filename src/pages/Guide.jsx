@@ -1,5 +1,4 @@
 import { useEffect, useState, useRef } from "react";
-import ProgrammeEditor from "../components/ProgrammeEditor";
 import { useAuth } from "../auth/AuthContext";
 import { request } from "../worksheets/api";
 import { ArrowRight } from "lucide-react";
@@ -130,7 +129,7 @@ const colours = [
   "#800020",
 ];
 
-function useViewport(ref, update) {
+function useViewport(ref, update, watchScroll = true) {
   useEffect(() => {
     const node = ref.current;
     let frame;
@@ -140,7 +139,8 @@ function useViewport(ref, update) {
     }
     const observer = new ResizeObserver(refresh);
     observer.observe(node);
-    window.addEventListener("scroll", refresh, { passive: true });
+    if (watchScroll)
+      window.addEventListener("scroll", refresh, { passive: true });
     window.addEventListener("resize", refresh);
     refresh();
     return () => {
@@ -149,35 +149,27 @@ function useViewport(ref, update) {
       window.removeEventListener("scroll", refresh);
       window.removeEventListener("resize", refresh);
     };
-  }, [ref, update]);
+  }, [ref, update, watchScroll]);
 }
 
 function drawPath(node) {
   const rows = [...node.querySelectorAll("li")];
-  const middle = window.innerHeight / 2 - node.getBoundingClientRect().top;
   const stops = rows.map((row) => row.offsetTop + 72);
   let path = "M 0 " + stops[0];
-  let active = 0;
   stops.forEach((y, i) => {
     if (!i) return;
     const previous = stops[i - 1];
     const bend = i % 2 ? 90 : -90;
     path += ` C ${bend} ${previous + 70}, ${bend} ${y - 70}, 0 ${y}`;
-    if (middle > (previous + y) / 2) active = i;
   });
   for (const line of node.querySelectorAll("path[data-route]")) {
     if (line.getAttribute("d") !== path) line.setAttribute("d", path);
   }
-  node.style.setProperty("--draw", Math.max(0, middle) + "px");
-  rows.forEach((row, i) => {
-    row.classList.toggle("current", i === active);
-    row.classList.toggle("future", i > active);
-  });
 }
 
 function Roadmap({ programme }) {
   const ref = useRef(null);
-  useViewport(ref, drawPath);
+  useViewport(ref, drawPath, false);
   return (
     <ol className="roadmap" ref={ref}>
       {nav.map(({ to, label }, i) => (
@@ -190,12 +182,6 @@ function Roadmap({ programme }) {
                   stroke="#96b6d4"
                   strokeWidth="3"
                   strokeDasharray="1 11"
-                />
-                <path
-                  data-route=""
-                  stroke="#2a5aa8"
-                  strokeWidth="4"
-                  className="travelled"
                 />
               </g>
             </svg>
@@ -223,20 +209,25 @@ function Roadmap({ programme }) {
   );
 }
 
-function trackStep(node) {
+// Reserve a full scroll interval for the last card before releasing the wheel.
+function stepPosition(node) {
   const pin = node.firstElementChild;
-  const travel = node.offsetHeight - pin.offsetHeight;
-  if (!travel) return;
-  const fraction =
-    (parseFloat(getComputedStyle(pin).top) - node.getBoundingClientRect().top) /
-    travel;
+  const top = parseFloat(getComputedStyle(pin).top);
+  if (!Number.isFinite(top)) return null;
+  const stride = (node.offsetHeight - pin.offsetHeight) / instructions.length;
+  if (stride <= 0) return null;
+  const distance = Math.round(top - node.getBoundingClientRect().top);
   const index = Math.max(
     0,
-    Math.min(
-      instructions.length - 1,
-      Math.round(fraction * (instructions.length - 1)),
-    ),
+    Math.min(instructions.length - 1, Math.floor(distance / stride)),
   );
+  return { stride, distance, index };
+}
+
+function trackStep(node) {
+  const position = stepPosition(node);
+  if (!position) return;
+  const { index } = position;
   node.querySelectorAll("article").forEach((card, i) => {
     card.style.setProperty("--offset", i - index);
     card.toggleAttribute("data-away", Math.abs(i - index) > 1);
@@ -251,16 +242,42 @@ function Steps() {
   const ref = useRef(null);
   const drag = useRef(null);
   useViewport(ref, trackStep);
-  function go(index) {
+  useEffect(() => {
     const node = ref.current;
-    const pin = node.firstElementChild;
-    const travel = node.offsetHeight - pin.offsetHeight;
-    if (!travel || index < 0 || index >= instructions.length) return;
+    // Limit large wheel jumps to one card. Keep normal scrolling at either end.
+    function limitJump(event) {
+      if (
+        !event.cancelable ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        !event.deltaY ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      )
+        return;
+      const position = stepPosition(node);
+      if (!position) return;
+      const { distance, stride, index } = position;
+      const delta =
+        event.deltaY *
+        (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+      if (
+        (delta > 0 && index === instructions.length - 1) ||
+        (delta < 0 && index === 0)
+      )
+        return;
+      const limit = distance < 0 ? -distance : stride;
+      if (Math.abs(delta) <= limit) return;
+      event.preventDefault();
+      window.scrollBy({ top: Math.sign(delta) * limit, behavior: "instant" });
+    }
+    node.addEventListener("wheel", limitJump, { passive: false });
+    return () => node.removeEventListener("wheel", limitJump);
+  }, []);
+  function go(index) {
+    const position = stepPosition(ref.current);
+    if (!position || index < 0 || index >= instructions.length) return;
     window.scrollBy({
-      top:
-        node.getBoundingClientRect().top -
-        parseFloat(getComputedStyle(pin).top) +
-        (travel * index) / (instructions.length - 1),
+      top: Math.ceil(position.stride * index - position.distance),
       behavior: "instant",
     });
   }
@@ -433,9 +450,6 @@ export default function Guide() {
               The program schedule is unavailable. Refresh the page to try
               again.
             </p>
-          )}
-          {user.role === "admin" && programme && (
-            <ProgrammeEditor programme={programme} publish={setProgramme} />
           )}
           <Roadmap programme={programme} />
         </section>
