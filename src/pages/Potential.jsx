@@ -61,10 +61,7 @@ export default function Potential() {
           id="assessment"
           className="mt-16 scroll-mt-28 lg:mt-[180px] lg:[&_form]:mt-[43px]"
         >
-          <h2 className={heading}>A short exercise</h2>
-          <p className="mt-4 text-[16.56px] leading-[1.55] text-slate">
-            Open the worksheet, then answer these before you fill it in:
-          </p>
+          <h2 className={heading}>What Makes You Unique?</h2>
           {lockedBy ? (
             <StageLock required={lockedBy} />
           ) : (
