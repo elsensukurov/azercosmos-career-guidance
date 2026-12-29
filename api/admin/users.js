@@ -153,7 +153,7 @@ export const PATCH = handle(async (request) => {
 
   if (body.active !== undefined) {
     const active = Boolean(body.active);
-    if (!active && Number(me.id) === id) throw new HttpError(400, "You can't disable your own account.");
+    if (!active && Number(me.id) === id) throw new HttpError(400, "You cannot disable your own account.");
     if (!active && target.role === "admin" && (await activeAdminCount(db, id)) === 0) {
       throw new HttpError(400, "There must be at least one active admin.");
     }
@@ -187,7 +187,7 @@ export const DELETE = handle(async (request) => {
   const { user: me } = await requireAdmin(request);
   const id = Number(new URL(request.url).searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) throw new HttpError(400, "Missing account id.");
-  if (Number(me.id) === id) throw new HttpError(400, "You can't delete your own account.");
+  if (Number(me.id) === id) throw new HttpError(400, "You cannot delete your own account.");
 
   const db = await getDb();
   const { rows: [target] } = await db.query("SELECT * FROM app_users WHERE id = $1", [id]);

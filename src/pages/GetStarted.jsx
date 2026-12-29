@@ -48,8 +48,8 @@ export default function GetStarted() {
           className="max-w-[923px] text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
         >
           This guide is built around{" "}
-          <span className="text-stage-1">six stages</span>. You don't need to
-          finish them in one sitting, and it's fine to come back as your
+          <span className="text-stage-1">six stages</span>. You do not need to
+          finish them in one sitting, and it is fine to come back as your
           thinking changes.
         </Reveal>
       </section>
@@ -59,7 +59,7 @@ export default function GetStarted() {
             as="blockquote"
             className="max-w-[911px] text-[clamp(27px,3.8vw,54.72px)] font-medium leading-[1.12] tracking-[-.045em]"
           >
-            “There's no wrong way to begin. If you already have a career idea in
+            “There is no wrong way to begin. If you already have a career idea in
             mind, jump to the next stage and use it as a hypothesis to test
             rather than a fixed answer.”
           </Reveal>

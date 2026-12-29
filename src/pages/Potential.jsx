@@ -42,7 +42,7 @@ export default function Potential() {
             src: "/photos/potential-hero.jpg",
             alt: "Pupils taking part in a science experiment",
           }}
-          subtitle="Find what you're good at."
+          subtitle="Find what you are good at."
         />
       </div>
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
@@ -82,8 +82,8 @@ export default function Potential() {
             id="next-steps"
             className="max-w-[911px] text-[clamp(27px,3.8vw,54.72px)] font-medium leading-[1.12] tracking-[-.045em] lg:min-h-[306px]"
           >
-            “Don't filter your answers by what sounds impressive. "I'm good at
-            calming people down" is just as useful here as "I'm good at maths."”
+            “Do not filter your answers by what sounds impressive. "I am good at
+            calming people down" is just as useful here as "I am good at maths."”
           </Reveal>
         </div>
       </section>

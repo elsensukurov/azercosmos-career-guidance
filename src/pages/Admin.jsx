@@ -307,7 +307,7 @@ function UserRow({ u, me, onChange }) {
   const changeRole = (role) =>
     run(async () => {
       await api("PATCH", { body: { id: u.id, role } });
-      setNote({ type: "ok", text: `Role changed to ${role}. They'll need to sign in again.` });
+      setNote({ type: "ok", text: `Role changed to ${role}. They will need to sign in again.` });
       onChange();
     });
 
