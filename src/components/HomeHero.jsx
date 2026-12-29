@@ -151,43 +151,6 @@ function Globe() {
   );
 }
 
-function Satellite() {
-  const id = useId();
-  return (
-    <div className="home-satellite" aria-hidden="true">
-      <span className="home-satellite-pulse" />
-      <span className="home-satellite-pulse" />
-      <span className="home-satellite-pulse" />
-      <svg viewBox="0 0 270 68" className="home-satellite-model">
-        <defs>
-          <linearGradient id={`${id}-panel`} x2="0" y2="1">
-            <stop stopColor="#287cce" /><stop offset="1" stopColor="#043e83" />
-          </linearGradient>
-          <linearGradient id={`${id}-chassis`} x2="1" y2="1">
-            <stop stopColor="#f6fbff" /><stop offset="1" stopColor="#8295ac" />
-          </linearGradient>
-        </defs>
-        <path d="M35 34H235" stroke="#a0b6cb" strokeWidth="3" />
-        {[4, 175].map((start) => (
-          <g key={start} transform={`translate(${start} 21)`}>
-            <rect width="91" height="26" rx="1" fill={`url(#${id}-panel)`} stroke="#3173a6" />
-            {[8, 16].map((y) => <path key={y} d={`M0 ${y}h91`} stroke="#052f68" strokeOpacity=".75" />)}
-            {[11, 22, 33, 44, 55, 66, 77, 88].map((x) => <path key={x} d={`M${x} 0v26`} stroke="#7cadde" strokeOpacity=".32" />)}
-          </g>
-        ))}
-        <path d="m119 22 8-8h25l7 9v30l-8 4h-26l-6-5z" fill="#8397ac" stroke="#60748b" />
-        <path d="m119 22 8-8h25l-4 7z" fill="#e5f0fa" />
-        <path d="m151 21 8 2v30l-8 4z" fill="#536b82" />
-        <rect x="119" y="18" width="33" height="37" rx="4" fill={`url(#${id}-chassis)`} stroke="#8e9daf" />
-        <path d="M120 30h31m-31 12h31m-21-23v35m11-35v35" stroke="#71839b" strokeOpacity=".65" />
-        <ellipse cx="130" cy="13" rx="9" ry="5" fill="#e9f5ff" />
-        <ellipse cx="143" cy="58" rx="9" ry="5" fill="#b9ccde" />
-        <circle cx="150" cy="24" r="2.5" fill="#fff5c9" className="home-satellite-light" />
-      </svg>
-    </div>
-  );
-}
-
 function MissionOrbit({ stageStats, nextStage, mobile = false }) {
   const label = nav.find((item) => item.to === nextStage)?.label;
   const width = mobile ? 390 : 1440;
@@ -206,6 +169,7 @@ function MissionOrbit({ stageStats, nextStage, mobile = false }) {
         <path d={curve} stroke="#71b6e3" strokeOpacity=".65" strokeWidth="1.25" />
         <path d={curve} pathLength="100" stroke="#72bfff" strokeWidth="2" className="home-orbit-travel" />
       </svg>
+      {!mobile && <img className="orbit-satellite" src="/images/zafer-satellite.png" alt="" />}
       {nav.map(({ to, label }, index) => {
         const active = to === nextStage;
         const complete = stageStats[stageKeyByPath[to]]?.pct === 100;
@@ -256,7 +220,7 @@ export default function HomeHero({ nextItem, stageStats }) {
             <path d="M402 94 177 422 M402 94 545 226 M402 94 505 406" stroke="#a2daff" strokeWidth="1.5" strokeOpacity=".66" strokeDasharray="6 8" />
             <path d="M402 94 177 422 M402 94 545 226 M402 94 505 406" stroke="#59b8ff" strokeWidth="4" strokeOpacity=".24" strokeDasharray="6 8" />
           </svg>
-          <Satellite />
+          <img className="home-satellite" src="/images/zafer-satellite.png" alt="" />
           <FeaturedCareer active={visible} />
           {careerTiles.map(([key, label, src]) => (
             <div className={`home-career-tile home-career-${key}`} key={key} {...touchFeedback}>

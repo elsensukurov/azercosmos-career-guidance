@@ -40,7 +40,7 @@ export default function Potential() {
       </section>
 
       <section className="bg-page-bg bg-space-grid">
-        <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
+        <div className="stage-content py-14 md:py-16">
           <Reveal as="div" id="assessment">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-[56px]">A short exercise</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate md:text-[15px]">

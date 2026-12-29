@@ -1,0 +1,562 @@
+.guide-width {
+  width: min(91.25%, 1314px);
+  margin-inline: auto;
+}
+.guide .intro {
+  display: grid;
+  grid-template-columns: 1fr 46.37%;
+  align-items: center;
+  padding: 80px 20px 88px 0;
+}
+.guide h1 {
+  font: 700 clamp(56px, 6.7vw, 96.48px) / 0.92 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.guide h1 span {
+  font-weight: 300;
+  color: #ffffffd9;
+}
+.guide .intro p {
+  max-width: 560px;
+  margin: 48px 32px 0 0;
+  color: #ffffffd9;
+  font: 400 clamp(16px, 1.35vw, 19.44px) / 1.5 var(--font-body);
+}
+.collage {
+  aspect-ratio: 600/430;
+  position: relative;
+  container-type: inline-size;
+}
+.collage > * {
+  position: absolute;
+}
+.classroom {
+  width: 83.333%;
+  aspect-ratio: 500/334;
+  left: 12.74%;
+  top: 3.89%;
+  transform: rotate(2.5deg);
+  overflow: hidden;
+  border-radius: 4.67cqw;
+  box-shadow: 0 30px 60px -20px #0005;
+}
+.robotics {
+  width: 39.33%;
+  height: 40%;
+  top: 56.16%;
+  left: 2.17%;
+  object-fit: cover;
+  border: 0.83cqw solid white;
+  border-radius: 3.67cqw;
+  transform: rotate(-5deg);
+  box-shadow: 0 20px 40px -12px #0005;
+}
+.collage span {
+  left: 50%;
+  top: 85%;
+  transform: rotate(-4deg);
+  color: #f8b500;
+  font: 4.33cqw/1.15 var(--font-marker);
+}
+.sketch {
+  left: 78.33%;
+  top: 84.65%;
+  width: 11.67%;
+}
+.guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 184px;
+  padding: 136px 0 160px;
+}
+.guide-body section {
+  scroll-margin-top: 112px;
+}
+.guide-body :is(#stages, #symbols) > h2,
+.wheel h2 {
+  font: 700 clamp(34px, 4.17vw, 60px) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.roadmap {
+  margin: 64px auto 0;
+  position: relative;
+  padding-inline: 4.3%;
+}
+.route-line {
+  position: absolute;
+  left: calc(50% - 80px);
+  top: 0;
+  height: 100%;
+}
+.travelled {
+  clip-path: inset(0 0 calc(100% - var(--draw, 0px)) 0);
+}
+.roadmap li {
+  display: flex;
+  min-height: 210px;
+  align-items: flex-start;
+}
+.roadmap li:last-child {
+  min-height: 186px;
+}
+.roadmap li:nth-child(even) {
+  justify-content: flex-end;
+}
+.roadmap a {
+  display: flex;
+  gap: 24px;
+  position: relative;
+  width: 43.33%;
+  padding: 28px;
+  min-height: 178px;
+  background: var(--theme-surface);
+  border-radius: 28px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-line),
+    0 4px 12px #06213a0a;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 0.35s,
+    box-shadow 0.35s,
+    opacity 0.35s;
+  transform-origin: right 40%;
+}
+.roadmap li:nth-child(even) a {
+  transform-origin: left 40%;
+}
+.roadmap a::before,
+.roadmap a::after {
+  content: "";
+  position: absolute;
+  top: 72px;
+  right: -15.4%;
+  width: 15.4%;
+  border-top: 2px dashed var(--tone);
+}
+.roadmap a::after {
+  width: 36px;
+  height: 36px;
+  border: 4px solid white;
+  border-radius: 50%;
+  background: var(--tone);
+  transform: translate(50%, -50%);
+  box-shadow: 0 4px 8px #06213a26;
+}
+.roadmap li:nth-child(even) a::before,
+.roadmap li:nth-child(even) a::after {
+  right: auto;
+  left: -15.4%;
+}
+.roadmap li:nth-child(even) a::after {
+  transform: translate(-50%, -50%);
+}
+.roadmap b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: var(--tone);
+  color: white;
+  font: 700 34px var(--font-display);
+}
+.roadmap h3,
+.steps h3 {
+  font: 600 26px/1.25 var(--font-display);
+}
+.roadmap h3 svg {
+  display: inline;
+}
+.roadmap p {
+  margin-top: 10px;
+  color: var(--theme-ink-2);
+  line-height: 26px;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 961px) {
+  .roadmap li.future a {
+    opacity: 0.45;
+  }
+  .roadmap li:is(.current, :hover, :focus-within) a {
+    background: var(--tone);
+    color: white;
+    opacity: 1;
+    box-shadow: 0 24px 40px -14px
+      color-mix(in srgb, var(--tone) 50%, transparent);
+    width: 48%;
+    margin-inline: -4.67%;
+    padding: 32px;
+  }
+  .roadmap li:is(.current, :hover, :focus-within) a::before,
+  .roadmap li:is(.current, :hover, :focus-within) a::after {
+    right: -13.89%;
+  }
+  .roadmap li:nth-child(even):is(.current, :hover, :focus-within) a::before,
+  .roadmap li:nth-child(even):is(.current, :hover, :focus-within) a::after {
+    right: auto;
+    left: -13.89%;
+  }
+  .roadmap li:is(.current, :hover, :focus-within) b {
+    background: white;
+    color: #06213a;
+  }
+  .roadmap li:is(.current, :hover, :focus-within) p {
+    color: inherit;
+  }
+  .roadmap
+    li:is(:nth-child(3), :nth-child(4)):is(.current, :hover, :focus-within)
+    a {
+    color: #06213a;
+  }
+}
+.icon-group {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 3.31%;
+  align-items: start;
+  margin-top: 56px;
+}
+.icon-group + .icon-group {
+  margin-top: 112px;
+}
+.icon-group h3 {
+  position: sticky;
+  top: 125px;
+  font: 600 clamp(24px, 2.78vw, 40px) / 1.2 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.icon-group h3:before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: #2a5aa8;
+  border-radius: 50%;
+  margin: 0 14px 6px 0;
+}
+.icon-group:last-child h3:before {
+  background: #ff8337;
+}
+.icon-group dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.icon-group dl > div {
+  background: #dbe7f7;
+  border-radius: 28px;
+  padding: 28px;
+  min-height: 372px;
+  display: flex;
+  flex-direction: column;
+  color: #06213a;
+}
+.icon-group dl > div:nth-child(2),
+.icon-group:last-child dl > div:first-child {
+  background: #fdecc0;
+}
+.icon-group dl > div:nth-child(3) {
+  background: #ffdfcc;
+}
+.icon-group:first-of-type dl > div:last-child,
+.icon-group:last-child dl > div:nth-child(2) {
+  background: #d3ecf8;
+}
+.icon-group:last-child dl > div:nth-child(3) {
+  background: #fbd9db;
+}
+.icon-group dt {
+  font: 600 24px/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.icon-group dd {
+  margin: 10px 0 18px;
+  line-height: 26px;
+}
+.icon-group .sticker {
+  margin: auto 0 0;
+  width: 132px;
+  height: 132px;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  background: white;
+  box-shadow: 0 6px 14px #06213a14;
+}
+.sticker svg {
+  width: 100px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 28px;
+  width: min(91.25%, 1314px);
+  margin: 48px auto 0;
+}
+.steps article {
+  background: var(--theme-surface);
+  border-radius: 28px;
+  box-shadow: 0 14px 34px #06213a1a;
+  overflow: hidden;
+}
+.steps b {
+  display: block;
+  height: 180px;
+  background: var(--tone);
+  font: 700 260px/0.95 var(--font-display);
+  color: white;
+  overflow: hidden;
+  padding-left: 40px;
+}
+.steps h3 {
+  padding: 28px 32px 0;
+}
+.steps p {
+  padding: 12px 32px 32px;
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--theme-ink-2);
+}
+.pager {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 730px) {
+  .guide #worksheets {
+    height: calc(100svh + 3200px - 90px);
+  }
+  .wheel {
+    position: sticky;
+    top: 90px;
+    height: calc(100svh - 90px);
+    padding-top: clamp(12px, 4vh, 40px);
+    overflow: clip;
+    --card: min(480px, max(348px, 34vw), 49svh);
+  }
+  .steps {
+    position: relative;
+    display: block;
+    margin-top: clamp(26px, 5.5vh, 72px);
+    height: calc(var(--card) * 1.21);
+    width: 100%;
+  }
+  .steps:before {
+    content: "";
+    position: absolute;
+    top: 47%;
+    left: -35%;
+    width: 170%;
+    height: 170%;
+    border-radius: 50%;
+    border: 24px dotted #8daacd;
+    mask: repeating-conic-gradient(
+      black 0 0.07deg,
+      transparent 0.07deg 0.55deg
+    );
+    border-style: solid;
+  }
+  .steps article {
+    width: var(--card);
+    height: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(calc(-50% + var(--offset) * 150%)) translateY(0)
+      rotate(calc(var(--offset) * 26deg));
+    transition:
+      transform 0.4s,
+      opacity 0.35s;
+    container-type: inline-size;
+  }
+  .steps article[data-side] {
+    transform: translateX(calc(-50% + var(--offset) * 150%)) translateY(23%)
+      rotate(calc(var(--offset) * 26deg));
+    cursor: pointer;
+  }
+  .steps article[data-away] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .steps b {
+    height: 51.72%;
+    font-size: 96cqw;
+    padding-left: 10%;
+  }
+  .steps h3 {
+    font-size: 5.4cqw;
+    padding: 6cqw 6.67cqw 0;
+  }
+  .steps p {
+    font-size: 3.54cqw;
+    padding: 2.5cqw 6.67cqw 0;
+  }
+  .pager {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .pager button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 38px;
+    cursor: pointer;
+  }
+  .pager button:after {
+    content: "";
+    background: #adc2df;
+    border-radius: 8px;
+    width: 9px;
+    height: 9px;
+  }
+  .pager button[aria-current="true"]:after {
+    width: 26px;
+    background: #2a5aa8;
+  }
+}
+.example {
+  display: grid;
+  grid-template-columns: 36.53% auto;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #011b33;
+  color: white;
+}
+.example > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.example > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 44px 64px 48px 56px;
+  line-height: 26px;
+}
+.example h2 {
+  font: 700 30px/1.2 var(--font-display);
+}
+@media (max-width: 1200px) {
+  .roadmap a {
+    padding: 20px;
+    gap: 16px;
+  }
+  .roadmap b {
+    width: 60px;
+    height: 60px;
+  }
+  .roadmap li {
+    padding-bottom: 32px;
+  }
+}
+@media (max-width: 960px) {
+  .guide-body {
+    padding: 64px 0;
+    gap: 80px;
+  }
+  .guide .intro,
+  .example,
+  .icon-group {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .guide .intro {
+    padding: 48px 0;
+  }
+  .guide .intro p {
+    margin: 24px 0 0;
+  }
+  .collage {
+    width: min(100%, 600px);
+    margin: auto;
+  }
+  .roadmap {
+    padding: 0;
+    margin-top: 32px;
+  }
+  .roadmap li,
+  .roadmap li:last-child {
+    min-height: 0;
+    padding-bottom: 16px;
+  }
+  .roadmap a {
+    width: 100%;
+    min-height: 0;
+  }
+  .roadmap a:before,
+  .roadmap a:after,
+  .route-line {
+    display: none;
+  }
+  .icon-group h3 {
+    position: static;
+  }
+  .icon-group,
+  .icon-group + .icon-group {
+    margin-top: 32px;
+  }
+  .example {
+    gap: 0;
+  }
+  .example > img {
+    max-height: 300px;
+  }
+  .example > div {
+    padding: 28px;
+  }
+}
+@media (max-width: 620px) {
+  .icon-group dl {
+    grid-template-columns: 1fr;
+  }
+  .icon-group dl > div {
+    min-height: 270px;
+  }
+  .icon-group .sticker {
+    width: 100px;
+    height: 100px;
+  }
+  .roadmap h3,
+  .steps h3 {
+    font-size: 21px;
+  }
+  .roadmap b {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+    border-radius: 13px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+  .roadmap li:is(.current, :hover, :focus-within) a {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 360px) and (max-width: 960px) and (min-height: 730px) {
+  .guide #worksheets {
+    height: calc(100svh + 2080px - 74px);
+  }
+  .wheel {
+    top: 74px;
+    height: calc(100svh - 74px);
+    --card: min(88vw, 450px, 47svh);
+  }
+  .wheel h2 {
+    font-size: clamp(28px, 7vw, 40px);
+  }
+  .steps article[data-side] {
+    transform: translateX(calc(-50% + var(--offset) * 130%)) translateY(17%)
+      rotate(calc(var(--offset) * 18deg));
+  }
+  .steps p {
+    font-size: max(13px, 3.54cqw);
+    line-height: 1.43;
+  }
+  .steps h3 {
+    font-size: max(18px, 5.4cqw);
+  }
+}

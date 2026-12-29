@@ -2,7 +2,7 @@ import StageBooks from "../components/StageBooks";
 import { stageMetaByKey } from "../config/stageMeta";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import PageHero from "../components/PageHero";
 import StageNav from "../components/StageNav";
 import Reveal from "../components/Reveal";
@@ -67,16 +67,22 @@ export default function Documents() {
       <div className="mt-8 space-y-[16px] lg:mt-9">
         {filteredGroups.map(({ category, items }) => {
           const stage = nav.find(({ to }) => to === documentById[items[0].id].stagePath);
+          const done = items.filter(doc => classifyDoc(doc,progress,readIds) === "complete").length;
+          const started = items.filter(doc => classifyDoc(doc,progress,readIds) === "progress").length;
           return (
-            <div key={category} data-stage={stage.color} className="rounded-[30px] bg-paper px-4 pt-5 pb-1 shadow-lg md:px-8 md:pt-8">
-              <div className="flex items-baseline justify-between gap-3 border-b border-line pb-4">
-                <h3 className="stage-ink text-xl font-bold leading-[1.08] tracking-[-.035em] lg:text-[27.36px]">{stage.label}</h3>
-                <span className="shrink-0 text-xs text-slate lg:text-[14px]">{items.length} item{items.length === 1 ? "" : "s"}</span>
-              </div>
-              <div className="divide-y divide-line">
+            <details key={category} data-stage={stage.color} className="group/directory overflow-hidden rounded-[30px] border border-line bg-paper shadow-sm">
+              <summary className="flex cursor-pointer list-none items-center gap-3 p-4 transition-colors hover:bg-[color-mix(in_srgb,var(--stage-arrow)_20%,transparent)] md:gap-5 md:px-8 md:py-6 [&::-webkit-details-marker]:hidden">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--stage-arrow)] font-bold text-[var(--stage-arrow-text,white)]">{String(nav.indexOf(stage)+1).padStart(2,"0")}</span>
+                <span className="flex flex-1 flex-wrap items-center justify-between gap-1">
+                  <span className="stage-ink text-lg font-bold tracking-tight lg:text-[24px]">{stage.label}</span>
+                  <span className="text-xs text-slate lg:text-sm">{items.length} item{items.length === 1 ? "" : "s"} · {done} complete{started ? " · "+started+" in progress" : ""}</span>
+                </span>
+                <ChevronDown aria-hidden="true" className="size-9 shrink-0 rounded-full border border-line p-2 text-ink transition-transform group-open/directory:rotate-180"/>
+              </summary>
+              <div className="divide-y divide-line border-t border-line px-4 md:px-8">
                 {items.map((doc, i) => <DocumentCard markedRead={(readIds ?? progress?.completed)?.includes(doc.id)} key={doc.id} doc={doc} progress={progress} delay={Math.min(i, 4) * 40} color={stage.color} variant="directory" />)}
               </div>
-            </div>
+            </details>
           );
         })}
       </div>

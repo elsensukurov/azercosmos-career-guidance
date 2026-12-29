@@ -1,51 +1,112 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Pencil } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import useNotes from "../worksheets/useNotes";
-export default function AnswerCards({ questions, stage, color = "stage-2" }) {
-  const [answers,update,message]=useNotes(stage);
-  const [open,setOpen]=useState({});
-  const training = color === "stage-4";
-  const linkColor = training ? "stage-ink" : "text-stage-2";
 
+export default function AnswerCards({ questions, stage, color = "stage-2" }) {
+  const [answers, update, message] = useNotes(stage);
+  const [index, setIndex] = useState(0);
+  const finished = index === questions.length;
+  const worksheet =
+    stage === "training"
+      ? "07-apprenticeship-application"
+      : "03-self-perception-worksheet";
+  const primary =
+    "inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[var(--stage-arrow)] px-4 font-semibold text-[var(--stage-arrow-text,white)] hover:brightness-95 sm:px-[26px]";
   return (
-    <div className={`mt-7 grid items-start md:grid-cols-2 ${training ? "gap-3.5 lg:mt-[67px]" : "gap-4"}`}>
-      {questions.map((question, i) => {
-        const expanded = Boolean(open[i]);
-        const hasAnswer = Boolean(answers[i]?.trim());
-        return (
-          <div key={question} className={`rounded-[24px] border border-line bg-paper p-5 lg:p-[30px] ${training ? "" : "shadow-sm"}`}>
-            <h3 className="text-[15px] font-medium leading-snug text-ink lg:text-[22px]">{question}</h3>
-            <div className={training ? "mt-5 border-t border-dotted border-line pt-4" : "mt-7"}>
-              <button
-                type="button"
-                aria-expanded={expanded}
-                aria-controls={`${stage}-answer-${i}`}
-                onClick={() => setOpen((prev) => ({ ...prev, [i]: !prev[i] }))}
-                className={`inline-flex items-center ${training ? "gap-2 text-[13px] font-medium" : "gap-1.5 text-xs font-semibold"} ${linkColor} hover:underline focus-visible:outline-2 focus-visible:outline-offset-4`}
-              >
-                {hasAnswer ? <Check size={14} aria-hidden="true" /> : !training && <Pencil size={13} aria-hidden="true" />}
-                {expanded ? "Close answer" : hasAnswer ? "Edit your answer" : "Write your answer"}
-                {training ? <ArrowRight size={14} aria-hidden="true" /> : <ArrowUpRight size={13} aria-hidden="true" />}
-              </button>
-            </div>
-            {expanded && (
-              <div id={`${stage}-answer-${i}`} className="mt-4">
-                <label htmlFor={`${stage}-textarea-${i}`} className="sr-only">Answer: {question}</label>
-                <textarea
-                  id={`${stage}-textarea-${i}`}
-                  rows={4}
-                  maxLength={3000}
-                  value={answers[i] || ""}
-                  onChange={(event) => update(i, event.target.value)}
-                  placeholder="Write your thoughts here…"
-                  className="w-full resize-y rounded-xl border border-line bg-page-bg p-3 text-sm text-ink outline-none focus:border-current"
-                />
-                <p className="mt-2 text-xs text-slate" role="status">{message || "Private notes sync to your account."}</p>
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
+    <form
+      data-stage={color}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (finished) return;
+        const field = e.currentTarget.elements.answer;
+        if (!field.value.trim()) {
+          field.focus();
+          return;
+        }
+        setIndex(index + 1);
+        if (index + 1 < questions.length) field.focus();
+      }}
+      className="mt-7 flex flex-col gap-7 rounded-[30px] border border-line bg-paper p-5 shadow-lg lg:min-h-[541px] lg:px-11 lg:py-10"
+    >
+      <div className="flex flex-wrap justify-between gap-2 text-sm leading-5 text-slate">
+        <span className="stage-ink text-[13px] font-bold uppercase tracking-widest">
+          {finished
+            ? "Complete"
+            : `Question ${index + 1} of ${questions.length}`}
+        </span>
+        <span role="status">
+          {message || "Answers save to your private notes"}
+        </span>
+      </div>
+      <div className="flex gap-2" aria-hidden="true">
+        {questions.map((q, i) => (
+          <span
+            key={q}
+            className={`h-1.5 flex-1 rounded-full ${i <= index ? "bg-[var(--stage-arrow)]" : "bg-line"}`}
+          />
+        ))}
+      </div>
+      <div aria-live="polite" className="flex flex-wrap items-start gap-4">
+        {finished && (
+          <Check
+            className="size-14 rounded-full bg-[var(--stage-arrow)] p-3 text-white"
+            aria-hidden="true"
+          />
+        )}
+        <h3
+          id={stage + "-question"}
+          className="flex-1 font-display text-2xl font-semibold leading-[1.28] tracking-tight text-ink lg:text-[36px]"
+        >
+          {finished ? "All four answered." : questions[index]}
+        </h3>
+      </div>
+      {finished ? (
+        <p className="text-slate">
+          Open the worksheet to continue, or go back to edit your answers.
+        </p>
+      ) : (
+        <textarea
+          aria-labelledby={stage + "-question"}
+          name="answer"
+          required
+          maxLength={3000}
+          value={answers[index] ?? ""}
+          onChange={(e) => update(index, e.target.value)}
+          placeholder="Write your answer here…"
+          className="min-h-[148px] resize-y rounded-[18px] border border-line bg-page-bg px-[22px] py-[18px] text-[17px] text-ink"
+        />
+      )}
+      <div className="mt-auto flex flex-wrap items-center gap-3 text-sm sm:text-base">
+        {index > 0 && (
+          <button
+            type="button"
+            onClick={() => setIndex(index - 1)}
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-line px-5 font-semibold text-ink"
+          >
+            <ArrowLeft size={18} />
+            Back
+          </button>
+        )}
+        {finished ? (
+          <Link
+            className={primary + " ml-auto"}
+            to={"/worksheets/" + worksheet}
+          >
+            Open the worksheet <ArrowRight size={18} />
+          </Link>
+        ) : (
+          <button
+            key="next"
+            type="submit"
+            disabled={!answers[index]?.trim()}
+            className={primary + " ml-auto disabled:cursor-not-allowed"}
+          >
+            {index === questions.length - 1 ? "Finish" : "Next question"}{" "}
+            <ArrowRight size={18} />
+          </button>
+        )}
+      </div>
+    </form>
   );
 }
