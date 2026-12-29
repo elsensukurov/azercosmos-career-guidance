@@ -21,7 +21,7 @@ const SITE_PER_HOUR = 600;
 function groqToHttp(err) {
   if (err.kind === "config") {
     console.error(`chat: AI not configured or key rejected (${err.status ?? "no key"})`);
-    return new HttpError(503, "The career helper isn't available right now. Please contact the site administrator.", {
+    return new HttpError(503, "The career helper is not available right now. Please contact the site administrator.", {
       code: "unavailable",
     });
   }
@@ -29,7 +29,7 @@ function groqToHttp(err) {
     return new HttpError(503, "The career helper is busy. Please try again in a minute.", { code: "busy" });
   }
   console.error(`chat: ${err.message}`);
-  return new HttpError(502, "The career helper couldn't answer just now. Please try again.", { code: "failed" });
+  return new HttpError(502, "The career helper could not answer just now. Please try again.", { code: "failed" });
 }
 
 export const GET = handle(async (request) => {
@@ -50,7 +50,7 @@ export const POST = handle(async (request) => {
     [user.id],
   );
   if (usage.mine >= PER_USER_PER_HOUR) {
-    throw new HttpError(429, "You've asked a lot of questions this hour. Please try again a little later.", { code: "quota" });
+    throw new HttpError(429, "You have asked a lot of questions this hour. Please try again a little later.", { code: "quota" });
   }
   if (usage.site >= SITE_PER_HOUR) {
     throw new HttpError(429, "The career helper is very busy right now. Please try again later.", { code: "busy" });

@@ -1,4 +1,4 @@
-import StageSummary from "../components/StageSummary";
+import StageSummary, { StageProgress } from "../components/StageSummary";
 import { Navigate, useSearchParams } from "react-router-dom";
 import StageLock from "../components/StageLock";
 import { useAuth } from "../auth/AuthContext";
@@ -42,21 +42,16 @@ export default function Potential() {
             src: "/photos/potential-hero.jpg",
             alt: "Pupils taking part in a science experiment",
           }}
-          subtitle="Find what you're good at."
+          subtitle="Find what you are good at."
         />
       </div>
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
-        <Reveal
-          as="p"
-          id="roadmap"
-          className="max-w-[923px] scroll-mt-28 text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
-        >
-          Strengths are often{" "}
-          <span className="text-[#006a9f]">
-            invisible to the person who has them
-          </span>{" "}
-          - ask someone who knows you well.
-        </Reveal>
+        <StageProgress
+          stage="potential"
+          progress={progress}
+          materials={materials}
+          photo="/photos/conclusion-hero.jpg"
+        />
         <div
           id="assessment"
           className="mt-16 scroll-mt-28 lg:mt-[180px] lg:[&_form]:mt-[43px]"
@@ -82,17 +77,25 @@ export default function Potential() {
             id="next-steps"
             className="max-w-[911px] text-[clamp(27px,3.8vw,54.72px)] font-medium leading-[1.12] tracking-[-.045em] lg:min-h-[306px]"
           >
-            “Don't filter your answers by what sounds impressive. "I'm good at
-            calming people down" is just as useful here as "I'm good at maths."”
+            “Do not filter your answers by what sounds impressive. "I am good at
+            calming people down" is just as useful here as "I am good at
+            maths."”
           </Reveal>
         </div>
       </section>
-      <StageSummary
-        stage="potential"
-        progress={progress}
-        materials={materials}
-        photo="/photos/conclusion-hero.jpg"
-      />
+      <StageSummary stage="potential" progress={progress} materials={materials}>
+        <Reveal
+          as="p"
+          id="roadmap"
+          className="max-w-[923px] scroll-mt-[var(--header-height)] text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
+        >
+          Strengths are often{" "}
+          <span className="text-[#006a9f]">
+            invisible to the person who has them
+          </span>{" "}
+          - ask someone who knows you well.
+        </Reveal>
+      </StageSummary>
       <StageNav next={nav[2]} />
     </div>
   );

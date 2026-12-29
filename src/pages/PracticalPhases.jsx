@@ -23,13 +23,13 @@ const phases = [
   [
     "Several weeks or more",
     "Extended internship",
-    "Work close to a real role with real responsibility. Best once you've already narrowed down a direction.",
+    "Work close to a real role with real responsibility. Best once you have already narrowed down a direction.",
   ],
 ];
 const checklist = [
   "Write down two or three questions you want answered by the end",
   "Confirm dress code, start time and what to bring the day before",
-  "Bring a notebook — small details fade fast once you're back home",
+  "Bring a notebook — small details fade fast once you are back home",
   "Ask if a supervisor would fill in feedback afterwards",
 ];
 const materials = [
@@ -118,7 +118,7 @@ export default function PracticalPhases() {
         </div>
         <div className="mt-14 rounded-[32px] bg-[#fef2d3] p-6 text-[#06213a] md:grid md:grid-cols-[5fr_7fr] md:gap-8 md:p-8 lg:mt-[115px] lg:min-h-[277px] lg:gap-[57.6px] lg:p-[57.6px]">
           <h2 className="font-body text-3xl font-bold leading-none tracking-[-.045em] lg:text-[46.08px]">
-            After it's over
+            After it is over
           </h2>
           <p className="mt-4 text-base leading-[1.5] md:mt-0 lg:text-[21.6px]">
             The placement itself is only half the value — what you write down
@@ -136,8 +136,8 @@ export default function PracticalPhases() {
             >
               Documents page
             </Link>{" "}
-            to capture what surprised you, what you'd want more of, and what
-            you'd avoid.
+            to capture what surprised you, what you would want more of, and what
+            you would avoid.
           </p>
         </div>
       </section>
@@ -147,7 +147,7 @@ export default function PracticalPhases() {
             as="blockquote"
             className="max-w-[911px] text-[clamp(27px,3.8vw,54.72px)] font-medium leading-[1.12] tracking-[-.045em] lg:min-h-[245px]"
           >
-            “A placement that confirms a job isn't for you is just as useful as
+            “A placement that confirms a job is not for you is just as useful as
             one that confirms it is. Both are progress.”
           </Reveal>
         </div>

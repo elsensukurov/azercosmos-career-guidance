@@ -102,7 +102,7 @@ async function checkQuota(db, requesterId) {
     [requesterId],
   );
   if (r.mine >= PER_USER_PER_HOUR) {
-    throw new HttpError(429, "You've made a lot of summaries in the last hour. Please try again later.", { code: "quota" });
+    throw new HttpError(429, "You have made a lot of summaries in the last hour. Please try again later.", { code: "quota" });
   }
   if (r.site >= SITE_PER_HOUR) {
     throw new HttpError(429, "The AI summary is busy right now. Please try again later.", { code: "quota" });
@@ -112,15 +112,15 @@ async function checkQuota(db, requesterId) {
 function groqToHttp(err) {
   if (err.kind === "config") {
     console.error(`summary: AI not configured or key rejected (${err.status ?? "no key"})`);
-    return new HttpError(503, "AI summaries aren't available right now. Please contact the site administrator.", { code: "unavailable" });
+    return new HttpError(503, "AI summaries are not available right now. Please contact the site administrator.", { code: "unavailable" });
   }
   if (err.kind === "rate_limit") {
     return new HttpError(503, "The AI service is busy. Please try again in a minute.", { code: "busy" });
   }
   if (err.kind === "empty") {
-    return new HttpError(502, "The AI couldn't write a usable summary. Please try again.", { code: "invalid" });
+    return new HttpError(502, "The AI could not write a usable summary. Please try again.", { code: "invalid" });
   }
-  return new HttpError(502, "The AI service didn't respond. Please try again in a moment.", { code: "unavailable" });
+  return new HttpError(502, "The AI service did not respond. Please try again in a moment.", { code: "unavailable" });
 }
 
 export const POST = handle(async (request) => {
@@ -131,7 +131,7 @@ export const POST = handle(async (request) => {
   const { userId } = await resolveTarget(db, me, body.user);
 
   const input = await loadInput(db, userId, scope);
-  if (!input) throw new HttpError(422, "There's nothing filled in yet, so there is nothing to summarise.", { code: "empty" });
+  if (!input) throw new HttpError(422, "There is nothing filled in yet, so there is nothing to summarise.", { code: "empty" });
   const hash = inputHash(input);
 
   const existing = await stored(db, userId, scope);
