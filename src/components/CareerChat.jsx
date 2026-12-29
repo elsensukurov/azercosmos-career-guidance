@@ -129,11 +129,13 @@ export default function CareerChat() {
           ref={buttonRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed right-3 bottom-4 z-40 grid size-12 place-items-center rounded-full border border-[#d9e2ff] bg-white text-[#4a62e4] shadow-[0_8px_26px_#3753bf38] transition-transform hover:scale-105 md:right-7 md:bottom-7 md:size-[66px] print:hidden"
+          className="helper-launch fixed right-3 bottom-4 z-40 size-[76px] md:right-7 md:bottom-7 md:size-[112px] print:hidden"
           aria-label="Open the career helper"
           aria-haspopup="dialog"
         >
-          <img src="/images/zafer.png" alt="" className="size-[90%] object-contain" />
+          <img src="/images/zafer.png" alt="" className="helper-body" />
+          <img src="/images/zafer.png" alt="" className="helper-hand" />
+          <span aria-hidden="true">?</span>
         </button>
       )}
 
