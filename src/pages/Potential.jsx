@@ -55,7 +55,7 @@ export default function Potential() {
           <span className="text-[#006a9f]">
             invisible to the person who has them
           </span>{" "}
-          — ask someone who knows you well.
+          - ask someone who knows you well.
         </Reveal>
         <div
           id="assessment"
