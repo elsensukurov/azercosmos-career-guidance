@@ -486,7 +486,7 @@ export default function Guide() {
             loading="lazy"
           />
           <div>
-            <span className="font-marker text-2xl text-stage-3">Example</span>
+            <span className="font-body text-2xl font-bold text-stage-3">Example</span>
             <h2>Jamil explores a career in IT</h2>
             <p className="text-blue-100">
               Jamil keeps his questionnaires, notes from guidance meetings and
