@@ -23,53 +23,69 @@ function statusFor(id, progress) {
   return { label: progressLabel(item), pct, icon: pct === 100 ? Check : null };
 }
 
-export default function StageSummary({ progress, stage, materials, photo }) {
-  const practical = stage === "practicalPhases";
-  const { pct } = activityStats(documentsByPage[stage], progress);
-  const rows = materials.map(([id, title]) => ({
+function materialRows(materials, progress) {
+  return materials.map(([id, title]) => ({
     id,
     title,
     to: "/worksheets/" + id,
     ...statusFor(id, progress),
   }));
+}
+export function StageProgress({ progress, stage, materials, photo }) {
+  const { pct } = activityStats(documentsByPage[stage], progress);
+  const rows = materialRows(materials, progress);
+  return (
+    <div
+      id="evaluation"
+      className="grid scroll-mt-[var(--header-height)] gap-3.5 md:grid-cols-[5fr_4fr]"
+    >
+      <div className="rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[356px] lg:p-[34px]">
+        <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
+          Your progress
+        </h2>
+        <p className="mb-2 mt-7 text-[clamp(64px,6vw,86.4px)] font-bold leading-none tracking-[-.055em]">
+          {progress ? (
+            <>
+              {pct}
+              <span className="align-middle text-[.42em]">%</span>
+            </>
+          ) : (
+            "—"
+          )}
+        </p>
+        {rows.map(({ id, title, to, label }) => (
+          <Link
+            key={id}
+            to={to}
+            className="flex items-center justify-between gap-3 border-t border-line py-3 text-[14.5px] hover:underline"
+          >
+            {title}
+            <span className="shrink-0 font-medium text-slate">{label}</span>
+          </Link>
+        ))}
+      </div>
+      <img
+        className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
+        src={photo}
+        alt=""
+        loading="lazy"
+      />
+    </div>
+  );
+}
+
+export default function StageSummary({
+  progress,
+  stage,
+  materials,
+  photo,
+  children,
+}) {
+  const practical = stage === "practicalPhases";
+  const rows = materialRows(materials, progress);
   return (
     <section className="stage-content py-16 lg:pt-[115px] lg:pb-[59px]">
-      <div
-        id="evaluation"
-        className="grid scroll-mt-28 gap-3.5 md:grid-cols-[5fr_4fr]"
-      >
-        <div className="rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[356px] lg:p-[34px]">
-          <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
-            Your progress
-          </h2>
-          <p className="mb-2 mt-7 text-[clamp(64px,6vw,86.4px)] font-bold leading-none tracking-[-.055em]">
-            {progress ? (
-              <>
-                {pct}
-                <span className="align-middle text-[.42em]">%</span>
-              </>
-            ) : (
-              "—"
-            )}
-          </p>
-          {rows.map(({ id, title, to, label }) => (
-            <Link
-              key={id}
-              to={to}
-              className="flex items-center justify-between gap-3 border-t border-line py-3 text-[14.5px] hover:underline"
-            >
-              {title}
-              <span className="shrink-0 font-medium text-slate">{label}</span>
-            </Link>
-          ))}
-        </div>
-        <img
-          className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
-          src={photo}
-          alt=""
-          loading="lazy"
-        />
-      </div>
+      {children ?? <StageProgress {...{ progress, stage, materials, photo }} />}
       <h2 id="books" className={heading + " mt-16 scroll-mt-28 lg:mt-[115px]"}>
         Worksheets for this stage
       </h2>
