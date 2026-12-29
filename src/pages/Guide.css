@@ -270,6 +270,19 @@
   background: white;
   box-shadow: 0 6px 14px #06213a14;
 }
+@media (hover: hover) {
+  .icon-group dl > div:hover .sticker {
+    box-shadow: 0 14px 24px #06213a29;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .icon-group .sticker {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+  .icon-group dl > div:hover .sticker {
+    transform: translate(7px, -7px) rotate(6deg);
+  }
+}
 .sticker svg {
   width: 100px;
 }
