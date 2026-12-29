@@ -463,7 +463,7 @@ export default function Worksheet() {
       </section>
 
       {/* sticky toolbar */}
-      <div className="figma-worksheet-toolbar sticky top-[65px] md:top-[89px] z-20 border-b border-line bg-paper/95 backdrop-blur">
+      <div className="figma-worksheet-toolbar sticky top-[var(--header-height)] z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2.5 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-sm font-bold text-ink">

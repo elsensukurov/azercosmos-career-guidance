@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, ChevronDown, ArrowRight, LogOut } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
-import { site, nav } from "../config/site";
+import { site, nav as stages } from "../config/site";
 import { stageClasses } from "../config/colors";
+
+const nav = stages.map(item =>
+  item.to === "/documents" ? { ...item, label: "My Mentorship" } : item
+);
 
 // These pages are outside the numbered programme stages.
 const overviewLinks = [
@@ -95,7 +99,7 @@ export default function Navbar() {
   const logoSrc = isDark ? "/logo/space-academy-logo-white.png" : site.logoSrc;
 
   return (
-    <header className="figma-nav-header sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
+    <header className="figma-nav-header relative z-30 border-b border-line bg-paper/95 backdrop-blur-md">
       <div className="home-content flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           {logoSrc && (
@@ -148,7 +152,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="max-h-[calc(100dvh-105px)] overflow-y-auto border-t border-line bg-page-bg min-[1200px]:hidden" aria-label="Mobile stage menu">
+        <nav className="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-line bg-page-bg min-[1200px]:hidden" aria-label="Mobile stage menu">
           <div className="mx-auto max-w-xl space-y-2.5 px-4 py-5 md:py-7">
             <div className="grid grid-cols-2 gap-2.5">
               {overviewLinks.map(({ to, label, active, mobile }) => (
