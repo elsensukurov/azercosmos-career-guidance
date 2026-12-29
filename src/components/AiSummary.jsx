@@ -77,6 +77,7 @@ export default function AiSummary({ docId, userId, edits = 0, busy = false, colo
   const empty = (state.empty || data?.status === "empty") && !changed;
   const outdated = summary && (data.status === "stale" || changed);
   const unavailable = data && data.available === false;
+  const single = docId === "03-self-perception-worksheet";
   const heading = title || (docId ? "AI summary of this worksheet" : "AI summary of your worksheets");
 
   const label = working ? "Summarising…" : summary ? "Update summary" : forStudent ? "Summarise answers" : "Summarise my answers";
@@ -92,7 +93,7 @@ export default function AiSummary({ docId, userId, edits = 0, busy = false, colo
             <h2 id={`ai-summary-${docId || "all"}`} className="font-display text-lg font-bold text-ink">
               {heading}
             </h2>
-            <p className="text-xs text-slate">Review the main findings and suggested next steps.</p>
+            <p className="text-xs text-slate">{single && !forStudent ? "A short read of what your answers show, with ideas for next steps." : "Review the main findings and suggested next steps."}</p>
           </div>
         </div>
         {state.phase !== "loading" && !unavailable && !(empty && !summary) && (
@@ -144,9 +145,15 @@ export default function AiSummary({ docId, userId, edits = 0, busy = false, colo
           <div className="rounded-2xl border border-line bg-page-bg p-4">
             <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.15em] text-slate">Overview</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{summary.overview}</p>
+            {single && summary.keyPoints?.length > 0 && (
+              <details className="mt-2 text-sm">
+                <summary className="cursor-pointer">Key points</summary>
+                <ul>{summary.keyPoints.map((point, i) => <li key={i}>{point}</li>)}</ul>
+              </details>
+            )}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <ListCard title="Key points" items={summary.keyPoints} />
+            {!single && <ListCard title="Key points" items={summary.keyPoints} />}
             <ListCard title="Strengths" items={summary.strengths} />
             <ListCard title="Next steps" items={summary.nextSteps} />
             <ListCard title="Still open" items={summary.gaps} />

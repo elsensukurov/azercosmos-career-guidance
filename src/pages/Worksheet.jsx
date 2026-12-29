@@ -170,6 +170,8 @@ export default function Worksheet() {
   const [error, setError] = useState("");
   const [student, setStudent] = useState(null);
   const [edits, setEdits] = useState(0);
+  const single = docId === "03-self-perception-worksheet";
+  const [zoom, setZoom] = useState(100);
   const [panelMode, setPanelMode] = useState("list");
   const [activeId, setActiveId] = useState(null);
 
@@ -296,6 +298,7 @@ export default function Worksheet() {
   useEffect(() => {
     if (!sheet || sheet.course || loading || moved.current) return;
     // Explicit entry points take priority over the last saved page.
+    if (single && hash !== "#answers") return;
     if (hash === "#overview") return;
     if (hash === "#answers") {
       document.querySelector("#legacy-0 .ws-field")?.scrollIntoView({
@@ -307,7 +310,7 @@ export default function Worksheet() {
     if (!page) return;
     const node = document.getElementById("legacy-" + page);
     if (node) node.scrollIntoView({ block: "start" });
-  }, [sheet, page, loading, hash]);
+  }, [sheet, page, loading, hash, single]);
   if (!doc || !sheet) {
     return (
       <section className="mx-auto max-w-3xl px-5 py-20 text-center md:px-8">
@@ -370,7 +373,7 @@ export default function Worksheet() {
     docId === "03-self-perception-worksheet" ? doc.title.split(" & ") : [];
 
   return (
-    <div className="figma-worksheet-page bg-page-bg bg-space-grid">
+    <div className="figma-worksheet-page bg-page-bg bg-space-grid" data-self={single || undefined}>
       {/* Stage-colored worksheet hero */}
       <section className={`figma-worksheet-hero ${stageTone.bg} ${heroText}`}>
         <div
@@ -474,7 +477,18 @@ export default function Worksheet() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <SaveStatus status={status} error={error} />
-            {fillable && !sheet.course && (
+            {single && (
+              <div className="flex rounded-full bg-page-bg p-1 text-[13px]" role="group" aria-label="Worksheet zoom">
+                {[100,125,150,200].map(value => (
+                  <button key={value} type="button" aria-pressed={zoom === value}
+                    onClick={() => setZoom(value)}
+                    className="rounded-full px-3 py-2 aria-pressed:bg-white aria-pressed:shadow-sm">
+                    {value}%
+                  </button>
+                ))}
+              </div>
+            )}
+            {fillable && !sheet.course && !single && (
               <div
                 className="inline-flex rounded-full border border-line bg-page-bg p-0.5 text-xs font-medium"
                 role="group"
@@ -567,7 +581,7 @@ export default function Worksheet() {
         ) : (
           <div
             className={
-              fillable && panelMode === "list"
+              fillable && (single || panelMode === "list")
                 ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"
                 : ""
             }
@@ -576,7 +590,7 @@ export default function Worksheet() {
               <div
                 className={`mx-auto space-y-6 ${fillable ? "max-w-[880px]" : "max-w-[840px]"}`}
               >
-                {sheet.pages.map((page, pi) => (
+                {(single ? sheet.pages.slice(0,1) : sheet.pages).map((page, pi) => (
                   <div
                     key={pi}
                     id={"legacy-" + pi}
@@ -584,7 +598,7 @@ export default function Worksheet() {
                     className={`scroll-mt-48 ws-page relative select-none overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/10 ${
                       readOnly ? "ws-readonly" : ""
                     }`}
-                    style={{ aspectRatio: `1 / ${page.aspect}` }}
+                    style={{ aspectRatio: `1 / ${page.aspect}`, width: single ? zoom + "%" : undefined }}
                     onContextMenu={(e) => {
                       if (!(
                         e.target instanceof HTMLInputElement ||
@@ -616,7 +630,7 @@ export default function Worksheet() {
               </div>
             </div>
 
-            {fillable && panelMode === "list" && (
+            {fillable && (single || panelMode === "list") && (
               <aside
                 aria-label="Your answers"
                 className="rounded-3xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-40"
@@ -625,6 +639,17 @@ export default function Worksheet() {
                   <h2 className="font-display text-base font-bold text-ink">
                     Your answers
                   </h2>
+                  {single && (
+                    <div className="rounded-full bg-page-bg p-1 text-xs" role="group" aria-label="Answer view">
+                      {["list", "page"].map(mode => (
+                        <button key={mode} type="button" aria-pressed={panelMode === mode}
+                          onClick={() => setPanelMode(mode)}
+                          className="rounded-full px-3 py-2 capitalize aria-pressed:bg-white aria-pressed:shadow-sm">
+                          {mode}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-4 max-h-[62vh] space-y-3 overflow-y-auto pr-1">
@@ -633,7 +658,13 @@ export default function Worksheet() {
                       p.fields.map((f) => ({ ...f, page: pi + 1 })),
                     )
                     .map((f, idx) => {
-                      const prompt = worksheetLabels[docId]?.[f.id];
+                      if (single && panelMode === "page" && f.page !== 1) return null;
+                      const prompt = single ? ({
+                        "p1-f7": "First role",
+                        "p1-f8": `As a ${answers["p1-f7"] || "…"}, I am`,
+                        "p1-f9": "Second role",
+                        "p1-f10": `As a ${answers["p1-f9"] || "…"}, I am`,
+                      }[f.id] || (f.page === 2 ? "Top five traits · " + f.id.slice(-1) : worksheetLabels[docId]?.[f.id])) : worksheetLabels[docId]?.[f.id];
                       const label =
                         prompt && prompt.length > 2
                           ? prompt
@@ -643,7 +674,7 @@ export default function Worksheet() {
                       return (
                         <div
                           key={f.id}
-                          onFocusCapture={() => remember(f.page - 1)}
+                          onFocusCapture={() => remember(single ? 0 : f.page - 1)}
                           className={`rounded-2xl border p-3 transition-colors ${
                             isActive
                               ? "border-stage-2 bg-stage-2/5 ring-2 ring-stage-2/15"
@@ -676,9 +707,11 @@ export default function Worksheet() {
                                 <textarea
                                   value={val ?? ""}
                                   readOnly={readOnly}
-                                  rows={3}
+                                  rows={single ? 1 : 3}
+                                  aria-label={label}
                                   maxLength={2000}
                                   placeholder="Tap to answer"
+                                  data-filled={Boolean(val?.trim())}
                                   onFocus={() => setActiveId(f.id)}
                                   onChange={(e) => update(f.id, e.target.value)}
                                   className="mt-2 w-full resize-y rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-slate/60 focus:border-stage-2 focus:outline-none"
@@ -698,8 +731,9 @@ export default function Worksheet() {
         {["ready", "pending", "saving", "saved", "error", "readonly"].includes(
           status,
         ) && (
-          <div className="mx-auto mt-8 max-w-4xl">
+          <div className={single ? "mt-14" : "mx-auto mt-8 max-w-4xl"}>
             <AiSummary
+              className={single ? "self-summary" : ""}
               docId={docId}
               userId={student ? studentId : undefined}
               edits={edits}
