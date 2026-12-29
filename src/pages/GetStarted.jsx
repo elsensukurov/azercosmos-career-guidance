@@ -64,6 +64,10 @@ export default function GetStarted() {
         </div>
       </section>
       <section className="stage-content py-16 lg:pt-[115px] lg:pb-[59px]">
+        <h2 className="font-body text-[clamp(32px,3.9vw,56.16px)] font-bold leading-none tracking-[-.05em] text-ink">
+          Short Question
+        </h2>
+        <div className="min-h-[240px] md:min-h-[300px]" />
         <div className="grid gap-3.5 md:grid-cols-[5fr_4fr]">
           <div className="flex flex-col justify-between rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[340px] lg:p-[34px]">
             <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
