@@ -88,9 +88,6 @@
   top: 0;
   height: 100%;
 }
-.travelled {
-  clip-path: inset(0 0 calc(100% - var(--draw, 0px)) 0);
-}
 .roadmap li {
   display: flex;
   min-height: 210px;
@@ -118,16 +115,13 @@
   transition:
     background-color 0.35s,
     box-shadow 0.35s,
-    opacity 0.35s;
-  transform-origin: right 40%;
-}
-.roadmap li:nth-child(even) a {
-  transform-origin: left 40%;
+    color 0.2s;
 }
 .roadmap a::before,
 .roadmap a::after {
   content: "";
   position: absolute;
+  pointer-events: none;
   top: 72px;
   right: -15.4%;
   width: 15.4%;
@@ -158,7 +152,6 @@
   height: 88px;
   border-radius: 24px;
   background: var(--tone);
-  color: white;
   font: 700 34px var(--font-display);
 }
 .roadmap h3,
@@ -173,41 +166,37 @@
   color: var(--theme-ink-2);
   line-height: 26px;
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 961px) {
-  .roadmap li.future a {
-    opacity: 0.45;
-  }
-  .roadmap li:is(.current, :hover, :focus-within) a {
+.roadmap li:is(:nth-child(3), :nth-child(4)) {
+  --card-ink: #06213a;
+}
+.roadmap b {
+  color: var(--card-ink, white);
+}
+.roadmap a:is(:focus-visible, :active) {
+  background: var(--tone);
+  color: var(--card-ink, white);
+}
+@media (hover: hover) {
+  .roadmap a:hover {
     background: var(--tone);
-    color: white;
-    opacity: 1;
-    box-shadow: 0 24px 40px -14px
+    color: var(--card-ink, white);
+    box-shadow: 0 18px 32px -14px
       color-mix(in srgb, var(--tone) 50%, transparent);
-    width: 48%;
-    margin-inline: -4.67%;
-    padding: 32px;
   }
-  .roadmap li:is(.current, :hover, :focus-within) a::before,
-  .roadmap li:is(.current, :hover, :focus-within) a::after {
-    right: -13.89%;
-  }
-  .roadmap li:nth-child(even):is(.current, :hover, :focus-within) a::before,
-  .roadmap li:nth-child(even):is(.current, :hover, :focus-within) a::after {
-    right: auto;
-    left: -13.89%;
-  }
-  .roadmap li:is(.current, :hover, :focus-within) b {
+  .roadmap a:hover b {
     background: white;
     color: #06213a;
   }
-  .roadmap li:is(.current, :hover, :focus-within) p {
+  .roadmap a:hover p {
     color: inherit;
   }
-  .roadmap
-    li:is(:nth-child(3), :nth-child(4)):is(.current, :hover, :focus-within)
-    a {
-    color: #06213a;
-  }
+}
+.roadmap a:is(:focus-visible, :active) b {
+  background: white;
+  color: #06213a;
+}
+.roadmap a:is(:focus-visible, :active) p {
+  color: inherit;
 }
 .icon-group {
   display: grid;
@@ -220,8 +209,6 @@
   margin-top: 112px;
 }
 .icon-group h3 {
-  position: sticky;
-  top: 125px;
   font: 600 clamp(24px, 2.78vw, 40px) / 1.2 var(--font-display);
   letter-spacing: -0.03em;
 }
@@ -322,7 +309,7 @@
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 730px) {
   .guide #worksheets {
-    height: calc(100svh + 3200px - 90px);
+    height: calc(100svh + 3600px - 90px);
   }
   .wheel {
     position: sticky;
@@ -491,9 +478,6 @@
   .route-line {
     display: none;
   }
-  .icon-group h3 {
-    position: static;
-  }
   .icon-group,
   .icon-group + .icon-group {
     margin-top: 32px;
@@ -530,15 +514,9 @@
     border-radius: 13px;
   }
 }
-@media (min-width: 961px) and (max-width: 1200px) {
-  .roadmap li:is(.current, :hover, :focus-within) a {
-    padding: 20px;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) and (min-width: 360px) and (max-width: 960px) and (min-height: 730px) {
   .guide #worksheets {
-    height: calc(100svh + 2080px - 74px);
+    height: calc(100svh + 2340px - 74px);
   }
   .wheel {
     top: 74px;
