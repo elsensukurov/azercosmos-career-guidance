@@ -45,9 +45,9 @@ export default function Potential() {
           subtitle="Find what you are good at."
         />
       </div>
-      <section className="stage-content py-16 md:py-20 lg:py-[115px]">
-        <div className="rounded-[30px] bg-stage-2 text-white">
-        <div className="px-8 py-12 md:px-14 md:py-16 lg:px-[72px] lg:py-[80px]">
+      <section className="py-16 md:py-20 lg:py-[115px]">
+        <div className="bg-stage-2 text-white">
+        <div className="stage-content py-12 md:py-16 lg:py-[80px]">
           <Reveal
             as="blockquote"
             id="next-steps"
