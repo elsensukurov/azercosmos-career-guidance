@@ -12,8 +12,8 @@ import { potentialQuestions } from "../data/potentialQuestions";
 
 const materials = [
   ["03-self-perception-worksheet", "Self-perception & perception by others"],
-  ["04-potential-analysis-task", "Potential analysis — paper airplane task"],
-  ["12-my-potential-at-a-glance", "My potential — at a glance"],
+  ["04-potential-analysis-task", "Potential analysis - paper airplane task"],
+  ["12-my-potential-at-a-glance", "My potential - at a glance"],
 ];
 const heading =
   "font-body text-[clamp(32px,3.9vw,56.16px)] font-bold leading-none tracking-[-.05em] text-ink";
