@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, ChevronDown, ArrowRight, LogOut } from "lucide-react";
+import { Menu, X, ArrowRight, LogOut } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { site, nav as stages } from "../config/site";
 import { stageClasses } from "../config/colors";
@@ -58,11 +58,13 @@ function StageLink({ item }) {
       onKeyDown={event => {
         if (event.key === "Escape" && expanded) {
           close();
-          event.currentTarget.querySelector("button").focus();
+          event.currentTarget.querySelector("a").focus();
         }
       }}>
       <NavLink to={item.to} onClick={close}
         onMouseEnter={() => setExpanded(Boolean(item.sections))}
+        onFocus={() => setExpanded(Boolean(item.sections))}
+        aria-expanded={item.sections ? expanded : undefined}
         className={({ isActive }) =>
           `inline-flex min-h-10 items-center rounded-full px-1.5 font-display text-xs font-semibold whitespace-nowrap transition-all hover:scale-[1.04] min-[1440px]:px-3 min-[1440px]:text-sm 2xl:px-4 ${isActive
             ? `${c.bg} ${darkInk ? "text-[#022d51]" : "text-white"} shadow-sm`
@@ -72,11 +74,6 @@ function StageLink({ item }) {
       </NavLink>
       {item.sections && (
         <>
-          <button type="button" aria-label={`${item.label} sections`} aria-expanded={expanded}
-            onClick={() => setExpanded(value => !value)}
-            className={`grid h-10 w-6 place-items-center rounded-full hover:bg-card ${c.text}`}>
-            <ChevronDown size={15} aria-hidden="true" className={expanded ? "rotate-180" : ""} />
-          </button>
           {expanded && (
             <div className="absolute top-full left-1/2 z-10 min-w-56 -translate-x-1/2 pt-2">
               <SectionLinks item={item} close={close} />
