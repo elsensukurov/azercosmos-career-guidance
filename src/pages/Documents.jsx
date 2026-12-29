@@ -36,7 +36,8 @@ export default function Documents() {
   const filter=FILTERS.find(item=>item.id===params.get("filter"))?.id??"all";
   function setFilter(value){const next=new URLSearchParams(params);next.set("filter",value);setParams(next,{replace:true,preventScrollReset:true})}
   const [readIds, setReadIds] = useState(null);
-  const firstStage = params.get("stage") === "getStarted";
+  const bookStages = [["getStarted", "Get Started"], ["potential", "My Potential"], ["documents", "Documents"]];
+  const bookStage = bookStages.find(([key]) => key === params.get("stage"))?.[0] ?? "documents";
   const stats = overall(progress);
   const counts = useMemo(() => {
     const map = {all:0,progress:0,"not-started":0,complete:0,read:0};
@@ -47,10 +48,13 @@ export default function Documents() {
   return <div className="figma-stage-page bg-page-bg bg-constellations">
     <PageHero lines={["All your","documents."]} accentIndex={1} color="stage-5" image={stageMetaByKey.documents.eventPhoto} subtitle="Review your worksheets and saved responses."/>
     <section className="stage-content pt-14 md:pt-20 lg:pt-[112px]">
-      <StageBooks items={firstStage ? documentsByPage.getStarted : documentsByPage.documents} progress={progress} onSaved={setReadIds}>
-        <nav aria-label="Choose learning materials" className="mb-6 flex gap-5 font-semibold text-slate">
-          <Link aria-current={firstStage ? "page" : undefined} className="aria-[current=page]:underline underline-offset-4 hover:underline" to="?stage=getStarted#books">Get Started</Link>
-          <Link aria-current={!firstStage ? "page" : undefined} className="aria-[current=page]:underline underline-offset-4 hover:underline" to="?stage=documents#books">Documents</Link>
+      <StageBooks items={documentsByPage[bookStage]} progress={progress} onSaved={setReadIds}>
+        <nav aria-label="Choose learning materials" className="mb-6 flex flex-wrap gap-5 font-semibold text-slate">
+          {bookStages.map(([key, label]) => (
+            <Link key={key} aria-current={bookStage === key ? "page" : undefined}
+              className="aria-[current=page]:underline underline-offset-4 hover:underline"
+              to={"?stage=" + key + "#books"}>{label}</Link>
+          ))}
         </nav>
       </StageBooks>
       <h2 id="directory" className="scroll-mt-28 mt-16 text-3xl font-bold leading-none tracking-[-.05em] text-ink lg:text-[56.16px]">All learning materials ({counts.all})</h2>
