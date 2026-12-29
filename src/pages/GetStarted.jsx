@@ -112,8 +112,8 @@ export default function GetStarted() {
             className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
           />
         </div>
-        <h2 id="toolkit" className="scroll-mt-28 mt-16 font-body text-[clamp(32px,3.9vw,56.16px)] font-bold leading-none tracking-[-.05em] text-ink lg:mt-[115px]">
-          Worksheets for this stage
+        <h2 id="toolkit" className="scroll-mt-28 mt-16 font-body text-[clamp(32px,3.9vw,56.16px)] font-bold leading-none tracking-[-.05em] text-black lg:mt-[115px]">
+          Resources
         </h2>
         <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:mt-[46px] lg:grid-cols-3">
           {reading.map(({ id, title }) => (
