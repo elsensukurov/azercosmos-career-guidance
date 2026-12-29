@@ -85,7 +85,7 @@ function Contents({ items, progress, title, workbook, mark }) {
   );
 }
 
-export default function StageBooks({ items, progress, onSaved, careerSections = false }) {
+export default function StageBooks({ children, items, progress, onSaved, careerSections = false }) {
   const [marks, setMarks] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -143,6 +143,7 @@ export default function StageBooks({ items, progress, onSaved, careerSections = 
   const {practical,total,completed}=activityStats(items,progress,done);
   return (
     <section id="books" className="scroll-mt-28" aria-label="Stage materials">
+      {children}
       <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-5xl">
         {careerSections ? "My Career Toolkit" : "Learning materials"}
       </h2>
@@ -232,7 +233,7 @@ export default function StageBooks({ items, progress, onSaved, careerSections = 
           <p className="text-sm text-slate">
             Each reading and completed worksheet counts as one activity.
             {practical ? " Your placement also counts as one activity." : ""}{" "}
-            Worksheet progress below measures individual responses.
+            Worksheet progress measures individual responses.
           </p>
         </div>
       )}
