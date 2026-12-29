@@ -34,19 +34,18 @@ export default function GetStarted() {
   const { pct } = activityStats(documentsByPage.getStarted, progress);
   return (
     <div className="figma-stage-page bg-page-bg bg-constellations">
-      <section className="relative isolate overflow-hidden bg-stage-1 text-white">
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-full md:w-[65%]">
-          <img src={stageMetaByKey.getStarted.eventPhoto.src} alt="" className="h-full w-full object-cover object-center" />
-          <div className="absolute inset-0 bg-stage-1/65" />
-          <div className="absolute inset-0 bg-gradient-to-r from-stage-1 via-stage-1/30 to-transparent" />
-        </div>
-        <div className="stage-content relative flex min-h-[440px] flex-col justify-center py-20 lg:min-h-[570px] lg:py-28">
-          <h1 className="font-body text-[clamp(52px,7vw,104px)] font-bold leading-none tracking-[-.05em] text-white">
+      <section className="grid overflow-hidden bg-stage-1 text-white md:grid-cols-[45fr_55fr]">
+        <div className="flex min-w-0 flex-col justify-center px-8 py-16 sm:px-12 md:py-24 lg:min-h-[570px] lg:pl-[max(5vw,calc((100vw-1440px)/2))] lg:pr-8">
+          <h1 className="font-body text-[clamp(48px,5.5vw,88px)] font-bold leading-none tracking-[-.05em] text-white">
             Get Started
           </h1>
-          <p className="mt-6 text-lg text-white md:text-xl">
+          <p className="mt-6 max-w-[460px] text-lg leading-relaxed text-white md:text-xl">
             Prepare to explore your career options.
           </p>
+        </div>
+        <div className="relative min-h-[280px] overflow-hidden md:min-h-full">
+          <img src={stageMetaByKey.getStarted.eventPhoto.src} alt={stageMetaByKey.getStarted.eventPhoto.alt} className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div aria-hidden="true" className="absolute inset-0 bg-stage-1/25" />
         </div>
       </section>
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
