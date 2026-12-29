@@ -158,7 +158,7 @@ function SaveStatus({ status, error }) {
 
 export default function Worksheet() {
   const { docId } = useParams();
-  const { state } = useLocation();
+  const { state, hash } = useLocation();
   const [params] = useSearchParams();
   const studentId = params.get("student");
   const doc = documentById[docId];
@@ -294,10 +294,20 @@ export default function Worksheet() {
   }
   const loading = status === "loading";
   useEffect(() => {
-    if (!sheet || sheet.course || !page || loading || moved.current) return;
+    if (!sheet || sheet.course || loading || moved.current) return;
+    // Explicit entry points take priority over the last saved page.
+    if (hash === "#overview") return;
+    if (hash === "#answers") {
+      document.querySelector("#legacy-0 .ws-field")?.scrollIntoView({
+        block: "center",
+        behavior: "instant",
+      });
+      return;
+    }
+    if (!page) return;
     const node = document.getElementById("legacy-" + page);
     if (node) node.scrollIntoView({ block: "start" });
-  }, [sheet, page, loading]);
+  }, [sheet, page, loading, hash]);
   if (!doc || !sheet) {
     return (
       <section className="mx-auto max-w-3xl px-5 py-20 text-center md:px-8">
@@ -337,6 +347,7 @@ export default function Worksheet() {
       label: fillable ? "Workbook" : "Student Book",
     };
   }
+  if (state?.fromGetStarted) back = { to: "/get-started", label: "Get Started" };
   if (student) {
     back = { to: "/admin/progress", label: "Progress" };
   } else if (state?.fromDirectory) {
