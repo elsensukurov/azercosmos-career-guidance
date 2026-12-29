@@ -41,7 +41,7 @@ export function StageProgress({ progress, stage, materials, photo }) {
     >
       <div className="rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[356px] lg:p-[34px]">
         <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
-          Your progress
+          My Progress
         </h2>
         <p className="mb-2 mt-7 text-[clamp(64px,6vw,86.4px)] font-bold leading-none tracking-[-.055em]">
           {progress ? (
@@ -87,7 +87,7 @@ export default function StageSummary({
     <section className="stage-content py-16 lg:pt-[115px] lg:pb-[59px]">
       {children ?? <StageProgress {...{ progress, stage, materials, photo }} />}
       <h2 id="books" className={heading + " mt-16 scroll-mt-28 lg:mt-[115px]"}>
-        Worksheets for this stage
+        Resources
       </h2>
       <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:mt-[46px] lg:grid-cols-3">
         {rows.map(({ id, title, to, label, pct, icon: Icon }) => (
