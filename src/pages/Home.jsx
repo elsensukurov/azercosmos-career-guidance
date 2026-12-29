@@ -1,6 +1,6 @@
 import { touchFeedback } from "../interactions/touchFeedback";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, MessageCircle, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Rocket } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import HomeHero from "../components/HomeHero";
 import { stageClasses } from "../config/colors";
@@ -196,9 +196,9 @@ export default function Home() {
       <section className="home-content py-10 sm:py-16 lg:pt-[145px] lg:pb-[112px]">
         <Reveal>
           <p className="home-editorial font-display font-bold text-ink">
-            <span>Read <img src="/photos/get-started-hero.jpg" alt="" loading="lazy" /> <span className="text-stage-2">the guide,</span></span>
-            <span><img src="/photos/potential-hero.jpg" alt="" loading="lazy" /> apply <span className="text-stage-4">it,</span></span>
-            <span><span className="text-stage-5">and reflect.</span> <img src="/photos/practical-hero.jpg" alt="" loading="lazy" /></span>
+            <span>Read <img src="/photos/get-started-hero.jpg" alt="" loading="lazy" /> <span className="text-stage-2">the stage,</span></span>
+            <span><img src="/photos/potential-hero.jpg" alt="" loading="lazy" /> fill <span className="text-stage-4">it in,</span></span>
+            <span><span className="text-stage-5">reflect</span> <img src="/photos/practical-hero.jpg" alt="" loading="lazy" /> .</span>
           </p>
         </Reveal>
       </section>
@@ -206,14 +206,22 @@ export default function Home() {
       {/* ── Section 5: Stuck? Just Ask. (Career Helper Banner) ─────────── */}
       <section className="home-content pb-3 lg:pb-0">
         <Reveal
-          className="grid items-center gap-4 overflow-hidden rounded-[22px] p-4 text-white shadow-lg sm:gap-6 sm:p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:p-8 lg:min-h-[344px] lg:rounded-[32px] lg:p-12"
+          className="relative isolate grid items-center gap-4 overflow-hidden rounded-[22px] p-4 text-white shadow-lg sm:gap-6 sm:p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:p-8 lg:min-h-[344px] lg:rounded-[32px] lg:p-12"
           style={{
             background: "radial-gradient(ellipse at 93% 5%, #0577ac 0%, #03375e 34%, #022d51 58%)",
           }}
         >
+          <svg aria-hidden="true" viewBox="0 0 460 460" className="pointer-events-none absolute -right-36 -bottom-52 -z-10 size-[480px] text-white/20" fill="none" stroke="currentColor">
+            <circle cx="230" cy="230" r="222"/>
+            {[55,112,166,204].map(r=><g key={r}>
+              <ellipse cx="230" cy="230" rx={r} ry="222"/>
+              <ellipse cx="230" cy="230" rx="222" ry={r}/>
+            </g>)}
+            <ellipse cx="230" cy="230" rx="275" ry="80" transform="rotate(-25 230 230)" strokeDasharray="2 7"/>
+          </svg>
           <div>
             <h2 className="font-display text-2xl font-bold leading-none tracking-tight sm:text-3xl lg:text-[54px]">
-              Career questions?
+              Stuck? Just ask.
             </h2>
             <button
               type="button"
@@ -222,21 +230,21 @@ export default function Home() {
             >
               Ask a question
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white">
-                <MessageCircle size={16} aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
               </span>
             </button>
           </div>
 
           <div className="space-y-3">
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
-              Which careers combine space science and drawing?
+              Which jobs fit someone who likes space and drawing?
             </div>
             <div className="max-w-lg rounded-2xl rounded-bl-sm border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/95">
-              Consider <strong>satellite image analysis</strong>,{" "}
-              <strong>mission graphics design</strong> or <strong>3D visualisation</strong> for space agencies.
+              Great mix! You could look at <strong>satellite image analyst</strong>,{" "}
+              <strong>mission graphics designer</strong> or <strong>3D visualisation</strong> for space agencies.
             </div>
             <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-[#287cda] px-4 py-3 text-sm text-white shadow">
-              Which subjects are important for becoming an engineer?
+              Mühəndis olmaq üçün hansı fənlər vacibdir?
             </div>
           </div>
         </Reveal>
