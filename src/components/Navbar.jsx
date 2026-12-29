@@ -5,9 +5,15 @@ import { useAuth } from "../auth/AuthContext";
 import { site, nav as stages } from "../config/site";
 import { stageClasses } from "../config/colors";
 
-const nav = stages.map(item =>
-  item.to === "/documents" ? { ...item, label: "My Mentorship" } : item
-);
+const menuLabels = {
+  "/training": "My Apprenticeship",
+  "/documents": "My Mentorship",
+  "/conclusion": "My Transition",
+};
+const nav = stages.map(item => ({
+  ...item,
+  label: menuLabels[item.to] ?? item.label,
+}));
 
 // These pages are outside the numbered programme stages.
 const overviewLinks = [
