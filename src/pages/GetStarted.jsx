@@ -50,8 +50,9 @@ export default function GetStarted() {
       </section>
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
         <Reveal
+          id="roadmap"
           as="h2"
-          className="max-w-[923px] text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
+          className="scroll-mt-28 max-w-[923px] text-[clamp(27px,4.2vw,60.48px)] font-medium leading-[1.08] tracking-[-.045em] text-ink"
         >
           My Plan
         </Reveal>
@@ -74,7 +75,7 @@ export default function GetStarted() {
           Short Question
         </h2>
         <div className="min-h-[240px] md:min-h-[300px]" />
-        <div className="grid gap-3.5 md:grid-cols-[5fr_4fr]">
+        <div id="evaluation" className="grid scroll-mt-28 gap-3.5 md:grid-cols-[5fr_4fr]">
           <div className="flex flex-col justify-between rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[340px] lg:p-[34px]">
             <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
               Your progress
@@ -111,7 +112,7 @@ export default function GetStarted() {
             className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
           />
         </div>
-        <h2 className="mt-16 font-body text-[clamp(32px,3.9vw,56.16px)] font-bold leading-none tracking-[-.05em] text-ink lg:mt-[115px]">
+        <h2 id="toolkit" className="scroll-mt-28 mt-16 font-body text-[clamp(32px,3.9vw,56.16px)] font-bold leading-none tracking-[-.05em] text-ink lg:mt-[115px]">
           Worksheets for this stage
         </h2>
         <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:mt-[46px] lg:grid-cols-3">
