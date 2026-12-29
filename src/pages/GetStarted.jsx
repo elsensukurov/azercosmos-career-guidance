@@ -78,7 +78,7 @@ export default function GetStarted() {
         <div id="evaluation" className="grid scroll-mt-28 gap-3.5 md:grid-cols-[5fr_4fr]">
           <div className="flex flex-col justify-between rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[340px] lg:p-[34px]">
             <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
-              Your progress
+              My Progress
             </h2>
             <p className="my-5 text-[clamp(64px,6vw,86.4px)] font-bold leading-none tracking-[-.055em]">
               {progress ? (
