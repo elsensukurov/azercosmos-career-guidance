@@ -45,14 +45,6 @@ export default function Potential() {
           subtitle="Find what you are good at."
         />
       </div>
-      <section className="stage-content py-16 md:py-20 lg:py-[115px]">
-        <StageProgress
-          stage="potential"
-          progress={progress}
-          materials={materials}
-          photo="/photos/conclusion-hero.jpg"
-        />
-      </section>
       <section className="bg-stage-2 text-white">
         <div className="stage-content py-16 md:py-20 lg:py-[115px]">
           <Reveal
@@ -95,6 +87,14 @@ export default function Potential() {
           </span>{" "}
           - ask someone who knows you well.
         </Reveal>
+        <div className="mt-16 lg:mt-[115px]">
+          <StageProgress
+            stage="potential"
+            progress={progress}
+            materials={materials}
+            photo="/photos/conclusion-hero.jpg"
+          />
+        </div>
       </StageSummary>
       <StageNav next={nav[2]} />
     </div>
