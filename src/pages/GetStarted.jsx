@@ -110,7 +110,8 @@ export default function GetStarted() {
           {reading.map(({ id, title }) => (
             <Link
               key={id}
-              to="/potential"
+              to={`/worksheets/03-self-perception-worksheet${id === "01-intro-icons-guide" ? "#answers" : "#overview"}`}
+              state={{ fromGetStarted: true }}
               className="group overflow-hidden rounded-[26px] border border-line bg-paper motion-safe:transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
             >
               <div className="flex h-[190px] justify-center overflow-hidden bg-stage-1/10 pt-7">
@@ -127,7 +128,7 @@ export default function GetStarted() {
                 </h3>
                 <span className="mt-3.5 flex items-center gap-2.5 text-[13px] font-medium text-slate">
                   <Eye size={16} aria-hidden="true" />
-                  Read online<span className="sr-only"> in My Potential</span>
+                  {id === "01-intro-icons-guide" ? "Open answers" : "View worksheet"}
                 </span>
               </div>
             </Link>
