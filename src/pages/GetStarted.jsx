@@ -34,9 +34,9 @@ export default function GetStarted() {
   const { pct } = activityStats(documentsByPage.getStarted, progress);
   return (
     <div className="figma-stage-page bg-page-bg bg-constellations">
-      <section className="grid overflow-hidden bg-stage-1 text-white md:grid-cols-[45fr_55fr]">
+      <section className="grid overflow-hidden bg-stage-1 text-white md:grid-cols-[35fr_65fr]">
         <div className="flex min-w-0 flex-col justify-center px-8 py-16 sm:px-12 md:py-24 lg:min-h-[570px] lg:pl-[max(5vw,calc((100vw-1440px)/2))] lg:pr-8">
-          <h1 className="font-body text-[clamp(48px,5.5vw,88px)] font-bold leading-none tracking-[-.05em] text-white">
+          <h1 className="font-body text-[clamp(44px,4.5vw,76px)] font-bold leading-none tracking-[-.05em] text-white">
             Get Started
           </h1>
           <p className="mt-6 max-w-[460px] text-lg leading-relaxed text-white md:text-xl">
@@ -44,8 +44,8 @@ export default function GetStarted() {
           </p>
         </div>
         <div className="relative min-h-[280px] overflow-hidden md:min-h-full">
-          <img src={stageMetaByKey.getStarted.eventPhoto.src} alt={stageMetaByKey.getStarted.eventPhoto.alt} className="absolute inset-0 h-full w-full object-cover object-center" />
-          <div aria-hidden="true" className="absolute inset-0 bg-stage-1/25" />
+          <img src={stageMetaByKey.getStarted.eventPhoto.src} alt={stageMetaByKey.getStarted.eventPhoto.alt} className="absolute inset-0 h-full w-full object-cover object-center saturate-[.75]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-stage-1/55" />
         </div>
       </section>
       <section className="stage-content py-16 md:py-20 lg:py-[115px]">
