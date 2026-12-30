@@ -75,10 +75,15 @@ export default function CareerChat() {
   }, [open, available]);
 
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = (event) => {
+      if (event.detail?.challenge && companion) {
+        setDraft(current => current || "Help me get started with this challenge. " + companion.challenge);
+      }
+      setOpen(true);
+    };
     window.addEventListener("open-career-chat", onOpen);
     return () => window.removeEventListener("open-career-chat", onOpen);
-  }, []);
+  }, [companion]);
 
   useEffect(() => {
     const el = listRef.current;

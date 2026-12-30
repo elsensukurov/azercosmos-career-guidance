@@ -31,7 +31,7 @@ function materialRows(materials, progress) {
     ...statusFor(id, progress),
   }));
 }
-export function StageProgress({ progress, stage, materials, photo }) {
+export function StageProgress({ progress, stage, materials, photo, children }) {
   const { pct } = activityStats(documentsByPage[stage], progress);
   const rows = materialRows(materials, progress);
   return (
@@ -64,12 +64,14 @@ export function StageProgress({ progress, stage, materials, photo }) {
           </Link>
         ))}
       </div>
-      <img
-        className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
-        src={photo}
-        alt=""
-        loading="lazy"
-      />
+      {children ?? (
+        <img
+          className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
+          src={photo}
+          alt=""
+          loading="lazy"
+        />
+      )}
     </div>
   );
 }

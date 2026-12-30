@@ -83,8 +83,8 @@ export const PUT = handle(async (request) => {
   const db = await getDb();
   if (data?.action === "companion") {
     const { id } = data;
-    if (id !== null && !findCompanion(id)) throw new HttpError(400, "Unknown companion.");
-    return json(await saveCompanion(db, user.id, id ? { id } : null));
+    if (!findCompanion(id)) throw new HttpError(400, "Unknown companion.");
+    return json(await saveCompanion(db, user.id, { id }));
   }
   if (data?.action === "mark") {
     const { id, done } = data;

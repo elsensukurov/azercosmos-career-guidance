@@ -506,9 +506,12 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal((await submit({ ...quiz, answers: ["hello"] })).status, 400);
     assert.equal((await submit({ ...quiz, questions: [0,1,2,3,-1] })).status, 400);
     assert.equal(groqCalls, calls);
+    groqReply = () => chatReply('{"id":null,"reason":""}');
+    assert.equal((await submit(quiz)).status, 422);
+    assert.equal(await me(bob), null);
     groqReply = () => chatReply(JSON.stringify(match));
     assert.deepEqual((await submit(quiz)).body.companion, match);
-    assert.equal(groqCalls, calls + 1);
+    assert.equal(groqCalls, calls + 2);
     assert.match(lastGroqBody.messages[1].content, /Rəsm çəkmək/);
     assert.doesNotMatch(JSON.stringify(lastGroqBody), /bob@example\.com/);
     assert.deepEqual(await me(bob), match);
@@ -519,13 +522,23 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.doesNotMatch(JSON.stringify(lastGroqBody), /Rəsm çəkmək/);
     assert.equal((await choose("unknown")).status, 400);
     assert.deepEqual(await me(bob), match);
-    await choose("panda");
-    assert.deepEqual(await me(bob), {id:"panda"});
-    groqReply = () => chatReply('{"id":null,"reason":""}');
-    assert.equal((await submit(quiz)).status, 422);
-    assert.deepEqual(await me(bob), {id:"panda"});
-    await choose(null);
-    assert.equal(await me(bob), null);
+    assert.equal((await choose("panda")).status, 409);
+    assert.equal((await choose(null)).status, 400);
+    const before = groqCalls;
+    assert.equal((await submit(quiz)).status, 409);
+    assert.equal(groqCalls, before);
+    assert.deepEqual(await me(bob), match);
+  });
+
+  test("only the first concurrent companion choice is saved", async () => {
+    const profile = await import("../api/profile.js");
+    const choose = (id) => call(profile.PUT, "PUT", "/api/profile", admin, { action: "companion", id });
+    const responses = await Promise.all([choose("panda"), choose("owl")]);
+    assert.deepEqual(responses.map(r => r.status).sort(), [200, 409]);
+    const saved = responses.find(r => r.status === 200).body.companion;
+    const me = await call(api.me.GET, "GET", "/api/auth/me", admin);
+    assert.deepEqual(me.body.user.companion, saved);
+    assert.equal((await choose(saved.id)).status, 409);
   });
 
   test("chat: GET says whether it's available; signed-out requests get 401", async () => {

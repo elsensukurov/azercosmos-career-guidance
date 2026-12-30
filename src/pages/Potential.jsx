@@ -1,3 +1,4 @@
+import { PotentialCompanion } from "../components/SpaceCompanion";
 import StageSummary, { StageProgress } from "../components/StageSummary";
 import { Navigate, useSearchParams } from "react-router-dom";
 import StageLock from "../components/StageLock";
@@ -94,8 +95,9 @@ export default function Potential() {
             stage="potential"
             progress={progress}
             materials={materials}
-            photo="/photos/conclusion-hero.jpg"
-          />
+          >
+            <PotentialCompanion />
+          </StageProgress>
         </div>
       </StageSummary>
       <StageNav next={nav[2]} />

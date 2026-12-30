@@ -79,11 +79,20 @@ export async function matchCompanion(quiz) {
   return value;
 }
 
+export function alreadyChosen() {
+  return new HttpError(409, "You already have a companion.", {
+    code: "companion_locked",
+  });
+}
+
 export async function saveCompanion(db, userId, companion) {
-  await db.query(
+  // A second tab may have finished while the first was waiting for AI.
+  const { rowCount } = await db.query(
     `INSERT INTO app_profiles(user_id, companion) VALUES ($1, $2)
-     ON CONFLICT(user_id) DO UPDATE SET companion=excluded.companion`,
+     ON CONFLICT(user_id) DO UPDATE SET companion=excluded.companion
+     WHERE app_profiles.companion IS NULL`,
     [userId, companion],
   );
+  if (!rowCount) throw alreadyChosen();
   return { companion };
 }

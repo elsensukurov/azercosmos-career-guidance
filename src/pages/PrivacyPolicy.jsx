@@ -240,9 +240,9 @@ export default function PrivacyPolicy() {
                   you finish or discard it. When you request a match, the five
                   questions and answers go to Groq without your account name or email.
                   The site saves the companion and its short explanation, but does
-                  not store your quiz answers on the server. You can choose a
-                  companion without AI or remove your result in My Profile. The
-                  quiz does not affect grades.
+                  not store your quiz answers on the server. You can also select a
+                  companion without AI. Your first saved choice stays with your
+                  account and cannot be changed. The quiz does not affect grades.
                 </p>
                 <p className="mt-3 leading-relaxed text-slate">
                   The career helper (the chat button at the bottom of each page)

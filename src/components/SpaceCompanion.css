@@ -445,3 +445,139 @@
     display: none;
   }
 }
+
+.crew-confirm {
+  position: sticky;
+  bottom: 0;
+  padding: 18px 24px;
+  background: inherit;
+  border-top: 1px solid var(--theme-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.crew-confirm p {
+  color: var(--theme-ink);
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.crew-confirm div div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--theme-ink-2);
+  font-size: 13px;
+}
+.crew-confirm svg {
+  flex-shrink: 0;
+}
+.crew-confirm .crew-btn {
+  background: #2a5aa8;
+  color: white;
+  flex-shrink: 0;
+}
+.crew-confirm .crew-btn:enabled:hover {
+  background: #173e7f;
+}
+.crew-grid button {
+  scroll-margin: 145px 0;
+}
+@media (max-width: 680px) {
+  .crew-confirm {
+    display: grid;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+  .crew-gallery header {
+    padding: 18px;
+  }
+  .crew-grid button {
+    scroll-margin: 135px 0 195px;
+  }
+}
+@media (max-height: 550px) {
+  .crew-gallery header,
+  .crew-confirm {
+    position: relative;
+  }
+}
+
+.potential-companion {
+  margin: 0;
+  border-radius: 30px;
+  container-type: inline-size;
+  display: grid;
+  background:
+    radial-gradient(ellipse at 84% 52%, #256cb5, transparent 56%),
+    linear-gradient(120deg, #031e40 4%, #0b417c 60%, #173b8a);
+}
+.potential-crew-layout {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  align-items: center;
+  position: relative;
+}
+.potential-crew-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 5cqw, 40px) 0 clamp(24px, 5cqw, 40px)
+    clamp(24px, 5cqw, 40px);
+}
+.potential-crew-copy .crew-label {
+  font-size: clamp(10px, 1.8cqw, 12px);
+}
+.potential-crew-copy h2 {
+  font-size: clamp(28px, 6.2cqw, 46px);
+  margin: 15px 0;
+}
+.potential-crew-copy h3 {
+  font: 600 17px/1.35 var(--font-display);
+  color: #ffda86;
+}
+.potential-crew-copy p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  font-size: clamp(14px, 2.4cqw, 16px);
+  color: #e5f2ff;
+}
+.potential-crew-copy .crew-btn {
+  width: fit-content;
+  margin-top: 24px;
+  padding: 12px 20px;
+}
+.potential-companion .crew-sky {
+  overflow: visible;
+  mask-image: none;
+  pointer-events: none;
+}
+.potential-companion .crew-orbit {
+  width: 123%;
+  left: -4%;
+}
+@container (max-width:505px) {
+  .potential-crew-layout {
+    grid-template-columns: 100%;
+    text-align: center;
+  }
+  .potential-companion .crew-sky {
+    grid-row: 1;
+    padding: 8px 0 0;
+  }
+  .potential-companion .crew-orbit {
+    width: 260px;
+    left: 0;
+  }
+  .potential-crew-copy {
+    padding: 8px 22px 26px;
+  }
+  .potential-crew-copy .crew-label {
+    justify-content: center;
+  }
+  .potential-crew-copy h2 {
+    margin: 10px 0;
+  }
+  .potential-crew-copy .crew-btn {
+    margin: 18px auto 0;
+  }
+}
