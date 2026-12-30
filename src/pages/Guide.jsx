@@ -371,7 +371,7 @@ export default function Guide() {
   }, [user.dev]);
   return (
     <div className="guide bg-page-bg bg-constellations">
-      <section className="bg-space-hero text-white">
+      <section className="bg-[#7145c2] text-white">
         <div className="guide-width intro">
           <div>
             <h1>
@@ -486,7 +486,7 @@ export default function Guide() {
             loading="lazy"
           />
           <div>
-            <span className="font-body text-2xl font-bold text-stage-3">Example</span>
+            <span className="font-marker text-2xl text-stage-3">Example</span>
             <h2>Jamil explores a career in IT</h2>
             <p className="text-blue-100">
               Jamil keeps his questionnaires, notes from guidance meetings and
