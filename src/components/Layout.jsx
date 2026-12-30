@@ -54,7 +54,7 @@ export default function Layout() {
         </RouteLoadBoundary>
       </main>
       <Footer />
-      <CareerChat />
+      <CareerChat key={user.companion?.id || "default"} />
     </div>
   );
 }

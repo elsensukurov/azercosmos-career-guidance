@@ -1,3 +1,5 @@
+import CompanionAvatar from "./CompanionAvatar";
+import { findCompanion } from "../../shared/companions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, RotateCcw, ArrowUpRight, X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
@@ -41,8 +43,9 @@ function save(key, messages) {
 
 export default function CareerChat() {
   const { user } = useAuth();
+  const companion = findCompanion(user?.companion?.id);
   const firstName = (user?.name || user?.email?.split("@")[0] || "").split(" ")[0];
-  const storageKey = `career-helper-chat:${user?.id ?? "guest"}`;
+  const storageKey = `career-helper-chat:${user?.id ?? "guest"}` + (companion ? ":" + companion.id : "");
   const [available, setAvailable] = useState(null);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState(() => load(storageKey));
@@ -133,8 +136,9 @@ export default function CareerChat() {
           aria-label="Open the career helper"
           aria-haspopup="dialog"
         >
+          {companion ? <CompanionAvatar item={companion} className="w-full ring-4 ring-[#7145c2]" /> : <>
           <img src="/images/zafer.png" alt="" className="helper-body" />
-          <img src="/images/zafer.png" alt="" className="helper-hand" />
+          <img src="/images/zafer.png" alt="" className="helper-hand" /></>}
           <span aria-hidden="true">?</span>
         </button>
       )}
@@ -147,9 +151,11 @@ export default function CareerChat() {
           className="fixed right-4 bottom-4 z-50 flex h-[calc(100dvh-2rem)] w-[min(460px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-2xl print:hidden"
         >
           <div className="flex items-start justify-between gap-3 bg-stage-1 px-[22px] py-[22px] text-white">
-            <div>
-              <img src="/images/zafer.png" alt="" className="float-left mr-3 size-[42px] rounded-full bg-white p-1"/><p className="font-display text-base font-bold">Career helper</p>
-              <p className="text-xs text-white/70">Answers in any language</p>
+            <div className="flex items-center gap-3">
+              {companion ? <CompanionAvatar item={companion} className="size-[42px] shrink-0" /> :
+                <img src="/images/zafer.png" alt="" className="size-[42px] shrink-0 rounded-full bg-white p-1"/>}
+              <div><p className="font-display text-base font-bold">{companion?.name || "Career helper"}</p>
+              <p className="text-xs text-white/70">{companion?.skill || "Answers in any language"}</p></div>
             </div>
             <div className="flex items-center gap-1">
               {available && messages.length > 0 && (
@@ -183,10 +189,10 @@ export default function CareerChat() {
                   Hi{firstName ? ` ${firstName}` : ""}.
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-slate">
-                  Ask about careers, education or a worksheet. Avoid sharing personal details.
+                  {companion ? companion.tip : "Ask about careers, education or a worksheet."} Avoid sharing personal details.
                 </p>
                 <div className="mt-10 flex flex-col items-start gap-2">
-                  {SUGGESTIONS.map((s) => (
+                  {(companion ? ["Help me with my first challenge.", ...SUGGESTIONS] : SUGGESTIONS).map((s) => (
                     <button
                       key={s}
                       type="button"

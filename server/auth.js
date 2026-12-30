@@ -22,7 +22,7 @@ export async function getSession(request) {
   const claims = await verifySession(getSessionToken(request));
   if (!claims) return null;
   const db = await getDb();
-  const { rows } = await db.query("SELECT * FROM app_users WHERE id = $1", [claims.sub]);
+  const { rows } = await db.query(`SELECT u.*, p.companion FROM app_users u LEFT JOIN app_profiles p ON p.user_id=u.id WHERE u.id = $1`, [claims.sub]);
   const user = rows[0];
   if (!user || !user.active || user.session_version !== claims.sv) return null;
   return { user, claims };

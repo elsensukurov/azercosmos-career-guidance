@@ -80,5 +80,10 @@ export function AuthProvider({ children }) {
     );
   }
 
-  return <AuthContext.Provider value={{ user: state.user, logout, reload: load }}>{children}</AuthContext.Provider>;
+  function setCompanion(companion) {
+    setState(current => current.user?.id === state.user.id
+      ? { ...current, user: { ...current.user, companion } }
+      : current);
+  }
+  return <AuthContext.Provider value={{ user: state.user, logout, reload: load, setCompanion }}>{children}</AuthContext.Provider>;
 }

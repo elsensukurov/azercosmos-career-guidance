@@ -236,8 +236,17 @@ export default function PrivacyPolicy() {
                   together with the account.
                 </p>
                 <p className="mt-3 leading-relaxed text-slate">
+                  The optional companion quiz keeps a draft in this browser tab until
+                  you finish or discard it. When you request a match, the five
+                  questions and answers go to Groq without your account name or email.
+                  The site saves the companion and its short explanation, but does
+                  not store your quiz answers on the server. You can choose a
+                  companion without AI or remove your result in My Profile. The
+                  quiz does not affect grades.
+                </p>
+                <p className="mt-3 leading-relaxed text-slate">
                   The career helper (the chat button at the bottom of each page)
-                  sends the messages of your current conversation to Groq, Inc.
+                  sends your recent messages and selected companion’s skill and activity to Groq, Inc.
                   to write the answers. The conversation is kept only in your
                   browser tab and is not saved on this site. We only record when
                   a question was asked, to limit how many can be asked per hour.
@@ -248,8 +257,7 @@ export default function PrivacyPolicy() {
                 <h2>{headings[5]}</h2>
                 <p className="mt-3 leading-relaxed text-slate">
                   This site is designed for use by students, who may be under
-                  18. Accounts hold only an email address and, optionally, a
-                  name. They do not include home addresses or school records.
+                  18. Accounts include an email address and optional profile details. They do not include home addresses or school records.
                   Worksheet answers can contain personal reflections. They are
                   visible only to the student and to the administrators of{" "}
                   {site.organization}. If you are a parent or guardian and have

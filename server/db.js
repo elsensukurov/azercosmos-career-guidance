@@ -69,6 +69,7 @@ const SCHEMA = `
     photo TEXT NOT NULL DEFAULT '',
     completed TEXT[] NOT NULL DEFAULT '{}'
   );
+  ALTER TABLE app_profiles ADD COLUMN IF NOT EXISTS companion JSONB;
   CREATE TABLE IF NOT EXISTS app_access_events (
     id BIGSERIAL PRIMARY KEY,
     user_id BIGINT NOT NULL REFERENCES app_users(id) ON DELETE CASCADE,

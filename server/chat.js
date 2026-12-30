@@ -5,6 +5,7 @@
 // server. The model only gets the program's stages and document titles as
 // background — not the student's worksheet answers, name or email.
 
+import { findCompanion } from "../shared/companions.js";
 import { documents } from "../src/data/documents.js";
 import { groqChat } from "./groq.js";
 import { HttpError } from "./http.js";
@@ -70,9 +71,13 @@ export function cleanReply(content) {
   return clip(text, MAX_REPLY_CHARS);
 }
 
-export async function generateReply(messages) {
+export async function generateReply(messages, companionId) {
+  const companion = findCompanion(companionId);
+  const prompt = companion
+    ? SYSTEM_PROMPT + `\nYou are the student's ${companion.name} companion. When useful, help them practise ${companion.skill} with a small step. ${companion.tip} Your starter activity is: ${companion.challenge} This is a skill they can develop, never a label or a limit on their career choices.`
+    : SYSTEM_PROMPT;
   const result = await groqChat({
-    messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+    messages: [{ role: "system", content: prompt }, ...messages],
     maxTokens: 900,
     temperature: 0.5,
     json: false,

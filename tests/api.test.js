@@ -494,6 +494,40 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
       { status: 200, headers: { "content-type": "application/json" } },
     );
 
+  test("companion match uses five answers, saves only the result and personalises chat", async () => {
+    const profile = await import("../api/profile.js");
+    const quiz = { action: "match-companion", questions: [0,1,2,3,4],
+      answers: ["Rəsm çəkmək", "A puzzle", "I sketch", "Design", "Creating art"] };
+    const match = { id: "fox", reason: "Rəsm çəkmək yeni fikirləri sınamağa kömək edir." };
+    const submit = (body) => call(api.chat.POST, "POST", "/api/chat", bob, body);
+    const me = async (cookie) => (await call(api.me.GET, "GET", "/api/auth/me", cookie)).body.user.companion;
+    const choose = (id) => call(profile.PUT, "PUT", "/api/profile", bob, { action: "companion", id });
+    const calls = groqCalls;
+    assert.equal((await submit({ ...quiz, answers: ["hello"] })).status, 400);
+    assert.equal((await submit({ ...quiz, questions: [0,1,2,3,-1] })).status, 400);
+    assert.equal(groqCalls, calls);
+    groqReply = () => chatReply(JSON.stringify(match));
+    assert.deepEqual((await submit(quiz)).body.companion, match);
+    assert.equal(groqCalls, calls + 1);
+    assert.match(lastGroqBody.messages[1].content, /Rəsm çəkmək/);
+    assert.doesNotMatch(JSON.stringify(lastGroqBody), /bob@example\.com/);
+    assert.deepEqual(await me(bob), match);
+    assert.equal(await me(admin), null);
+    groqReply = () => chatReply("Try making a sketch.");
+    await submit({ messages: [{ role: "user", content: "Help me." }] });
+    assert.match(lastGroqBody.messages[0].content, /Fox companion/);
+    assert.doesNotMatch(JSON.stringify(lastGroqBody), /Rəsm çəkmək/);
+    assert.equal((await choose("unknown")).status, 400);
+    assert.deepEqual(await me(bob), match);
+    await choose("panda");
+    assert.deepEqual(await me(bob), {id:"panda"});
+    groqReply = () => chatReply('{"id":null,"reason":""}');
+    assert.equal((await submit(quiz)).status, 422);
+    assert.deepEqual(await me(bob), {id:"panda"});
+    await choose(null);
+    assert.equal(await me(bob), null);
+  });
+
   test("chat: GET says whether it's available; signed-out requests get 401", async () => {
     const g = await call(api.chat.GET, "GET", "/api/chat", bob);
     assert.deepEqual(g.body, { available: true });

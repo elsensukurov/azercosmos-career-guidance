@@ -1,3 +1,5 @@
+import { findCompanion } from "../shared/companions.js";
+import { saveCompanion } from "../server/companion.js";
 import { requireStage } from "../server/progression.js";
 import { requireUser, requireAdmin } from "../server/auth.js";
 import { getDb } from "../server/db.js";
@@ -79,6 +81,11 @@ export const PUT = handle(async (request) => {
   const { user } = await requireUser(request);
   const data = await readJson(request);
   const db = await getDb();
+  if (data?.action === "companion") {
+    const { id } = data;
+    if (id !== null && !findCompanion(id)) throw new HttpError(400, "Unknown companion.");
+    return json(await saveCompanion(db, user.id, id ? { id } : null));
+  }
   if (data?.action === "mark") {
     const { id, done } = data;
     if (
