@@ -1,3 +1,4 @@
+import SpaceCompanion from "../components/SpaceCompanion";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -509,6 +510,7 @@ function Record({ student }) {
         <h1 className="record-title">
           {student ? "Student record" : "My Profile"}
         </h1>
+        {!student && <SpaceCompanion />}
         <div className="record-columns">
           <aside className="min-w-0 space-y-6">
             <Identity profile={profile} admin={student} />

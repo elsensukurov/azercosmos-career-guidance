@@ -1,9 +1,12 @@
+import { assignCompanion } from "../server/companion.js";
 import { requireStage } from "../server/progression.js";
 import { requireUser, requireAdmin } from "../server/auth.js";
 import { getDb } from "../server/db.js";
 import { handle, HttpError, json, readJson } from "../server/http.js";
 import catalogue from "../shared/catalogue.js";
 import { documentById } from "../src/data/documents.js";
+
+export const config = { maxDuration: 60 };
 
 async function target(db, id) {
   if (!Number.isSafeInteger(Number(id)) || Number(id) < 1)
@@ -79,6 +82,12 @@ export const PUT = handle(async (request) => {
   const { user } = await requireUser(request);
   const data = await readJson(request);
   const db = await getDb();
+  if (data?.action === "match-companion") {
+    return json(await assignCompanion(db, user, data));
+  }
+  if (data?.action === "companion") {
+    throw new HttpError(400, "Complete the five questions to meet your companion.");
+  }
   if (data?.action === "mark") {
     const { id, done } = data;
     if (

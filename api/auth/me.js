@@ -15,5 +15,5 @@ export const GET = handle(async (request) => {
   if (age > REFRESH_AFTER_SECONDS) {
     headers["Set-Cookie"] = sessionCookie(await signSession(session.user), request);
   }
-  return json({ user: publicUser(session.user) }, 200, headers);
+  return json({ user: { ...publicUser(session.user), companion: session.user.companion } }, 200, headers);
 });

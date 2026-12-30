@@ -1,3 +1,5 @@
+import { findCompanion } from "../../shared/companions";
+import { PotentialCompanion } from "../components/SpaceCompanion";
 import StageSummary, { StageProgress } from "../components/StageSummary";
 import { Navigate, useSearchParams } from "react-router-dom";
 import StageLock from "../components/StageLock";
@@ -21,6 +23,7 @@ const heading =
 export default function Potential() {
   const progress = useProgress();
   const { user } = useAuth();
+  const match = findCompanion(user.companion?.id);
   const [params] = useSearchParams();
   const book = params.get("book");
   if (book === "student" || book === "workbook")
@@ -94,8 +97,9 @@ export default function Potential() {
             stage="potential"
             progress={progress}
             materials={materials}
-            photo="/photos/conclusion-hero.jpg"
-          />
+          >
+            {match && <PotentialCompanion match={match} />}
+          </StageProgress>
         </div>
       </StageSummary>
       <StageNav next={nav[2]} />
