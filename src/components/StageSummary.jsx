@@ -37,7 +37,10 @@ export function StageProgress({ progress, stage, materials, photo, children }) {
   return (
     <div
       id="evaluation"
-      className="grid scroll-mt-[var(--header-height)] gap-3.5 md:grid-cols-[5fr_4fr]"
+      className={
+        "grid scroll-mt-[var(--header-height)] gap-3.5" +
+        (children || photo ? " md:grid-cols-[5fr_4fr]" : "")
+      }
     >
       <div className="rounded-[30px] border border-line bg-paper p-6 text-ink lg:min-h-[356px] lg:p-[34px]">
         <h2 className="font-body text-[23px] font-bold leading-[1.1] tracking-tight">
@@ -64,14 +67,15 @@ export function StageProgress({ progress, stage, materials, photo, children }) {
           </Link>
         ))}
       </div>
-      {children ?? (
-        <img
-          className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
-          src={photo}
-          alt=""
-          loading="lazy"
-        />
-      )}
+      {children ??
+        (photo && (
+          <img
+            className="h-full w-full rounded-[30px] object-cover md:h-0 md:min-h-full"
+            src={photo}
+            alt=""
+            loading="lazy"
+          />
+        ))}
     </div>
   );
 }

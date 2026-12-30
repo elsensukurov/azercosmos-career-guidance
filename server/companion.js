@@ -5,7 +5,7 @@ import {
   answerLimit,
 } from "../shared/companions.js";
 import { HttpError } from "./http.js";
-import { groqChat } from "./groq.js";
+import { groqChat, GroqError } from "./groq.js";
 
 export function validateQuiz({ questions, answers }) {
   if (
@@ -63,7 +63,7 @@ export function parseMatch(text) {
   return { id, reason: reason.trim() };
 }
 
-export async function matchCompanion(quiz) {
+async function matchCompanion(quiz) {
   const { value } = await groqChat({
     messages: [
       { role: "system", content: instructions },
@@ -74,18 +74,48 @@ export async function matchCompanion(quiz) {
   if (!value)
     throw new HttpError(
       422,
-      "Add an example of something you enjoy or choose a companion yourself.",
+      "Add a specific example of something you enjoy, then submit your answers again.",
     );
   return value;
 }
 
-export function alreadyChosen() {
+function alreadyChosen() {
   return new HttpError(409, "You already have a companion.", {
     code: "companion_locked",
   });
 }
 
-export async function saveCompanion(db, userId, companion) {
+export async function assignCompanion(db, user, data) {
+  if (user.companion) throw alreadyChosen();
+  const quiz = validateQuiz(data);
+  const userId = user.id;
+  // Quiz retries have their own budget, separate from career chat and summaries.
+  await db.query(
+    "DELETE FROM app_companion_usage WHERE at < now() - interval '1 hour'",
+  );
+  const {
+    rows: [usage],
+  } = await db.query(
+    `SELECT count(*) FILTER (WHERE user_id = $1)::int AS mine, count(*)::int AS site
+       FROM app_companion_usage`,
+    [userId],
+  );
+  if (usage.mine >= 30 || usage.site >= 600) {
+    throw new HttpError(429, "Matching is busy. Please try again later.");
+  }
+  await db.query("INSERT INTO app_companion_usage(user_id) VALUES ($1)", [
+    userId,
+  ]);
+  let companion;
+  try {
+    companion = await matchCompanion(quiz);
+  } catch (error) {
+    if (!(error instanceof GroqError)) throw error;
+    throw new HttpError(
+      503,
+      "AI matching is unavailable. Your answers are still here. Please try again later.",
+    );
+  }
   // A second tab may have finished while the first was waiting for AI.
   const { rowCount } = await db.query(
     `INSERT INTO app_profiles(user_id, companion) VALUES ($1, $2)

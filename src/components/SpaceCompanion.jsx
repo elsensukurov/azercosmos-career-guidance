@@ -3,10 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
-  LockKeyhole,
   Loader2,
-  MessageCircle,
   Orbit,
   Sparkles,
   X,
@@ -95,78 +92,15 @@ function Sky({ match }) {
   );
 }
 
-function useCompanionPanel() {
-  const panel = useRef(null);
-  useEffect(() => {
-    // Avoid covering companion controls with the floating chat launcher.
-    const observer = new IntersectionObserver(([entry]) => {
-      entry.target.toggleAttribute("data-visible", entry.isIntersecting);
-    });
-    observer.observe(panel.current);
-    return () => observer.disconnect();
-  }, []);
-  return panel;
-}
-
-export function PotentialCompanion() {
-  const panel = useCompanionPanel();
-  const { user } = useAuth();
-  const match = findCompanion(user.companion?.id);
+export function PotentialCompanion({ match }) {
   return (
-    <aside
-      ref={panel}
+    <div
       className="crew-panel potential-companion"
-      aria-labelledby="companion-heading"
+      role="img"
+      aria-label={match.name + ", your space companion"}
     >
-      <div className="potential-crew-layout">
-        <div className="potential-crew-copy">
-          <div className="crew-label">
-            <Sparkles size={17} /> My space companion
-          </div>
-          <h2 id="companion-heading">
-            {match ? (
-              <>
-                Hi, I am <em>{match.name}!</em>
-              </>
-            ) : (
-              <>
-                Find your <em>companion</em>
-              </>
-            )}
-          </h2>
-          {match ? (
-            <>
-              <h3>{match.skill}</h3>
-              <p>{match.challenge}</p>
-              <button
-                type="button"
-                className="crew-btn"
-                onClick={() =>
-                  window.dispatchEvent(
-                    new CustomEvent("open-career-chat", {
-                      detail: { challenge: true },
-                    }),
-                  )
-                }
-              >
-                <MessageCircle size={18} /> Ask {match.name}
-              </button>
-            </>
-          ) : (
-            <>
-              <p>
-                Answer five questions in My Profile to meet your companion and
-                try a challenge based on your interests.
-              </p>
-              <Link className="crew-btn" to="/profile">
-                Go to My Profile <ArrowRight size={17} />
-              </Link>
-            </>
-          )}
-        </div>
-        <Sky match={match} />
-      </div>
-    </aside>
+      <Sky match={match} />
+    </div>
   );
 }
 
@@ -178,10 +112,8 @@ export default function SpaceCompanion() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [revealed, setRevealed] = useState(false);
-  const [selected, select] = useState(null);
-  const gallery = useRef(null);
   const title = useRef(null);
-  const panel = useCompanionPanel();
+  const panel = useRef(null);
   const step = draft?.step;
   const last = step === topics.length - 1;
 
@@ -216,26 +148,20 @@ export default function SpaceCompanion() {
     });
   }
 
-  async function save(id) {
+  async function submitAnswers() {
     if (busy || match) return;
-    const auto = id === undefined;
     setBusy(true);
     setError("");
     try {
-      const result = await request(auto ? "/api/chat" : "/api/profile", {
-        method: auto ? "POST" : "PUT",
+      const result = await request("/api/profile", {
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          auto
-            ? {
-                action: "match-companion",
-                questions: draft.questions,
-                answers: draft.answers,
-              }
-            : { action: "companion", id },
-        ),
+        body: JSON.stringify({
+          action: "match-companion",
+          questions: draft.questions,
+          answers: draft.answers,
+        }),
       });
-      gallery.current?.close();
       try {
         sessionStorage.removeItem(key);
       } catch {
@@ -246,16 +172,11 @@ export default function SpaceCompanion() {
       setRevealed(true);
     } catch (err) {
       if (err.code === "companion_locked") {
-        gallery.current?.close();
         setDraft(null);
         await reload();
         return;
       }
-      setError(
-        auto && err.code === "unavailable"
-          ? "AI matching is unavailable. Try again later or choose a companion yourself."
-          : err.message,
-      );
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -264,24 +185,9 @@ export default function SpaceCompanion() {
   function next(event) {
     event.preventDefault();
     if (busy || !draft.answers[step].trim()) return;
-    if (last) save();
+    if (last) submitAnswers();
     else setDraft({ ...draft, step: step + 1 });
   }
-
-  const browse = (
-    <button
-      type="button"
-      disabled={busy}
-      className="crew-link"
-      onClick={() => {
-        setError("");
-        select(null);
-        gallery.current.showModal();
-      }}
-    >
-      Choose from all 20
-    </button>
-  );
 
   return (
     <section
@@ -338,12 +244,12 @@ export default function SpaceCompanion() {
             <p id="crew-note">
               Leave out personal details.{" "}
               {last
-                ? "Match and save sends your five answers to Groq AI. Your companion will be saved permanently. You cannot retake the quiz or change your companion."
+                ? "When you finish, Groq AI will use your five answers to assign your companion automatically. This match is permanent."
                 : "There are no right or wrong answers."}
             </p>
             {error && (
               <div role="alert" className="crew-error">
-                {error} {browse}
+                {error}
               </div>
             )}
             <div className="crew-actions">
@@ -371,7 +277,7 @@ export default function SpaceCompanion() {
                 ) : last ? (
                   <>
                     <Sparkles size={18} />
-                    Match and save
+                    Finish quiz
                   </>
                 ) : (
                   <>
@@ -419,110 +325,19 @@ export default function SpaceCompanion() {
               </p>
             )}
             <div className="crew-actions">
-              {match && (
-                <button
-                  className="crew-btn"
-                  onClick={() =>
-                    window.dispatchEvent(new Event("open-career-chat"))
-                  }
-                >
-                  <MessageCircle size={18} />
-                  Chat with {match.name}
-                </button>
-              )}
               {match ? (
-                <Link to="/potential#evaluation" className="crew-link">
+                <Link to="/potential#evaluation" className="crew-btn">
                   My Potential <ArrowRight size={17} />
                 </Link>
               ) : (
-                <>
-                  <button className="crew-btn" onClick={start}>
-                    Start quiz <ArrowRight size={18} />
-                  </button>
-                  {browse}
-                </>
+                <button className="crew-btn" onClick={start}>
+                  Start quiz <ArrowRight size={18} />
+                </button>
               )}
             </div>
           </div>
           <Sky match={match} />
         </div>
-      )}
-      {!match && (
-        <dialog
-          ref={gallery}
-          className="crew-gallery"
-          aria-labelledby="crew-gallery-title"
-          onCancel={(e) => {
-            if (busy) e.preventDefault();
-          }}
-          onClose={() => setError("")}
-        >
-          <header>
-            <h2 id="crew-gallery-title">Choose your companion</h2>
-            <button
-              type="button"
-              className="crew-close"
-              aria-label="Close"
-              disabled={busy}
-              onClick={() => gallery.current.close()}
-            >
-              <X size={20} />
-            </button>
-            <p>
-              Select a companion to preview their skill. You can confirm your
-              choice below.
-            </p>
-            {error && (
-              <div className="crew-error" role="alert">
-                {error}
-              </div>
-            )}
-          </header>
-          <div className="crew-grid">
-            {companions.map((item) => (
-              <button
-                key={item.id}
-                disabled={busy}
-                aria-pressed={selected === item}
-                onClick={() => {
-                  select(item);
-                  setError("");
-                }}
-              >
-                {selected === item && (
-                  <Check size={18} className="absolute top-2 right-2" />
-                )}
-                <CompanionAvatar item={item} className="w-16 mx-auto mb-2" />
-                <strong>{item.name}</strong>
-                {item.skill}
-              </button>
-            ))}
-          </div>
-          <div className="crew-confirm">
-            <div aria-live="polite">
-              {selected && (
-                <p>
-                  <strong>{selected.name}</strong> · {selected.tip}
-                </p>
-              )}
-              <div>
-                <LockKeyhole size={14} /> Once confirmed, your choice cannot be
-                changed.
-              </div>
-            </div>
-            <button
-              className="crew-btn"
-              disabled={!selected || busy}
-              onClick={() => save(selected.id)}
-            >
-              {busy
-                ? "Saving…"
-                : selected
-                  ? "Confirm " + selected.name
-                  : "Confirm choice"}
-            </button>
-          </div>
-        </dialog>
       )}
     </section>
   );

@@ -31,7 +31,7 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     const raw = new pg.Client({ connectionString: DB_URL });
     await raw.connect();
     await raw.query(
-      "DROP TABLE IF EXISTS app_reviews, app_classes, app_learning, app_programme, app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
+      "DROP TABLE IF EXISTS app_reviews, app_classes, app_learning, app_programme, app_companion_usage, app_profiles, app_access_events, app_certificates, app_career_plans, app_ai_chat_usage, app_ai_usage, app_ai_summaries, app_worksheet_answers, app_login_failures, app_users CASCADE",
     );
     await raw.end();
 
@@ -494,15 +494,17 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
       { status: 200, headers: { "content-type": "application/json" } },
     );
 
-  test("companion match uses five answers, saves only the result and personalises chat", async () => {
+  test("only AI assigns a companion from five answers and chat remains independent", async () => {
     const profile = await import("../api/profile.js");
     const quiz = { action: "match-companion", questions: [0,1,2,3,4],
       answers: ["Rəsm çəkmək", "A puzzle", "I sketch", "Design", "Creating art"] };
     const match = { id: "fox", reason: "Rəsm çəkmək yeni fikirləri sınamağa kömək edir." };
-    const submit = (body) => call(api.chat.POST, "POST", "/api/chat", bob, body);
+    const submit = (body) => call(profile.PUT, "PUT", "/api/profile", bob, body);
     const me = async (cookie) => (await call(api.me.GET, "GET", "/api/auth/me", cookie)).body.user.companion;
     const choose = (id) => call(profile.PUT, "PUT", "/api/profile", bob, { action: "companion", id });
     const calls = groqCalls;
+    assert.equal((await choose("panda")).status, 400);
+    assert.equal(await me(bob), null);
     assert.equal((await submit({ ...quiz, answers: ["hello"] })).status, 400);
     assert.equal((await submit({ ...quiz, questions: [0,1,2,3,-1] })).status, 400);
     assert.equal(groqCalls, calls);
@@ -510,19 +512,19 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.equal((await submit(quiz)).status, 422);
     assert.equal(await me(bob), null);
     groqReply = () => chatReply(JSON.stringify(match));
-    assert.deepEqual((await submit(quiz)).body.companion, match);
+    assert.deepEqual((await submit({...quiz, id:"panda"})).body.companion, match);
     assert.equal(groqCalls, calls + 2);
     assert.match(lastGroqBody.messages[1].content, /Rəsm çəkmək/);
     assert.doesNotMatch(JSON.stringify(lastGroqBody), /bob@example\.com/);
     assert.deepEqual(await me(bob), match);
     assert.equal(await me(admin), null);
     groqReply = () => chatReply("Try making a sketch.");
-    await submit({ messages: [{ role: "user", content: "Help me." }] });
-    assert.match(lastGroqBody.messages[0].content, /Fox companion/);
+    await call(api.chat.POST, "POST", "/api/chat", bob, { messages: [{ role: "user", content: "Help me." }] });
+    assert.equal(lastGroqBody.messages[0].content, (await import("../server/chat.js")).SYSTEM_PROMPT);
     assert.doesNotMatch(JSON.stringify(lastGroqBody), /Rəsm çəkmək/);
     assert.equal((await choose("unknown")).status, 400);
     assert.deepEqual(await me(bob), match);
-    assert.equal((await choose("panda")).status, 409);
+    assert.equal((await choose("panda")).status, 400);
     assert.equal((await choose(null)).status, 400);
     const before = groqCalls;
     assert.equal((await submit(quiz)).status, 409);
@@ -530,15 +532,20 @@ describe("API", { skip: !DB_URL && "TEST_DATABASE_URL not set" }, () => {
     assert.deepEqual(await me(bob), match);
   });
 
-  test("only the first concurrent companion choice is saved", async () => {
+  test("only the first concurrent AI match is saved", async () => {
     const profile = await import("../api/profile.js");
-    const choose = (id) => call(profile.PUT, "PUT", "/api/profile", admin, { action: "companion", id });
-    const responses = await Promise.all([choose("panda"), choose("owl")]);
+    const submit = () => call(profile.PUT, "PUT", "/api/profile", admin, {
+      action: "match-companion", questions: [0,1,2,3,4],
+      answers: ["Reading", "Designing", "Testing", "Planning", "Learning"],
+    });
+    const ids = ["panda", "owl"];
+    groqReply = () => chatReply(JSON.stringify({id:ids.pop(), reason:"You enjoy reading."}));
+    const responses = await Promise.all([submit(), submit()]);
     assert.deepEqual(responses.map(r => r.status).sort(), [200, 409]);
     const saved = responses.find(r => r.status === 200).body.companion;
     const me = await call(api.me.GET, "GET", "/api/auth/me", admin);
     assert.deepEqual(me.body.user.companion, saved);
-    assert.equal((await choose(saved.id)).status, 409);
+    assert.equal((await submit()).status, 409);
   });
 
   test("chat: GET says whether it's available; signed-out requests get 401", async () => {

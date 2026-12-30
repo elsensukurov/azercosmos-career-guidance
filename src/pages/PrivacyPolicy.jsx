@@ -240,13 +240,14 @@ export default function PrivacyPolicy() {
                   you finish or discard it. When you request a match, the five
                   questions and answers go to Groq without your account name or email.
                   The site saves the companion and its short explanation, but does
-                  not store your quiz answers on the server. You can also select a
-                  companion without AI. Your first saved choice stays with your
-                  account and cannot be changed. The quiz does not affect grades.
+                  not store your quiz answers on the server. AI assigns your companion
+                  automatically. The result stays with your account and cannot be
+                  changed. The quiz does not affect grades. To limit retries, the site
+                  records when you request a match.
                 </p>
                 <p className="mt-3 leading-relaxed text-slate">
                   The career helper (the chat button at the bottom of each page)
-                  sends your recent messages and selected companion’s skill and activity to Groq, Inc.
+                  sends the messages of your current conversation to Groq, Inc.
                   to write the answers. The conversation is kept only in your
                   browser tab and is not saved on this site. We only record when
                   a question was asked, to limit how many can be asked per hour.

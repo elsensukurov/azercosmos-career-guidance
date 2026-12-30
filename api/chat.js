@@ -7,7 +7,6 @@
 // with the student's new question. The conversation is kept in the browser;
 // the server stores only when a question was asked (for the limits below).
 
-import { alreadyChosen, validateQuiz, matchCompanion, saveCompanion } from "../server/companion.js";
 import { requireUser } from "../server/auth.js";
 import { generateReply, validateMessages } from "../server/chat.js";
 import { getDb } from "../server/db.js";
@@ -41,9 +40,7 @@ export const GET = handle(async (request) => {
 export const POST = handle(async (request) => {
   const { user } = await requireUser(request);
   const body = await readJson(request, 96 * 1024);
-  const quiz = body?.action === "match-companion" ? validateQuiz(body) : null;
-  if (quiz && user.companion) throw alreadyChosen();
-  const messages = quiz ? null : validateMessages(body?.messages);
+  const messages = validateMessages(body.messages);
   if (!isGroqConfigured()) throw groqToHttp(new GroqError("config", "no key"));
 
   const db = await getDb();
@@ -62,11 +59,7 @@ export const POST = handle(async (request) => {
   await db.query("DELETE FROM app_ai_chat_usage WHERE at < now() - interval '2 days'");
 
   try {
-    if (quiz) {
-      const match = await matchCompanion(quiz);
-      return json(await saveCompanion(db, user.id, match));
-    }
-    const { reply } = await generateReply(messages, user.companion?.id);
+    const { reply } = await generateReply(messages);
     return json({ reply });
   } catch (err) {
     throw err instanceof GroqError ? groqToHttp(err) : err;
